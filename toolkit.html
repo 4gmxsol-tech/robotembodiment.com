@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080d">
+<title>The Humanoid Control &amp; Manipulation Toolkit — Robot Embodiment</title>
+<meta name="description" content="How humanoid robots actually work — in one hands-on toolkit. Explore the control stack, pick a control approach, walk the manipulation pipeline, compare VLA models, and follow a learning roadmap. Launch price $9.">
+<link rel="canonical" href="https://robotembodiment.com/toolkit.html">
+<meta property="og:site_name" content="Robot Embodiment">
+<meta property="og:title" content="The Humanoid Control &amp; Manipulation Toolkit">
+<meta property="og:description" content="How humanoid robots actually work — in one hands-on toolkit. Control stack explorer, control picker, manipulation pipeline, VLA model explorer, learning roadmap and glossary. Launch price $9.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robotembodiment.com/toolkit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Humanoid Control & Manipulation Toolkit","description":"An interactive, offline companion to the Robot Embodiment guides: explore the humanoid control stack, pick a control approach, walk the six-step manipulation pipeline, compare VLA models, follow a five-stage learning roadmap, and look up 26 terms in a plain-language glossary.","brand":{"@type":"Organization","name":"Robot Embodiment"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"9","availability":"https://schema.org/InStock","url":"https://robotembodiment.com/toolkit.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a video course?","acceptedAnswer":{"@type":"Answer","text":"No — it is an interactive reference you can explore at your own pace, with decision tools and checklists you can reuse on real projects."}},{"@type":"Question","name":"Does it teach me to build a robot?","acceptedAnswer":{"@type":"Answer","text":"It teaches you how humanoid control and manipulation work and how to choose an approach — the mental model and the evaluation discipline. It is not a control specification for any specific robot; always validate on the target hardware."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The file makes zero external requests."}},{"@type":"Question","name":"What if I already read the free guides?","acceptedAnswer":{"@type":"Answer","text":"The guides explain each topic. The toolkit connects them: the stack, the picker, the pipeline, the comparisons and the roadmap in one place, with tools the articles don't have."}}]}</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+.price-line{font-size:24px;font-weight:800;margin:18px 0 6px}
+.price-line s{font-size:16px;color:var(--muted);font-weight:600;margin-right:8px}
+.price-note{color:var(--muted);font-size:14px;margin:0 0 20px}
+.co-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.co-title{font-size:18px;font-weight:700}
+.co-steps{font-size:13px;color:var(--muted)}
+.co-steps b{color:var(--accent2)}
+.pay-summary{display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.pay-prod{font-weight:600}
+.pay-sub2{font-size:13px;color:var(--muted);margin-top:2px}
+.pay-total{font-size:20px;font-weight:700;white-space:nowrap}
+.pay-methods{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.pm{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--panel)}
+.pm.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.pm .radio{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);position:relative}
+.pm.selected .radio{border-color:var(--accent)}
+.pm.selected .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.pm b{display:block;font-size:15px;font-weight:600}
+.pm span{display:block;font-size:13px;color:var(--muted)}
+.pm .pm-tag{margin-left:auto;flex:none;background:var(--panel2);color:var(--accent2);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.addrbox{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 14px}
+.addr-label{flex:none;font-size:12px;font-weight:600;color:var(--muted)}
+.addrbox code{flex:1;word-break:break-all;font-size:12px;background:none;padding:0;color:var(--text)}
+.copyBtn{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer}
+.pay-note{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+#buy label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}
+#buy input,#buy select{width:100%;min-height:44px;padding:0 12px;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--panel);color:var(--text);box-sizing:border-box}
+#buy input:focus,#buy select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.pay-trust{text-align:center;font-size:12px;color:var(--muted);margin:16px 0 0;line-height:1.6}
+.buybtn{width:100%;min-height:48px;border:none;border-radius:10px;background:var(--accent);color:#171510;font-size:17px;font-weight:700;cursor:pointer}
+.buybtn:hover{background:var(--accent2)}
+.buybtn:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<header><nav class="w">
+<a class="brand" href="/">RobotEmbodiment.com</a>
+<div class="links">
+<a href="research.html">Research</a><a href="models.html">Models</a><a href="robots.html">Robots</a><a href="companies.html">Companies</a><a href="directory.html">Directory</a><a href="articles.html">Articles</a>
+</div>
+</nav></header>
+
+<main class="w page-hero">
+  <div class="ey page-kicker">Interactive Toolkit · Control · Manipulation · VLA</div>
+  <h1>The Humanoid Control &amp; Manipulation Toolkit</h1>
+  <p class="hero-lead">How humanoid robots actually work — in one hands-on toolkit.</p>
+  <p class="muted">You searched how humanoid robots are controlled, how manipulation works, and what VLA models do. This toolkit turns those answers into something you can use: an interactive guide to the control stack, a control-mode picker, a manipulation pipeline with checklists, a VLA model explorer, a learning roadmap and a glossary — built from the research guides on Robot Embodiment.</p>
+  <div class="price-line"><s>$19</s> $9 <span style="font-size:14px;font-weight:600;color:var(--accent2)">launch price</span></div>
+  <p class="price-note">One-time payment · No subscription · Single offline HTML file</p>
+  <div>
+    <a class="btn primary" href="#buy">Get the toolkit — $9 →</a>
+    <a class="btn" href="articles/how-humanoid-robots-work.html">Read the free guide</a>
+  </div>
+  <div class="feature-tags" style="margin-top:22px">
+    <span>6 interactive modules</span><span>Single HTML file · 48 KB</span><span>Works fully offline</span><span>Free updates for 1.x</span>
+  </div>
+
+  <h2 style="margin-top:48px">What&rsquo;s inside</h2>
+  <div class="article-cards">
+    <div class="article-card"><div class="ey">Module 01</div><h3>Control Stack Explorer</h3><p>Task planning, motion planning, whole-body control, joint control, and the state estimation that ties them together. Click any layer to see what it does, what breaks, and how to evaluate it.</p></div>
+    <div class="article-card"><div class="ey">Module 02</div><h3>Control Picker</h3><p>Answer three questions about your task and get a recommended starting approach, with what to watch out for.</p></div>
+    <div class="article-card"><div class="ey">Module 03</div><h3>Manipulation Pipeline</h3><p>Six steps from perception to execution and feedback, the four kinds of manipulation, and an 8-item printable design checklist.</p></div>
+    <div class="article-card"><div class="ey">Module 04</div><h3>VLA Model Explorer</h3><p>RT-2, OpenVLA, π0, Gemini Robotics 2, Helix, GR00T, Skild S1 and Gemini Robotics ER 2, compared side by side: token-based vs continuous, open vs embodiment-specific.</p></div>
+    <div class="article-card"><div class="ey">Module 05</div><h3>Learning Roadmap</h3><p>Five stages from embodiment fundamentals to proving a system on hardware, with the exact guides to read at each stage.</p></div>
+    <div class="article-card"><div class="ey">Module 06</div><h3>Glossary</h3><p>26 terms of humanoid control in plain language, live-searchable.</p></div>
+  </div>
+
+  <h2 style="margin-top:48px">Who it&rsquo;s for</h2>
+  <ul>
+    <li>Students and self-learners entering robotics who want the mental model, not just definitions.</li>
+    <li>Hobbyists and early-career engineers choosing a control approach for a project.</li>
+    <li>Anyone who read our guides on humanoid control, manipulation and VLA models and wants them in one working reference.</li>
+  </ul>
+
+  <h2 style="margin-top:42px">What you get</h2>
+  <ul>
+    <li>One HTML file (<code>humanoid-control-toolkit.html</code>, 48 KB). Works fully offline — double-click it in any browser. No account, no server, no tracking.</li>
+    <li>Free updates for the 1.x line as the field moves.</li>
+    <li>Delivered by email within 12 hours of payment verification.</li>
+  </ul>
+
+  <div class="card" id="buy" style="margin-top:48px;padding:28px 24px">
+    <div class="co-head"><span class="co-title">🔒 Secure checkout</span><span class="co-steps"><b>1 · Pay</b> &nbsp;→&nbsp; 2 · Verify &nbsp;→&nbsp; 3 · Delivery</span></div>
+    <div class="pay-summary"><div><div class="pay-prod">The Humanoid Control &amp; Manipulation Toolkit</div><div class="pay-sub2">Interactive toolkit · Single offline HTML file</div></div><div class="pay-total"><s>$19</s>$9.00</div></div>
+    <div class="pay-methods">
+      <div class="pm selected" onclick="setMethod(this,'usdt')"><span class="radio"></span><div><b>₮ USDT · BEP20</b><span>Instant automatic verification</span></div><span class="pm-tag">Recommended</span></div>
+      <div class="pm" onclick="setMethod(this,'binance')"><span class="radio"></span><div><b>Binance Pay</b><span>ID 1225407358</span></div></div>
+    </div>
+    <div class="addrbox"><span class="addr-label">Send to</span><code class="addr">0x47258cfc9056d74f1bc31618eaba4b97347596d5</code><button class="copyBtn" onclick="copyAddr()">Copy</button></div>
+    <p class="pay-note">Pay with either method above, then enter your TxID below — it&rsquo;s checked <strong>on the blockchain instantly</strong>. Fake, failed or underpaid payments are rejected on the spot.</p>
+    <form id="orderForm" action="https://formsubmit.co/4gmxsol@gmail.com" method="POST" style="margin-top:12px;">
+      <input type="hidden" name="_subject" value="Robot Embodiment Toolkit — New Order">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://robotembodiment.com/toolkit.html">
+      <input type="hidden" name="product" value="Humanoid Control & Manipulation Toolkit">
+      <input type="hidden" name="payment_check" id="paymentCheck" value="not-checked">
+      <label>How did you pay?<br>
+      <select id="payMethod">
+        <option value="usdt">USDT on-chain (BEP20) — instant automatic check</option>
+        <option value="binance">Binance Pay — checked manually in our Binance account</option>
+      </select></label>
+      <label>Your email (for delivery)<br>
+      <input type="email" name="email" required></label>
+      <label>Transaction ID (TxID) or Binance order number<br>
+      <input type="text" name="txid" id="txidField" required></label>
+      <label>Note (optional)<br>
+      <input type="text" name="note"></label>
+      <div id="checkResult" style="display:none; padding:12px; border-radius:10px; margin-bottom:14px;"></div>
+      <button type="button" id="submitBtn" onclick="verifyAndSubmit()" class="buybtn">🔒 Pay $9.00 — Verify &amp; Order</button>
+    </form>
+    <p class="pay-trust">🔒 Secured by on-chain verification &nbsp;·&nbsp; No card required &nbsp;·&nbsp; 📧 File emailed within 12 hours of verification</p>
+  </div>
+
+  <h2 style="margin-top:48px">Frequently asked questions</h2>
+  <h3>Is this a video course?</h3>
+  <p>No — it is an interactive reference you can explore at your own pace, with decision tools and checklists you can reuse on real projects.</p>
+  <h3>Does it teach me to build a robot?</h3>
+  <p>It teaches you how humanoid control and manipulation work and how to choose an approach — the mental model and the evaluation discipline. It is not a control specification for any specific robot; always validate on the target hardware.</p>
+  <h3>Does it work offline?</h3>
+  <p>Yes. The file makes zero external requests.</p>
+  <h3>What if I already read the free guides?</h3>
+  <p>The guides explain each topic. The toolkit connects them: the stack, the picker, the pipeline, the comparisons and the roadmap in one place, with tools the articles don&rsquo;t have.</p>
+
+  <h2 style="margin-top:42px">Start with the free guide</h2>
+  <p>Not sure yet? Read <a href="articles/how-humanoid-robots-work.html">how humanoid robots work: control, manipulation and VLA models explained</a> — the hub guide this toolkit is built from. Then go deeper with <a href="articles/humanoid-robot-control.html">humanoid robot control</a>, <a href="articles/robot-manipulation-explained.html">robotic manipulation</a> and <a href="articles/vision-language-action-models.html">VLA models</a>.</p>
+</main>
+<footer class="footer"><div class="w"><a href="about.html">About</a><a href="sources.html">Sources</a><a href="editorial-policy.html">Editorial Policy</a><a href="privacy.html">Privacy</a></div></footer>
+<script src="https://robotembodiment.com/assets/site.js"></script>
+<script>
+    const OUR = "0x47258cfc9056d74f1bc31618eaba4b97347596d5";
+    const USDT_C = "0x55d398326f99059ff775485246999027b3197955";
+    const TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+    const MIN_USD = 9;
+    const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io", "https://bsc-dataseed1.ninicoin.io"];
+    async function rpc(method, params) {
+      for (const url of RPCS) {
+        try {
+          const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", method, params, id: 1 }) });
+          const j = await r.json();
+          if (j && j.result !== undefined) return j.result;
+        } catch (e) {}
+      }
+      throw new Error("network");
+    }
+    function showRes(ok, msg) {
+      const el = document.getElementById("checkResult");
+      el.style.display = "block";
+      el.style.background = ok ? "#1d3a24" : "#4a1d1d";
+      el.style.border = ok ? "2px solid #2e9e4f" : "2px solid #d33";
+      el.innerHTML = msg;
+    }
+    async function verifyAndSubmit() {
+      const form = document.getElementById("orderForm");
+      const btn = document.getElementById("submitBtn");
+      const method = document.getElementById("payMethod").value;
+      const txid = document.getElementById("txidField").value.trim().toLowerCase();
+      if (!form.querySelector("input[name=email]").value) { showRes(false, "❌ Please enter your email first."); return; }
+      if (method === "binance") {
+        if (!txid) { showRes(false, "❌ Please enter your Binance order number."); return; }
+        document.getElementById("paymentCheck").value = "binance-pay-manual-check";
+        btn.disabled = true; btn.textContent = "Sending order…";
+        form.submit();
+        return;
+      }
+      if (!/^0x[0-9a-f]{64}$/.test(txid)) { showRes(false, "❌ <strong>Rejected:</strong> that is not a valid TxID (it must start with 0x and be 66 characters)."); return; }
+      btn.disabled = true; btn.textContent = "⏳ Verifying on the blockchain…";
+      let rc;
+      try { rc = await rpc("eth_getTransactionReceipt", [txid]); }
+      catch (e) { btn.disabled = false; btn.textContent = "🔒 Pay $9.00 — Verify & Order"; showRes(false, "❌ Couldn't reach the blockchain. Please try again in a minute."); return; }
+      if (!rc) { btn.disabled = false; btn.textContent = "🔒 Pay $9.00 — Verify & Order"; showRes(false, "❌ <strong>Rejected:</strong> no transaction with this ID exists. If you really paid, wait 1–2 minutes for confirmation and try again."); return; }
+      if (rc.status !== "0x1") { btn.disabled = false; btn.textContent = "🔒 Pay $9.00 — Verify & Order"; showRes(false, "❌ <strong>Rejected:</strong> this transaction failed on-chain. No payment was received."); return; }
+      const transfers = (rc.logs || []).filter(l => l.address.toLowerCase() === USDT_C && l.topics[0].toLowerCase() === TRANSFER);
+      let ours = null;
+      for (const l of transfers) {
+        const to = "0x" + l.topics[2].slice(-40);
+        const amt = Number(BigInt(l.data)) / 1e18;
+        if (to.toLowerCase() === OUR) ours = amt;
+      }
+      if (ours === null) { btn.disabled = false; btn.textContent = "🔒 Pay $9.00 — Verify & Order"; showRes(false, "❌ <strong>Rejected:</strong> this transaction did not pay OUR USDT address. Please check you sent it to the address in Step 1."); return; }
+      if (ours < MIN_USD) { btn.disabled = false; btn.textContent = "🔒 Pay $9.00 — Verify & Order"; showRes(false, "❌ <strong>Rejected:</strong> only " + ours + " USDT arrived — the price is $9. Please complete the payment and use the new TxID."); return; }
+      document.getElementById("paymentCheck").value = "onchain-verified-" + ours + "-usdt";
+      showRes(true, "✅ <strong>Payment verified: " + ours + " USDT received.</strong> Sending your order…");
+      btn.textContent = "Sending order…";
+      setTimeout(() => form.submit(), 900);
+    }
+    function copyAddr() {
+  navigator.clipboard.writeText("0x47258cfc9056d74f1bc31618eaba4b97347596d5").then(() => {
+    document.querySelectorAll(".copyBtn").forEach(b => b.textContent = "Copied ✓");
+    setTimeout(() => document.querySelectorAll(".copyBtn").forEach(b => b.textContent = "Copy"), 2000);
+  });
+}
+function setMethod(el, v) {
+  var s = el.closest(".card").querySelector(".payMethod, #payMethod");
+  if (s) s.value = v;
+  el.closest(".card").querySelectorAll(".pm").forEach(function(p){ p.classList.remove("selected"); });
+  el.classList.add("selected");
+}
+</script>
+</body>
+</html>
