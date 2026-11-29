@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Action Spaces: Joint, Cartesian and Why the Choice Matters for Learning</title>
+<meta name="description" content="Robot action spaces explained: joint position, velocity and torque commands versus Cartesian end-effector control, action chunking and effects on cross-embodiment learning.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-action-spaces-joint-vs-cartesian.html"><meta property="og:title" content="Robot Action Spaces: Joint, Cartesian and Why the Choice Matters for Learning"><meta property="og:description" content="Robot action spaces explained: joint position, velocity and torque commands versus Cartesian end-effector control, action chunking and effects on cross-embodiment learning."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-action-spaces-joint-vs-cartesian.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Action Spaces: Joint, Cartesian and Why the Choice Matters for Learning","description":"Robot action spaces explained: joint position, velocity and torque commands versus Cartesian end-effector control, action chunking and effects on cross-embodiment learning.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-action-spaces-joint-vs-cartesian.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Action Spaces","item":"https://robotembodiment.com/articles/robot-action-spaces-joint-vs-cartesian.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Action Spaces: Joint, Cartesian and Why the Choice Matters for Learning"><meta name="twitter:description" content="Robot action spaces explained: joint position, velocity and torque commands versus Cartesian end-effector control, action chunking and effects on cross-embodiment learning."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Robot learning</div><h1>Robot Action Spaces</h1><p class="muted">An action space is the language a policy uses to command a robot. Choosing it well can make learning easier, data more reusable and behaviour safer.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is an action space?</h2>
+<p>Every learned robot policy maps observations to actions. The observations may be camera images, joint readings or language instructions. The action is what the policy outputs: a set of numbers that the robot's lower-level controller turns into motion. The format of those numbers is the action space.</p>
+<p>It sounds like a technical detail, but it affects nearly everything: how much data is needed, how smooth the motion looks, whether training on one robot helps on another and how dangerous a bad prediction can be.</p>
+<h2>Joint-space commands</h2>
+<p>In joint space, the action says what each joint should do. There are several variants.</p>
+<ul>
+<li>Joint position targets: the policy outputs a desired angle for each joint, and a low-level controller drives the joint toward it. This is common because it is stable and easy to understand.</li>
+<li>Joint velocity commands: the policy outputs how fast each joint should move.</li>
+<li>Joint torques: the policy outputs forces directly. This offers the most control and the most risk, since a bad output can produce violent motion. It usually needs a fast control loop.</li>
+<li>Position targets with adjustable stiffness: the policy sets a target and how firmly the joint holds it, which gives some control over contact behaviour.</li>
+</ul>
+<p>Joint-space actions fit the robot's body exactly. They are the natural choice for legged robots and for policies trained by reinforcement learning, where fine control of each joint helps balance and gait. But they are tied to one kinematic structure. A joint command for one arm means nothing to another arm with different joints.</p>
+<h2>Cartesian and end-effector commands</h2>
+<p>In Cartesian space, the action describes where the hand should go: a position and orientation, or a change from the current pose, plus a gripper command. A controller based on inverse kinematics, covered in <a href="robot-kinematics-explained.html">robot kinematics explained</a>, converts it to joint motion.</p>
+<p>This has clear benefits for manipulation.</p>
+<ul>
+<li>It is intuitive. Moving the hand left is the same idea on any arm.</li>
+<li>It is compact. Six numbers for pose plus one for the gripper, regardless of joint count.</li>
+<li>Demonstrations from teleoperation devices, such as a handheld controller or a motion-tracking glove, are already expressed this way. See <a href="teleoperation-in-robotics.html">teleoperation in robotics</a>.</li>
+<li>It aids transfer between arms, because the policy no longer references specific joints.</li>
+</ul>
+<p>The costs are real too. Inverse kinematics can fail near singularities or joint limits. Redundant arms must decide how to use the extra freedom. And the policy has less direct control over how the arm moves, which matters when avoiding obstacles.</p>
+<h2>Absolute versus delta actions</h2>
+<p>A second choice is whether the action is an absolute target or a change from the current state. Absolute targets are simple and avoid error build-up over long sequences. Delta actions are often easier to learn because they are small and centred on zero, but small errors can accumulate. Many systems use one or the other depending on the robot and task, and results are not consistent across papers, so there is no universal winner.</p>
+<h2>Action chunking and smoothness</h2>
+<p>Predicting one action at a time can produce jittery motion and compounding errors. A common remedy is to predict a short sequence of future actions, called a chunk, and execute them before predicting again, sometimes blending overlapping chunks. Chunking tends to give smoother motion and can help when demonstrations contain pauses or multi-modal choices. It also introduces latency in reacting to new information, so the chunk length is a tuned parameter.</p>
+<h2>Discrete tokens</h2>
+<p>Some large models, including many <a href="vision-language-action-models.html">vision-language-action models</a>, represent actions as discrete tokens, so that the same architecture that predicts words can predict motions. Continuous values are binned or compressed into a vocabulary. Other designs use a separate network head that outputs continuous values, such as a diffusion or flow-based action head. These are design choices with tradeoffs in precision, speed and ease of training; the field has not settled on a single answer.</p>
+<h2>Action spaces and cross-embodiment learning</h2>
+<p>When one model must control different robots, the action space becomes a central problem. Options include:</p>
+<ul>
+<li>Using a shared Cartesian space and relying on each robot's controller for the rest.</li>
+<li>Padding or masking actions to a common maximum size, with the model told which robot it controls.</li>
+<li>Training separate output heads for each robot on top of a shared representation.</li>
+<li>Learning a latent action space that is not tied to one body.</li>
+</ul>
+<p>Each approach loses or hides something. A Cartesian interface discards the freedom to use redundant joints. A padded space wastes capacity. A latent space is harder to inspect. For the wider challenge, see <a href="cross-embodiment-robotics.html">cross-embodiment robotics</a>.</p>
+<h2>Practical guidance</h2>
+<ul>
+<li>Match the action space to the robot and task. Legged locomotion often uses joint targets. Tabletop manipulation often uses end-effector commands.</li>
+<li>Keep a safe low-level controller between the policy and the motors, with limits on speed, force and range.</li>
+<li>Record the action definition along with every dataset. Ambiguity about units, frames and delay is a common cause of failed data reuse.</li>
+<li>Test for latency. A policy that assumes instant response may behave badly on a slower system.</li>
+</ul>
+<p>The action space is easy to overlook and hard to change later. A decision made at the start of data collection can limit what the data can be used for years afterward.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Robot_control" rel="noopener">Robot control (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Impedance_control" rel="noopener">Impedance control (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Motion_control" rel="noopener">Motion control (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-kinematics-explained.html">Robot Kinematics Explained</a>
+<a href="robot-embodiment-gap.html">Robot Embodiment Gap</a>
+<a href="vision-language-action-models.html">Vision-Language-Action Models</a>
+<a href="imitation-learning-for-robots.html">Imitation Learning for Robots</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
