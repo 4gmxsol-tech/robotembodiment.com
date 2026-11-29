@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactile Sensing for Robot Hands: Why Touch Matters for Physical AI</title>
+<meta name="description" content="Tactile sensing for robot hands explained: how touch sensors work, what they measure, why vision is not enough and how touch data is used in robot learning.">
+<link rel="canonical" href="https://robotembodiment.com/articles/tactile-sensing-for-robot-hands.html"><meta property="og:title" content="Tactile Sensing for Robot Hands: Why Touch Matters for Physical AI"><meta property="og:description" content="Tactile sensing for robot hands explained: how touch sensors work, what they measure, why vision is not enough and how touch data is used in robot learning."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/tactile-sensing-for-robot-hands.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tactile Sensing for Robot Hands: Why Touch Matters for Physical AI","description":"Tactile sensing for robot hands explained: how touch sensors work, what they measure, why vision is not enough and how touch data is used in robot learning.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/tactile-sensing-for-robot-hands.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Tactile Sensing for Robot Hands","item":"https://robotembodiment.com/articles/tactile-sensing-for-robot-hands.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tactile Sensing for Robot Hands: Why Touch Matters for Physical AI"><meta name="twitter:description" content="Tactile sensing for robot hands explained: how touch sensors work, what they measure, why vision is not enough and how touch data is used in robot learning."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Perception</div><h1>Tactile Sensing for Robot Hands</h1><p class="muted">Cameras show what a robot is about to touch. Tactile sensors show what it is touching, and that difference decides whether many manipulation tasks succeed.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What touch adds</h2>
+<p>A person can reach into a bag and find their keys without looking. The task relies on contact: pressure, texture, shape and the small slips that tell the fingers how to adjust. Most robots do not have this. They rely on cameras and joint encoders, and they infer contact from what they see or from motor current.</p>
+<p>That works for many pick and place tasks, but vision has limits at the moment of contact. The hand itself blocks the camera's view of the object. Transparent or reflective surfaces confuse depth sensing. And no camera can directly measure how hard the fingers are pressing or whether an object is starting to slide. Tactile sensing fills these gaps.</p>
+<h2>What tactile sensors measure</h2>
+<p>Touch is not a single quantity. Depending on the design, a tactile sensor may report one or more of the following.</p>
+<ul>
+<li>Contact: whether the surface is touched, and where.</li>
+<li>Normal force: how hard the contact presses.</li>
+<li>Shear force: sideways force along the surface, which signals slip.</li>
+<li>Pressure distribution: a map of force over the contact area.</li>
+<li>Vibration: small, fast signals produced when an object slides or when a surface is rough.</li>
+<li>Temperature: present in some designs.</li>
+</ul>
+<p>Different tasks need different signals. Holding an egg depends on force control. Inserting a plug depends on feeling alignment. Detecting a slipping glass depends on shear and vibration.</p>
+<h2>Common sensing approaches</h2>
+<p>Tactile sensors differ in how they turn contact into a signal.</p>
+<ul>
+<li>Resistive and capacitive arrays place many small sensing elements in a grid. Pressing changes their resistance or capacitance. They are compact and can cover large areas, but can be noisy and may drift.</li>
+<li>Optical or vision-based sensors place a soft gel pad over a small camera. When the gel deforms, the camera sees the change, and software turns the image into a map of contact shape and force. These give high-resolution detail, at the cost of bulk and a limited sensing area.</li>
+<li>Piezoelectric and piezoresistive elements respond quickly to changes, which makes them useful for detecting slip vibrations.</li>
+<li>Magnetic designs embed a small magnet in an elastomer and track its movement with magnetic field sensors.</li>
+<li>Force-torque sensors at the wrist or fingertip measure the total force on a link rather than a map. They are not tactile skins, but they are a close relative and widely used.</li>
+</ul>
+<p>Each approach trades resolution, coverage, durability and cost. No design is clearly best for every use.</p>
+<h2>Skin, fingertips and whole-body touch</h2>
+<p>Much research concentrates on fingertips, since that is where most manipulation contact occurs. Palm and finger-side sensors help with enveloping grasps. Larger skins on arms and torsos help robots detect collisions with people and objects, which links to <a href="robot-safety-and-human-robot-interaction.html">safety</a>. Covering a whole body with sensors raises problems of wiring, cost and data volume, so most robots use touch where it gives the clearest return.</p>
+<h2>How touch data is used</h2>
+<p>Touch helps both classical control and learning.</p>
+<ul>
+<li>Grasp stabilisation: if slip is detected, the controller increases grip force or adjusts the hand.</li>
+<li>Gentle handling: force limits prevent crushing fragile objects.</li>
+<li>Contact-rich assembly: insertion, screwing and snapping parts together depend on feeling the contact.</li>
+<li>Object properties: pressing or sliding reveals stiffness, texture and sometimes weight.</li>
+<li>Learning: adding tactile signals to a policy's inputs can improve success on tasks with difficult contact, alongside camera and joint data.</li>
+</ul>
+<p>Combining touch with vision is a common design. Vision plans the approach and gives context. Touch takes over at contact. A model that handles both must align very different data streams in time and scale.</p>
+<h2>Challenges</h2>
+<p>Tactile sensing has progressed, but it is not yet standard on most robots, for several reasons.</p>
+<ul>
+<li>Durability: soft surfaces wear, tear and need replacement.</li>
+<li>Calibration: two sensors of the same model may respond differently.</li>
+<li>Standards: there is no common format for tactile data, so datasets from different sensors are hard to combine. This hurts the data reuse that <a href="robot-data-why-physical-data-matters.html">robot data</a> work depends on.</li>
+<li>Simulation: contact and soft-body physics are difficult to model faithfully, so touch is harder to learn in simulation than vision. See <a href="sim-to-real-robotics.html">sim-to-real robotics</a>.</li>
+<li>Cost and integration: sensors add wiring, electronics and processing load.</li>
+</ul>
+<h2>What to watch</h2>
+<p>When a new robot hand is announced, look beyond the number of fingers. Ask whether it senses contact, what it senses, how the signal is processed, and whether the data format is documented. A hand that can feel is a different platform from one that can only grip. For the broader picture of grasping hardware, see <a href="robot-end-effectors-grippers-and-hands.html">robot grippers and hands</a>.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Tactile_sensor" rel="noopener">Tactile sensor (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Haptic_technology" rel="noopener">Haptic technology (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Somatosensory_system" rel="noopener">Somatosensory system (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-end-effectors-grippers-and-hands.html">Robot Grippers and Hands</a>
+<a href="robot-sensors-proprioception-and-exteroception.html">Robot Sensors Explained</a>
+<a href="robot-data-why-physical-data-matters.html">Robot Data</a>
+<a href="robot-manipulation-explained.html">Robot Manipulation Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
