@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Grippers and Hands: How End Effectors Shape What Robots Can Do</title>
+<meta name="description" content="Robot grippers and hands compared: parallel jaw, suction, soft and underactuated grippers, dexterous hands, and how end effector choice affects learning.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-end-effectors-grippers-and-hands.html"><meta property="og:title" content="Robot Grippers and Hands: How End Effectors Shape What Robots Can Do"><meta property="og:description" content="Robot grippers and hands compared: parallel jaw, suction, soft and underactuated grippers, dexterous hands, and how end effector choice affects learning."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-end-effectors-grippers-and-hands.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Grippers and Hands: How End Effectors Shape What Robots Can Do","description":"Robot grippers and hands compared: parallel jaw, suction, soft and underactuated grippers, dexterous hands, and how end effector choice affects learning.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-end-effectors-grippers-and-hands.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Grippers and Hands","item":"https://robotembodiment.com/articles/robot-end-effectors-grippers-and-hands.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Grippers and Hands: How End Effectors Shape What Robots Can Do"><meta name="twitter:description" content="Robot grippers and hands compared: parallel jaw, suction, soft and underactuated grippers, dexterous hands, and how end effector choice affects learning."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Hardware</div><h1>Robot Grippers and Hands</h1><p class="muted">The end effector is where a robot meets the world. Its design decides which objects can be grasped, how precisely they can be handled and how hard it is to train a policy to use it.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>The end effector problem</h2>
+<p>An arm positions a tool. The tool does the work. In robotics the tool at the end of the arm is called the end effector, and it can be a gripper, a suction cup, a welding torch, a screwdriver or a multi-fingered hand. Many high-profile demonstrations in <a href="robot-manipulation-explained.html">robot manipulation</a> succeed or fail based on this choice rather than on the arm or the software.</p>
+<p>The end effector also defines the interface between the robot and its task. A suction cup can lift a flat box but not a loose bag of screws. A two-finger gripper can pick a mug by the handle but cannot rotate a pen in the fingers. Embodiment is not only about legs and arms; the wrist and fingers are a large part of it.</p>
+<h2>Parallel jaw grippers</h2>
+<p>The parallel jaw gripper is the workhorse of industry and research. Two flat fingers move toward each other along a line. Its strengths are clear.</p>
+<ul>
+<li>It is simple, robust and inexpensive.</li>
+<li>Its motion is described by one number: the opening width.</li>
+<li>Grasp planning reduces to choosing a position, an orientation and a width.</li>
+<li>Policies learned on it have a small, easy-to-learn action space.</li>
+</ul>
+<p>Its weaknesses follow from the same simplicity. Objects with odd shapes may slip, thin objects on a table can be hard to pinch, and in-hand repositioning is impossible without setting the object down.</p>
+<h2>Suction and vacuum grippers</h2>
+<p>Suction grippers use air pressure to hold an object. They are common in warehouse picking because many packages have smooth, flat faces. They need only one contact point, which makes planning easier, and they can pick items quickly. They struggle with porous surfaces, very small items, objects that deform and anything where the seal fails. Many systems combine suction cups with fingers so that the robot can choose the better tool per item.</p>
+<h2>Soft and underactuated grippers</h2>
+<p>Soft robotics uses compliant materials that conform to an object. Instead of controlling every joint, an underactuated gripper uses a small number of motors to drive many joints through springs, tendons or linkages. When the finger meets an object, it wraps around it passively. The benefit is robustness: the gripper tolerates errors in position and shape that would defeat a rigid one. The cost is reduced control. The designer trades precision for adaptability, and force estimates are less direct.</p>
+<h2>Dexterous hands</h2>
+<p>Human-like hands have many joints per finger and a thumb that opposes the other fingers. They promise in-hand manipulation, tool use and a close match to human demonstrations. Research hands vary widely in the number of actuated degrees of freedom, in how the actuators are placed and in whether they include touch sensing.</p>
+<p>They are also hard to build and hard to control. More joints mean larger action spaces, more potential failure points, higher cost and more calibration. A learned policy must cope with contacts that are difficult to simulate accurately. This is why many results with dexterous hands rely on large amounts of data, careful simulation randomisation or human teleoperation to guide learning. For the data side, see <a href="teleoperation-in-robotics.html">teleoperation in robotics</a>.</p>
+<h2>Tool changers and task-specific tools</h2>
+<p>Industrial cells often avoid a single universal hand. A tool changer lets the arm swap between gripper types, a screwdriver and a measuring probe. This is a sensible answer to a real engineering tradeoff: a specialised tool is usually cheaper and more reliable than a general one. For general-purpose robots the question is whether one hand can be good enough across many tasks, or whether the robot should use external tools the way people do.</p>
+<h2>How the end effector affects learning</h2>
+<p>The choice of end effector changes the learning problem in practical ways.</p>
+<ul>
+<li>Action space size: a gripper adds one dimension to an arm's command, while a dexterous hand adds many.</li>
+<li>Data reuse: demonstrations recorded with one gripper do not directly transfer to another. Expressing the action as a target pose plus a normalised "close amount" helps, but fine detail is lost.</li>
+<li>Observation: wrist cameras and finger sensors show what the hand sees and feels, which often matters more than a distant camera. See <a href="tactile-sensing-for-robot-hands.html">tactile sensing for robot hands</a>.</li>
+<li>Failure modes: slipping, crushing and dropping depend on the gripper's compliance and force control.</li>
+</ul>
+<p>These issues make the end effector a central part of the <a href="cross-embodiment-robotics.html">cross-embodiment</a> challenge. A model that outputs an arm pose can often be reused across robots. A model that outputs finger motions is far more tied to one hand.</p>
+<h2>Choosing an end effector</h2>
+<p>For someone evaluating a robot platform, a few questions help.</p>
+<ul>
+<li>What range of object sizes, weights and materials must it handle?</li>
+<li>Does the task need only pick and place, or also reorienting objects in the hand?</li>
+<li>How much compliance is acceptable?</li>
+<li>Can the hand report grip force, slip or contact?</li>
+<li>How easy is it to replace fingers or pads when they wear out?</li>
+</ul>
+<p>There is rarely a perfect answer. The best end effector is the one that fits the task family, and an honest comparison starts from the objects rather than from the robot.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Robot_end_effector" rel="noopener">Robot end effector (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Soft_robotics" rel="noopener">Soft robotics (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Robotic_arm" rel="noopener">Robotic arm (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-manipulation-explained.html">Robot Manipulation Explained</a>
+<a href="tactile-sensing-for-robot-hands.html">Tactile Sensing for Robot Hands</a>
+<a href="robot-kinematics-explained.html">Robot Kinematics Explained</a>
+<a href="cross-embodiment-robotics.html">Cross-Embodiment Robotics</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
