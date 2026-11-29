@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Actuators Explained: Electric, Hydraulic and Series Elastic Designs</title>
+<meta name="description" content="Robot actuators explained: electric motors, gearboxes, hydraulics, series elastic actuators and what torque, backdrivability and bandwidth mean for embodied AI.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-actuators-electric-hydraulic-series-elastic.html"><meta property="og:title" content="Robot Actuators Explained: Electric, Hydraulic and Series Elastic Designs"><meta property="og:description" content="Robot actuators explained: electric motors, gearboxes, hydraulics, series elastic actuators and what torque, backdrivability and bandwidth mean for embodied AI."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-actuators-electric-hydraulic-series-elastic.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Actuators Explained: Electric, Hydraulic and Series Elastic Designs","description":"Robot actuators explained: electric motors, gearboxes, hydraulics, series elastic actuators and what torque, backdrivability and bandwidth mean for embodied AI.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-actuators-electric-hydraulic-series-elastic.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Actuators Explained","item":"https://robotembodiment.com/articles/robot-actuators-electric-hydraulic-series-elastic.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Actuators Explained: Electric, Hydraulic and Series Elastic Designs"><meta name="twitter:description" content="Robot actuators explained: electric motors, gearboxes, hydraulics, series elastic actuators and what torque, backdrivability and bandwidth mean for embodied AI."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Hardware</div><h1>Robot Actuators Explained</h1><p class="muted">Actuators turn commands into motion. The type of actuator a robot uses shapes its strength, speed, safety and how easily it can learn to move.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What an actuator does</h2>
+<p>A robot's software outputs numbers. An actuator converts those numbers into force and movement at a joint. Everything a robot can physically do is limited by its actuators: how much torque they produce, how fast they respond, how smoothly they move and how they behave when something pushes back.</p>
+<p>For people studying embodied AI, actuators matter because a learned policy never moves the robot directly. It sends targets to a controller, and the controller drives actuators with limits, delays and friction. Those properties are part of the body, and they form a major piece of the <a href="robot-embodiment-gap.html">embodiment gap</a>.</p>
+<h2>Electric motors</h2>
+<p>Electric motors dominate modern robotics. Common types include brushed and brushless DC motors and servo motors that pair a motor with a sensor and driver. Brushless motors are popular because they are efficient and durable.</p>
+<p>A motor on its own spins fast with little torque, so most robot joints add a gearbox. Gear reduction multiplies torque and reduces speed. Common gearbox types include planetary gears, harmonic drives and cycloidal drives. Each has tradeoffs in backlash, friction, weight, efficiency and cost.</p>
+<p>The gear ratio has an important side effect. A high ratio makes the joint strong and precise, but also makes it hard to move by hand when unpowered. This property is called backdrivability. A backdrivable joint yields when pushed, which makes contact gentler and force estimation easier. A highly geared joint resists being pushed and transmits shocks to the gearbox.</p>
+<h2>Quasi-direct drive</h2>
+<p>One response to the gearing problem is quasi-direct drive: a motor with a low gear ratio and a large, high-torque design. The joint remains fairly backdrivable, responds quickly and allows torque to be estimated from motor current. It needs a motor with high torque for its size, which affects weight and heat. This approach is used on several legged robots because legs must absorb impacts and react quickly. The details differ between designs, so check each platform's specifications rather than assuming.</p>
+<h2>Hydraulic actuators</h2>
+<p>Hydraulic systems use pressurised fluid to move pistons. They deliver very high force for their size and have long been used in heavy machinery. In robotics, they appeared in some large legged and humanoid machines because of their power density. Their drawbacks are well known: pumps, hoses and valves add complexity, leaks are messy, noise can be high and efficiency is often lower than with electric drives. Many newer humanoid projects prefer electric actuators for these reasons.</p>
+<h2>Pneumatic and artificial muscles</h2>
+<p>Pneumatic actuators use compressed air. They are light and naturally compliant, which suits soft grippers. Air is compressible, so precise position and force control is harder. Artificial muscles, such as pneumatic or tendon-style designs, aim to mimic the way biological muscle contracts. They are an active research area, but electric motors remain the most common choice in commercial robots.</p>
+<h2>Series elastic actuators</h2>
+<p>A series elastic actuator places a spring between the motor and the load. The spring deflection can be measured, and since the spring's stiffness is known, the deflection reveals the force. This gives accurate force control, protects the gearbox from impacts and adds a small energy buffer. The cost is lower bandwidth, because the spring makes the joint respond more slowly to fast commands, and a larger, heavier assembly.</p>
+<h2>Key actuator specifications</h2>
+<p>When comparing actuators, a handful of numbers matter.</p>
+<ul>
+<li>Peak torque and continuous torque: the first can be sustained for a moment, the second indefinitely without overheating.</li>
+<li>Speed: the maximum joint velocity.</li>
+<li>Torque density: torque per unit of weight or volume.</li>
+<li>Bandwidth: how quickly the actuator follows a changing command.</li>
+<li>Backlash: the small gap in gears that causes position errors.</li>
+<li>Efficiency and heat: they decide battery life and duty cycle.</li>
+<li>Backdrivability and transparency: how well the joint lets outside forces through.</li>
+</ul>
+<p>A spec sheet seldom captures real behaviour in a robot, because thermal limits, battery voltage and control tuning all matter. Independent tests are more informative than marketing figures.</p>
+<h2>What actuators mean for learning</h2>
+<p>Actuator behaviour influences how learning is done.</p>
+<ul>
+<li>Simulation must model motor limits, delays and friction to produce policies that transfer. Many sim-to-real projects measure actuators and fit a model of them, or randomise their parameters. See <a href="sim-to-real-robotics.html">sim-to-real robotics</a>.</li>
+<li>Command type matters. Sending position targets to a stiff joint behaves differently from sending torques to a backdrivable one. This links to <a href="robot-action-spaces-joint-vs-cartesian.html">action spaces</a>.</li>
+<li>Safety depends on compliance. A policy that fails around people is safer on soft, force-limited joints than on stiff, high-torque ones.</li>
+<li>Wear and drift change behaviour over time, so a model tuned today may need adjusting later.</li>
+</ul>
+<h2>The bigger picture</h2>
+<p>Better actuators are one of the less visible drivers of progress in robotics. Software gets attention, yet a robot with a weak, sluggish or noisy joint cannot use even a very good policy. The <a href="how-humanoid-robots-work.html">humanoid robots</a> now being developed make these tradeoffs obvious: they need many compact, strong and efficient joints in a small space, and every choice affects cost, reliability and safety.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Actuator" rel="noopener">Actuator (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Series_elastic_actuator" rel="noopener">Series elastic actuator (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Hydraulic_machinery" rel="noopener">Hydraulic machinery (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Servomechanism" rel="noopener">Servomechanism (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-kinematics-explained.html">Robot Kinematics Explained</a>
+<a href="humanoid-robot-control.html">The Humanoid Robot Control Stack</a>
+<a href="how-humanoid-robots-work.html">How Humanoid Robots Work</a>
+<a href="robot-action-spaces-joint-vs-cartesian.html">Robot Action Spaces</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
