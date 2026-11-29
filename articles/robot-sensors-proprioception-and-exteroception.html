@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Sensors Explained: Proprioception, Vision, Depth and Force</title>
+<meta name="description" content="Robot sensors explained: proprioception, encoders, IMUs, cameras, depth sensors, lidar and force-torque sensing, plus sensor fusion and why sensors define embodiment.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-sensors-proprioception-and-exteroception.html"><meta property="og:title" content="Robot Sensors Explained: Proprioception, Vision, Depth and Force"><meta property="og:description" content="Robot sensors explained: proprioception, encoders, IMUs, cameras, depth sensors, lidar and force-torque sensing, plus sensor fusion and why sensors define embodiment."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-sensors-proprioception-and-exteroception.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Sensors Explained: Proprioception, Vision, Depth and Force","description":"Robot sensors explained: proprioception, encoders, IMUs, cameras, depth sensors, lidar and force-torque sensing, plus sensor fusion and why sensors define embodiment.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-sensors-proprioception-and-exteroception.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Sensors Explained","item":"https://robotembodiment.com/articles/robot-sensors-proprioception-and-exteroception.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Sensors Explained: Proprioception, Vision, Depth and Force"><meta name="twitter:description" content="Robot sensors explained: proprioception, encoders, IMUs, cameras, depth sensors, lidar and force-torque sensing, plus sensor fusion and why sensors define embodiment."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Perception</div><h1>Robot Sensors Explained</h1><p class="muted">A robot knows the world only through its sensors. Understanding what each sensor measures, and what it misses, explains much of what robots can and cannot do.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>Two kinds of sensing</h2>
+<p>Robotics borrows two words from biology. Proprioception is sensing the robot's own body: joint angles, speeds, torques and balance. Exteroception is sensing the outside world: images, distances, sounds and contact. A useful robot needs both. A policy that sees a cup but does not know where its own elbow is cannot reach for it, and one that knows its joints perfectly but cannot see the cup has nothing to reach for.</p>
+<p>Sensors also form part of a robot's embodiment. Two robots with identical arms but different cameras will give a learning system different observations, which is one more source of the <a href="robot-embodiment-gap.html">embodiment gap</a>.</p>
+<h2>Proprioceptive sensors</h2>
+<ul>
+<li>Encoders measure joint angle. Incremental encoders count steps from a reference, absolute encoders report the angle directly. Resolution and noise vary, and accuracy is usually very good compared with other sensors on the robot.</li>
+<li>Motor current sensing estimates torque, because current is related to force in a motor. It is cheap but affected by friction and gearing.</li>
+<li>Joint torque sensors measure force at the joint more directly, often using strain gauges or the deflection of an elastic element, as in series elastic designs.</li>
+<li>Inertial measurement units combine accelerometers and gyroscopes, and sometimes magnetometers, to estimate orientation and acceleration. They are central to balance for legged robots, drones and mobile bases. Their estimates drift over time, so they are combined with other signals.</li>
+<li>Force-torque sensors at the wrist or ankle measure the net force on a limb, which helps with contact tasks and with detecting ground contact.</li>
+</ul>
+<h2>Cameras</h2>
+<p>Cameras are the most information-rich and inexpensive sensors available. Several types appear on robots.</p>
+<ul>
+<li>RGB cameras give colour images. They capture textures, text and appearance, which is why they are the main input to most vision-based policies.</li>
+<li>Wrist cameras mounted on the hand show the object close up and move with the gripper, which often improves manipulation.</li>
+<li>Fisheye and wide-angle cameras cover more of the scene at the price of distortion.</li>
+<li>Event cameras report changes in brightness rather than full frames. They respond very quickly and handle high contrast, though they are less common in commercial robots.</li>
+</ul>
+<p>Cameras have well-known weaknesses: lighting changes, glare, motion blur and occlusion. Calibration, meaning knowing the camera's internal properties and its position on the robot, is necessary for converting pixels into positions in the world.</p>
+<h2>Depth sensing</h2>
+<p>Many tasks need distance as well as appearance. Several methods provide it.</p>
+<ul>
+<li>Stereo vision uses two cameras and computes depth from the shift between their images.</li>
+<li>Structured light projects a pattern and measures how it distorts.</li>
+<li>Time-of-flight sensors measure how long emitted light takes to return.</li>
+<li>Lidar sweeps laser beams and measures returns, producing precise distance data over long ranges. It is common on autonomous vehicles and mobile robots.</li>
+<li>Radar and ultrasonic sensors work at shorter range or in poor visibility and are used for obstacle detection.</li>
+</ul>
+<p>Each has limits. Glass, mirrors and very dark or shiny surfaces can fool optical depth sensors. Sunlight can wash out projected patterns. Lidar is relatively costly and can be bulky.</p>
+<h2>Touch and audio</h2>
+<p>Touch, covered in <a href="tactile-sensing-for-robot-hands.html">tactile sensing for robot hands</a>, adds contact information. Microphones let a robot respond to speech and detect sounds such as a motor strain or an object dropping. Audio is used less often in manipulation research, but it is attracting attention as a cheap source of information about contact.</p>
+<h2>Sensor fusion and state estimation</h2>
+<p>No sensor is perfect, so robots combine several. State estimation merges noisy measurements into a best guess of the robot's state: where it is, how it is oriented and how fast it moves. Classic tools include Kalman filters and their extensions, which weigh each measurement by how reliable it is. Visual-inertial systems combine camera images with IMU readings to track motion more steadily than either alone. Simultaneous localisation and mapping, known as SLAM, builds a map while locating the robot inside it.</p>
+<p>Learning-based systems often skip explicit estimation and feed raw sensor data to a neural network, which learns what to use. This is simpler to build but harder to debug. Many practical systems mix both: estimate the base state with classical filters and let a learned model handle perception of objects.</p>
+<h2>Timing and calibration</h2>
+<p>Two details separate working systems from broken ones.</p>
+<ul>
+<li>Synchronisation: sensors run at different rates and with different delays. A camera may deliver frames at tens of hertz with some latency, while an encoder reports thousands of times per second. Misaligned timestamps cause subtle errors in learning data.</li>
+<li>Calibration: camera positions, lens properties and force sensor offsets must be known and checked. A knocked camera or a drifting force sensor can quietly degrade performance.</li>
+</ul>
+<p>Good datasets record these details. Without them, data from different robots cannot be safely combined, a problem noted in the discussion of <a href="robot-data-why-physical-data-matters.html">robot data</a>.</p>
+<h2>Choosing sensors</h2>
+<p>Sensor choice depends on the task and budget. A warehouse picking cell may rely on depth cameras and a force sensor. A legged robot needs an IMU, joint encoders and often cameras or lidar for terrain. A household assistant needs broad vision and some form of touch. There is little value in adding sensors the software cannot use, and a lot of value in making the existing ones reliable.</p>
+<p>When reading a robot specification, ask what it senses, at what rate, with what delay and how it is calibrated. Those answers tell you more about its real abilities than the headline claims about intelligence.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Proprioception" rel="noopener">Proprioception (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Inertial_measurement_unit" rel="noopener">Inertial measurement unit (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Lidar" rel="noopener">Lidar (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Sensor_fusion" rel="noopener">Sensor fusion (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Rotary_encoder" rel="noopener">Rotary encoder (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="tactile-sensing-for-robot-hands.html">Tactile Sensing for Robot Hands</a>
+<a href="robot-embodiment-gap.html">Robot Embodiment Gap</a>
+<a href="what-is-embodied-ai.html">What Is Embodied AI</a>
+<a href="robot-motion-planning-basics.html">Robot Motion Planning Basics</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
