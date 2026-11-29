@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Motion Planning Basics: How Robots Find Safe Paths</title>
+<meta name="description" content="Robot motion planning basics: configuration space, sampling-based planners like RRT and PRM, trajectory optimisation, collision checking and how planning meets learning.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-motion-planning-basics.html"><meta property="og:title" content="Robot Motion Planning Basics: How Robots Find Safe Paths"><meta property="og:description" content="Robot motion planning basics: configuration space, sampling-based planners like RRT and PRM, trajectory optimisation, collision checking and how planning meets learning."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-motion-planning-basics.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Motion Planning Basics: How Robots Find Safe Paths","description":"Robot motion planning basics: configuration space, sampling-based planners like RRT and PRM, trajectory optimisation, collision checking and how planning meets learning.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-motion-planning-basics.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Motion Planning Basics","item":"https://robotembodiment.com/articles/robot-motion-planning-basics.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Motion Planning Basics: How Robots Find Safe Paths"><meta name="twitter:description" content="Robot motion planning basics: configuration space, sampling-based planners like RRT and PRM, trajectory optimisation, collision checking and how planning meets learning."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Planning</div><h1>Robot Motion Planning Basics</h1><p class="muted">Motion planning is how a robot decides how to move from here to there without hitting anything. It sits between a goal and the controller that carries it out.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>The planning problem</h2>
+<p>Suppose a robot arm must move a cup from the table to a shelf. The goal is clear, but the route is not. The arm has several joints, the shelf has edges, the table holds other objects and the arm must not hit its own body. Motion planning is the process of finding a sequence of configurations that leads from the start to the goal while avoiding collisions and respecting limits.</p>
+<p>It is a classical field in robotics with decades of work behind it, and it remains essential even in the era of learned policies. Many deployed systems use planning for the large motions and learning for the parts that are hard to model.</p>
+<h2>Configuration space</h2>
+<p>A key idea is configuration space. A configuration is a full description of the robot's pose, usually the list of joint values. For an arm with six joints, a configuration is a point in a six-dimensional space. Obstacles in the real world become forbidden regions in that space. Planning then becomes finding a path for a single point through free regions, instead of moving a complicated body through a cluttered room.</p>
+<p>The difficulty is dimension. Each added joint adds an axis, and the volume of the space grows quickly. Exhaustive search over all configurations becomes impractical for arms with many joints, which is why planners rely on sampling and heuristics.</p>
+<h2>Search-based planning</h2>
+<p>For mobile robots moving on a floor, the space is small, and grid-based methods like A* and its variants work well. The map is divided into cells, each marked free or occupied, and the planner searches for the cheapest path. These planners are reliable and give clear guarantees, but they scale poorly to high-dimensional arms.</p>
+<h2>Sampling-based planning</h2>
+<p>Sampling-based planners handle high dimensions by exploring the space with random samples instead of covering it all.</p>
+<ul>
+<li>Probabilistic roadmaps sample many random configurations, discard those in collision, connect nearby ones with collision-free links and then search the resulting graph. They suit repeated queries in the same environment.</li>
+<li>Rapidly-exploring random trees grow a tree from the start by repeatedly picking a random point and extending the nearest branch toward it. They suit single queries.</li>
+<li>Variants add optimisation so that the path improves with more computing time.</li>
+</ul>
+<p>These methods are probabilistically complete: given enough time, they will find a path if one exists. Their paths can be jagged, so a smoothing step usually follows.</p>
+<h2>Trajectory optimisation</h2>
+<p>Instead of searching for a path, trajectory optimisation starts with a rough guess and improves it. The planner defines a cost, such as path length, smoothness, energy or distance from obstacles, and adjusts the trajectory to reduce it while meeting constraints. Several well-known planners use this approach. It produces smooth motion and can include dynamics, but it can get stuck in a poor local solution, so many systems combine a sampling-based first guess with optimisation.</p>
+<h2>Collision checking</h2>
+<p>Whatever the method, a planner constantly asks whether a configuration is safe. Collision checking uses geometric models of the robot and the world. Forward kinematics places each link, and the checker tests for overlap with obstacles and with other links. Simplified shapes, such as spheres and boxes around links, make checking fast. The quality of the world model is a limit: if the camera data is noisy or the obstacle is not in the map, the plan can fail. Perception and planning are tightly connected; see <a href="robot-sensors-proprioception-and-exteroception.html">robot sensors explained</a>.</p>
+<h2>Planning for mobile manipulation and legged robots</h2>
+<p>Real tasks often involve a moving base and an arm at once, or legs that make and break contact with the ground. Planning for these systems is harder. Contacts are discrete events, balance constraints apply and the number of choices grows. Legged robots typically split the problem: a high-level planner picks footholds or a rough path, while a controller handles balance. This layered design appears in the <a href="humanoid-robot-control.html">humanoid control stack</a>.</p>
+<h2>Where planning meets learning</h2>
+<p>Learning and planning are not rivals. Several combinations are in use.</p>
+<ul>
+<li>Learned policies for contact-rich steps, such as inserting a part, with a classical planner moving the arm to the starting pose.</li>
+<li>Learned sampling distributions that guide planners toward likely good regions.</li>
+<li>Learned collision or cost functions that speed up evaluation.</li>
+<li>Learned world models that let a planner imagine outcomes before acting. See <a href="world-models-for-robotics.html">world models for robotics</a>.</li>
+<li>Language models that propose task steps, with a motion planner making each step feasible.</li>
+</ul>
+<p>The advantage of planning is that its behaviour can be checked and explained. The advantage of learning is its flexibility with messy perception and unmodelled contact. Mixed systems try to capture both.</p>
+<h2>Limits and practical notes</h2>
+<ul>
+<li>Planning needs a decent model of the robot and the scene. Errors in either show up as collisions or failed plans.</li>
+<li>Real-time replanning is needed in changing scenes, which requires fast computation.</li>
+<li>Plans must respect actuator limits, which links to <a href="robot-actuators-electric-hydraulic-series-elastic.html">actuator design</a>.</li>
+<li>Plans near people need extra margins and speed limits for <a href="robot-safety-and-human-robot-interaction.html">safety</a>.</li>
+</ul>
+<p>Understanding motion planning helps cut through claims about robot autonomy. A smooth demonstration may rest on a learned policy, a planner or, often, both.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Motion_planning" rel="noopener">Motion planning (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Rapidly-exploring_random_tree" rel="noopener">Rapidly-exploring random tree (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Probabilistic_roadmap" rel="noopener">Probabilistic roadmap (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Collision_detection" rel="noopener">Collision detection (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-kinematics-explained.html">Robot Kinematics Explained</a>
+<a href="humanoid-robot-control.html">The Humanoid Robot Control Stack</a>
+<a href="robot-manipulation-explained.html">Robot Manipulation Explained</a>
+<a href="world-models-for-robotics.html">World Models for Robotics</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
