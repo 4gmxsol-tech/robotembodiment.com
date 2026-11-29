@@ -1,15 +1,17 @@
 (() => {
   if (window.__adsterraEditorialObserver) return;
+  const NATIVE_KEY = "ee40eacbb9e453c7778b8a616c4a477c";
+  const UNITS = {
+    wide: {key: "c28cd42f99bee569995c742639222090", width: 728, height: 90},
+    rect: {key: "41fd364430090f4e142dd24f1dc040fd", width: 300, height: 250}
+  };
   const mountAds = () => {
     const main = document.querySelector("main");
     if (!main || main.querySelector("[data-adsterra-slot]")) return false;
-    // Existing manually embedded ad units already monetize this article; avoid stacking.
-    if (main.querySelector('.ad-placement, [aria-label="Advertisement"] iframe, iframe[src*="adsterra"], script[src*="adsterra"], script[src*="highrevenueformat"], script[src*="bauval.org"], script[src*="bicea.org"]')) return true;
-    const paragraphs = [...main.querySelectorAll("article p, .article-body p, .content-section p, .article-content p, main p")]
-      .filter(p => p.textContent.trim().length > 45 && !p.closest("nav, footer, header, [aria-label='Advertisement']"));
+    const paragraphs = [...main.querySelectorAll("article p, main p")]
+      .filter(p => p.textContent.trim().length > 45 && !p.closest("nav, footer, header, aside, [aria-label='Advertisement']"));
     if (!paragraphs.length) return false;
     const makeSlot = (kind) => {
-      const wide = kind === "banner";
       const slot = document.createElement("section");
       slot.dataset.adsterraSlot = kind;
       slot.setAttribute("aria-label", "Advertisement");
@@ -17,34 +19,50 @@
       const label = document.createElement("p");
       label.textContent = "ADVERTISEMENT";
       label.style.cssText = "font-size:11px;font-weight:600;letter-spacing:.12em;margin:0 0 10px;color:#777;";
-      const frame = document.createElement("div");
-      frame.style.cssText = `width:${wide ? 320 : 300}px;max-width:100%;min-height:${wide ? 50 : 250}px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;`;
-      // Each ad runs in its own frame so its atOptions global cannot collide with another unit.
-      const adFrame = document.createElement("iframe");
-      adFrame.title = "Advertisement";
-      adFrame.loading = "lazy";
-      adFrame.width = wide ? "320" : "300";
-      adFrame.height = wide ? "50" : "250";
-      adFrame.style.cssText = "display:block;border:0;max-width:100%;margin:0 auto;";
-      adFrame.setAttribute("scrolling", "no");
-      const adKey = wide ? "2209ef0cfff2a4129317e1761af59d13" : "3e536f54144c351cf061de39db30858d";
-      const adHost = wide ? "https://bicea.org/22/2209ef0cfff2a4129317e1761af59d13" : "https://bicea.org/22/3e536f54144c351cf061de39db30858d";
-      adFrame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><script>var atOptions={key:'${adKey}',format:'iframe',height:${wide ? 50 : 250},width:${wide ? 320 : 300},params:{}};<\/script><script src="${adHost}"><\/script></body></html>`;
-      frame.append(adFrame);
-      slot.append(label, frame);
+      slot.append(label);
       return slot;
     };
-    // Keep the opening readable: place the rectangle after paragraph two when possible.
-    const firstIndex = paragraphs.length >= 3 ? 1 : 0;
-    paragraphs[firstIndex].insertAdjacentElement("afterend", makeSlot("rectangle"));
-    // Longer articles get one compact banner around the middle; short articles get one unit.
-    if (paragraphs.length >= 7) {
-      const midpoint = paragraphs[Math.floor(paragraphs.length * 0.6)];
-      if (midpoint && midpoint !== paragraphs[firstIndex]) midpoint.insertAdjacentElement("afterend", makeSlot("banner"));
-    }
+    const makeBanner = () => {
+      // 728x90 on desktop-width screens, 300x250 otherwise. Own frame avoids atOptions collisions.
+      const u = window.matchMedia("(min-width: 820px)").matches ? UNITS.wide : UNITS.rect;
+      const slot = makeSlot("banner");
+      const frame = document.createElement("div");
+      frame.style.cssText = "width:" + u.width + "px;max-width:100%;min-height:" + u.height + "px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;";
+      const f = document.createElement("iframe");
+      f.title = "Advertisement";
+      f.loading = "lazy";
+      f.width = String(u.width);
+      f.height = String(u.height);
+      f.style.cssText = "display:block;border:0;max-width:100%;margin:0 auto;";
+      f.setAttribute("scrolling", "no");
+      f.srcdoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><script>var atOptions={key:\'' + u.key + '\',format:\'iframe\',height:' + u.height + ',width:' + u.width + ',params:{}};<\/script><script src="https://bauval.org/22/' + u.key + '"><\/script></body></html>';
+      frame.append(f);
+      slot.append(frame);
+      return slot;
+    };
+    const makeNative = () => {
+      const slot = makeSlot("native");
+      const box = document.createElement("div");
+      box.id = "container-" + NATIVE_KEY;
+      const s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("data-cfasync", "false");
+      s.setAttribute("fetchpriority", "high");
+      s.src = "https://bauval.org/21/" + NATIVE_KEY;
+      slot.append(box);
+      return {slot, script: s};
+    };
+    // Banner after the second paragraph.
+    paragraphs[paragraphs.length >= 3 ? 1 : 0].insertAdjacentElement("afterend", makeBanner());
+    // Native banner near the end of the article body, before the closing section.
+    const article = main.querySelector("article") || main;
+    const n = makeNative();
+    const heads = [...article.querySelectorAll("h2")];
+    const last = heads.length > 1 ? heads[heads.length - 1] : null;
+    if (last) last.insertAdjacentElement("beforebegin", n.slot); else article.appendChild(n.slot);
+    n.slot.appendChild(n.script);
     return true;
   };
-  // Some article templates load their text asynchronously; observe until content is rendered.
   if (mountAds()) return;
   const observer = new MutationObserver(() => {
     if (mountAds()) {
@@ -54,6 +72,5 @@
   });
   window.__adsterraEditorialObserver = observer;
   observer.observe(document.documentElement, {childList:true,subtree:true});
-  // Do not keep observing indefinitely on utility or error pages.
   window.setTimeout(() => { observer.disconnect(); window.__adsterraEditorialObserver = null; }, 15000);
 })();

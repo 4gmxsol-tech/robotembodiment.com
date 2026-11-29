@@ -4,7 +4,7 @@
   window.__publicationAdConsentInitialized = true;
 
   const ENGINE_URL = "/assets/js/adsterra-ads-engine.js";
-  const ALLOWED_HOSTS = ["bicea.org", "bauval.org", "highrevenueformat.com", "www.highrevenueformat.com"];
+  const ALLOWED_HOSTS = ["bauval.org", "highrevenueformat.com", "www.highrevenueformat.com"];
   function renderManualSlots() {
     document.querySelectorAll("[data-adsterra-manual-slot]").forEach((placeholder) => {
       const key = (placeholder.getAttribute("data-adsterra-ad-key") || "").trim();
