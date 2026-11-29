@@ -144,5 +144,17 @@
     document.head.appendChild(s);
   }
 
+
+  // Advertising: load the ad controller on article pages only.
+  // Sale and handoff pages never load ads.
+  try{
+    const p=(window.location&&window.location.pathname)||'';
+    if(p.indexOf('/articles/')===0 && !window.__publicationAdConsentInitialized){
+      const ad=document.createElement('script');
+      ad.src='/assets/js/adsterra-ads.js';ad.async=true;
+      document.head.appendChild(ad);
+    }
+  }catch(_){}
+
   root.dataset.reReady='true';
 })();
