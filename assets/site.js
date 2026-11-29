@@ -127,7 +127,7 @@
   }
   // SEO: add a lightweight breadcrumb graph for pages that do not already provide one.
   if(!document.querySelector('script[data-re-breadcrumb]')){
-    const path=location.pathname.replace(/\\/$/,'').split('/').filter(Boolean);
+    const path=location.pathname.replace(/\/$/,'').split('/').filter(Boolean);
     const items=[{name:'Robot Embodiment',item:'https://robotembodiment.com/'}];
     if(path.length){
       const hubs={articles:'articles.html',research:'research.html',models:'models.html',robots:'robots.html',companies:'companies.html',signals:'signals.html',concepts:'concepts.html'};
