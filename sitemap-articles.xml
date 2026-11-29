@@ -1,1 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://robotembodiment.com/articles.html</loc></url><url><loc>https://robotembodiment.com/articles/what-is-robot-embodiment.html</loc></url><url><loc>https://robotembodiment.com/articles/cross-embodiment-learning.html</loc></url><url><loc>https://robotembodiment.com/articles/robot-foundation-models.html</loc></url><url><loc>https://robotembodiment.com/articles/vision-language-action-models.html</loc></url><url><loc>https://robotembodiment.com/articles/humanoid-robot-learning.html</loc></url><url><loc>https://robotembodiment.com/articles/sim-to-real-robotics.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://robotembodiment.com/articles.html</loc></url><url><loc>https://robotembodiment.com/articles/what-is-robot-embodiment.html</loc></url><url><loc>https://robotembodiment.com/articles/cross-embodiment-learning.html</loc></url><url><loc>https://robotembodiment.com/articles/robot-foundation-models.html</loc></url><url><loc>https://robotembodiment.com/articles/vision-language-action-models.html</loc></url><url><loc>https://robotembodiment.com/articles/humanoid-robot-learning.html</loc></url><url><loc>https://robotembodiment.com/articles/sim-to-real-robotics.html</loc></url>  <url><loc>https://robotembodiment.com/articles/robot-kinematics-explained.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-end-effectors-grippers-and-hands.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/tactile-sensing-for-robot-hands.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-actuators-electric-hydraulic-series-elastic.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-action-spaces-joint-vs-cartesian.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-motion-planning-basics.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-sensors-proprioception-and-exteroception.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/robot-safety-and-human-robot-interaction.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/reinforcement-learning-for-robots.html</loc></url>
+  <url><loc>https://robotembodiment.com/articles/legged-vs-wheeled-robots.html</loc></url>
+</urlset>
