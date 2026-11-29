@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legged vs Wheeled Robots: Choosing How a Robot Moves</title>
+<meta name="description" content="Legged vs wheeled robots compared: efficiency, terrain, stability, cost, humanoids, quadrupeds, wheel-leg hybrids and what locomotion means for embodied AI.">
+<link rel="canonical" href="https://robotembodiment.com/articles/legged-vs-wheeled-robots.html"><meta property="og:title" content="Legged vs Wheeled Robots: Choosing How a Robot Moves"><meta property="og:description" content="Legged vs wheeled robots compared: efficiency, terrain, stability, cost, humanoids, quadrupeds, wheel-leg hybrids and what locomotion means for embodied AI."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/legged-vs-wheeled-robots.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Legged vs Wheeled Robots: Choosing How a Robot Moves","description":"Legged vs wheeled robots compared: efficiency, terrain, stability, cost, humanoids, quadrupeds, wheel-leg hybrids and what locomotion means for embodied AI.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/legged-vs-wheeled-robots.html","datePublished":"2026-11-29","dateModified":"2026-11-29","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Legged vs Wheeled Robots","item":"https://robotembodiment.com/articles/legged-vs-wheeled-robots.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Legged vs Wheeled Robots: Choosing How a Robot Moves"><meta name="twitter:description" content="Legged vs wheeled robots compared: efficiency, terrain, stability, cost, humanoids, quadrupeds, wheel-leg hybrids and what locomotion means for embodied AI."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Locomotion</div><h1>Legged vs Wheeled Robots</h1><p class="muted">Wheels are efficient and simple. Legs go where wheels cannot. The right choice depends on where the robot will work, and the answer is often a mix.</p><div class="article-meta">Published November 29, 2026 · Updated November 29, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>A question about the environment</h2>
+<p>Whether a robot should walk or roll is a question about the place it will work. A warehouse floor is flat, smooth and designed for carts. A house has stairs, thresholds and furniture. A construction site, a forest or a disaster zone offers uneven ground with few regular surfaces. The design that suits one of these often performs poorly in another.</p>
+<h2>The case for wheels</h2>
+<p>Wheeled robots have clear strengths.</p>
+<ul>
+<li>Efficiency: on a flat surface, rolling uses much less energy than walking, since the robot does not lift and drop its mass at each step.</li>
+<li>Simplicity: fewer actuators and a simpler control problem. A differential-drive base needs two driven wheels.</li>
+<li>Stability: a base with three or more wheels in contact is statically stable, meaning it does not fall over when it stops.</li>
+<li>Speed and payload: wheeled platforms can carry heavy loads and move fast on suitable surfaces.</li>
+<li>Cost and reliability: wheels and motors are mature, widely available and easy to maintain.</li>
+</ul>
+<p>This explains why most commercial mobile robots in warehouses, hospitals and factories use wheels. If the environment has been designed for wheels, adding legs mostly adds cost.</p>
+<h2>Limits of wheels</h2>
+<p>Wheels struggle with discrete obstacles. A step taller than a fraction of the wheel's radius is a barrier. Stairs, curbs, gaps, loose ground and steep slopes can stop a wheeled robot or require large wheels, tracks or special mechanisms. Tracked designs cope better with rough ground, but they are heavier and less efficient, and turning can damage some surfaces.</p>
+<h2>The case for legs</h2>
+<p>Legs make and break contact at chosen points, so they need only isolated footholds. This allows climbing stairs, stepping over obstacles and crossing broken ground. A legged robot can also change its body height, adjust posture and use the same limbs for balance and, in some designs, for manipulation. Environments built for people, with stairs and narrow doorways, fit legged and humanoid forms by design, which is a central argument for humanoids.</p>
+<h2>Costs of legs</h2>
+<p>Legs bring penalties.</p>
+<ul>
+<li>Control complexity: balancing on one or two legs is an active task. Even four-legged robots must manage contact timing and slip.</li>
+<li>Energy: walking is generally less efficient than rolling on flat ground, and battery life is shorter for the same payload.</li>
+<li>Mechanical load: legs take impacts at each step, which demands strong, durable actuators and good shock handling. See <a href="robot-actuators-electric-hydraulic-series-elastic.html">robot actuators explained</a>.</li>
+<li>Cost and weight: more joints and more actuators.</li>
+<li>Fall risk: a legged robot that loses balance can fall, with risk to itself and others.</li>
+</ul>
+<h2>Quadrupeds and bipeds</h2>
+<p>Four-legged robots are more stable than two-legged ones. At several points in their gait, three or four feet are on the ground, which makes balance easier and allows reliable rough-terrain walking. They suit inspection and carrying tasks.</p>
+<p>Two-legged humanoids walk with a narrower support area. Balance control relies on concepts such as the centre of mass and the zero moment point, along with whole-body control, covered in the <a href="humanoid-robot-control.html">humanoid control stack</a>. The reward is a form that fits human spaces and tools. The cost is greater difficulty and a higher risk of falls.</p>
+<h2>Hybrid designs</h2>
+<p>Designers also combine approaches.</p>
+<ul>
+<li>Wheeled-legged robots put wheels at the end of legs, so they roll on smooth ground and step over obstacles.</li>
+<li>Humanoid upper bodies on wheeled bases give arms and a head with the simple mobility of a cart. Many current research and early commercial manipulators take this route, because manipulation is often the harder challenge and a stable base helps it.</li>
+<li>Legged robots with the ability to switch to a kneeling or crawling posture on certain terrain.</li>
+</ul>
+<p>These are practical compromises, and they show that the choice is not strictly between two options.</p>
+<h2>Locomotion and learning</h2>
+<p>Locomotion is where reinforcement learning has been most successful. Controllers for quadrupeds and bipeds are frequently trained in simulation with randomised terrain and disturbances, then deployed on hardware, as described in <a href="reinforcement-learning-for-robots.html">reinforcement learning for robots</a>. Wheeled navigation tends to rely on mapping, localisation and planning, with learning used for perception and for handling people and clutter.</p>
+<p>For embodiment research, locomotion shows how much the body decides. A walking policy depends on leg length, mass distribution, actuator strength and foot shape. Moving it to a different robot usually needs retraining or careful adaptation, a clear example of the <a href="robot-embodiment-gap.html">embodiment gap</a>.</p>
+<h2>How to choose</h2>
+<p>Ask these questions in order.</p>
+<p>1. What terrain will the robot meet, including stairs, ramps and doorways?</p>
+<p>2. How far and how long must it travel per charge?</p>
+<p>3. What payload does it carry?</p>
+<p>4. Does it share space with people, and what happens if it falls?</p>
+<p>5. What is the budget for hardware and maintenance?</p>
+<p>If the answers describe a flat, controlled place, wheels are the sensible choice. If they describe unstructured human spaces, legs or hybrids deserve a closer look. Whichever the choice, test in the real environment, because terrain surprises appear quickly.</p>
+<h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Legged_robot" rel="noopener">Legged robot (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Mobile_robot" rel="noopener">Mobile robot (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Zero_moment_point" rel="noopener">Zero moment point (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Quadrupedal_robot" rel="noopener">Quadrupedal robot (Wikipedia)</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="how-humanoid-robots-work.html">How Humanoid Robots Work</a>
+<a href="humanoid-robot-control.html">The Humanoid Robot Control Stack</a>
+<a href="reinforcement-learning-for-robots.html">Reinforcement Learning for Robots</a>
+<a href="robot-actuators-electric-hydraulic-series-elastic.html">Robot Actuators Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
