@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080d">
+<title>Gap Check: how hard is it to move a robot policy to another body?</title>
+<meta name="description" content="Free tool. Pick a source robot and a target robot and get an embodiment gap report: where they differ, the biggest blockers and a suggested transfer approach. Runs in your browser.">
+<link rel="canonical" href="https://robotembodiment.com/gap-check.html">
+<meta property="og:site_name" content="Robot Embodiment">
+<meta property="og:title" content="Gap Check: how hard is it to move a robot policy to another body?">
+<meta property="og:description" content="Pick two robots, get an embodiment gap report with blockers and a suggested transfer approach. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robotembodiment.com/gap-check.html">
+<meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gap Check","url":"https://robotembodiment.com/gap-check.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A rule-based estimator of the embodiment gap between two robots, with blockers and a suggested transfer approach."}</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+.gc{margin-top:8px}
+.gc-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin:24px 0 8px}
+.gc label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.gc select,.gc input[type=text],.gc input[type=number]{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:15px;box-sizing:border-box}
+.gc select:focus,.gc input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.gc button{cursor:pointer;font:inherit}
+.gc-swap{min-height:46px;width:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px}
+.gc-swap:hover{border-color:var(--accent)}
+.gc-custom{display:none;border:1px dashed var(--line);border-radius:12px;padding:16px;margin:10px 0;background:var(--panel)}
+.gc-custom.on{display:block}
+.gc-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gc-checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.gc-checks label{display:inline-flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;margin:0;color:var(--muted)}
+.gc-sum{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:24px;margin:22px 0}
+.gc-score{text-align:center}
+.gc-num{font-size:72px;font-weight:850;line-height:1;letter-spacing:-3px}
+.gc-tier{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.t-Low{color:#7be0a4;border-color:#2f6b4a}.t-Moderate{color:#e7d4a7;border-color:#7a6a3f}.t-High{color:#ffb27a;border-color:#8a5028}.t-Very{color:#ff8a8a;border-color:#8a3030}
+.gc-route{font-size:20px;font-weight:700;margin:0 0 6px}
+.gc-route span{color:var(--accent2)}
+.gc-axes{display:grid;gap:12px;margin:10px 0 26px}
+.gc-ax{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 16px}
+.gc-axh{display:flex;justify-content:space-between;gap:10px;font-weight:650}
+.gc-bar{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden;margin:8px 0}
+.gc-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7be0a4,#e7d4a7,#ff8a8a)}
+.gc-bar.na i{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px)}
+.gc-ax ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.55}
+.gc-ap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0 26px}
+.gc-apc{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}
+.gc-apc h3{margin:0 0 6px;font-size:17px}
+.gc-apc p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.gc-warn{border-left:3px solid #c98a3f;background:var(--panel);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:14px;color:var(--muted)}
+.gc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+.gc-btn{padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.gc-btn.p{background:var(--accent);border-color:var(--accent);color:#171510;font-weight:700}
+.gc-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:10px 0 20px}
+.gc-spec{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;font-size:14px;color:var(--muted)}
+.gc-spec b{color:var(--text)}
+.gc-spec a{word-break:break-all}
+.gc-conf{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px}
+table.gc-t{width:100%;border-collapse:collapse;font-size:14px}
+.gc-t th,.gc-t td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.gc-t th{color:var(--muted);font-size:12px;text-transform:uppercase}
+@media(max-width:720px){.gc-pick{grid-template-columns:1fr}.gc-swap{width:100%}.gc-sum{grid-template-columns:1fr}}
+@media print{header,.footer,.gc-pick,.gc-custom,.gc-actions,#gc-how{display:none!important}body{background:#fff;color:#000}.gc-sum,.gc-ax,.gc-apc,.gc-spec{border-color:#999;background:#fff;color:#000}.gc-ax ul,.gc-apc p,.gc-spec{color:#222}}
+</style>
+</head>
+<body>
+<header><nav class="w">
+<a class="brand" href="/">RobotEmbodiment.com</a>
+<div class="links">
+<a href="research.html">Research</a><a href="models.html">Models</a><a href="robots.html">Robots</a><a href="companies.html">Companies</a><a href="directory.html">Directory</a><a href="articles.html">Articles</a><a href="gap-check.html">Gap Check</a>
+</div>
+</nav></header>
+
+<main class="w page-hero gc">
+  <div class="ey page-kicker">Free tool · Embodiment gap</div>
+  <h1>Gap Check</h1>
+  <p class="hero-lead">How hard is it to move a robot policy from one body to another?</p>
+  <p class="muted">Pick a source and a target. You get a gap score on five axes, the biggest blockers and a suggested way to transfer. It runs in your browser. No signup, nothing is sent anywhere.</p>
+
+  <div class="gc-pick">
+    <div><label for="gc-a">Source (where the data or policy comes from)</label><select id="gc-a"></select></div>
+    <button class="gc-swap" id="gc-swap" title="Swap" aria-label="Swap source and target">⇄</button>
+    <div><label for="gc-b">Target (where you want to run it)</label><select id="gc-b"></select></div>
+  </div>
+  <div class="gc-custom" id="gc-ca"></div>
+  <div class="gc-custom" id="gc-cb"></div>
+
+  <div id="gc-out" aria-live="polite"></div>
+
+  <div id="gc-how">
+  <h2 style="margin-top:40px">How the score works</h2>
+  <p class="muted">Gap Check is a rule-based planning aid. It compares published specs on five axes, scores each from 0 (no gap) to 100 (large gap) and averages them with the weights below. Axes with unknown data are left out and the report shows how much data it had. It is not a research result, it has not been validated against real transfer experiments, and it is not a safety check. Always test on hardware at low speed.</p>
+  <table class="gc-t"><thead><tr><th>Axis</th><th>Weight</th><th>What raises the gap</th></tr></thead><tbody>
+  <tr><td>Body and kinematics</td><td>25%</td><td>Different base type (fixed, wheeled, legged), different arm count, different arm DoF. Total DoF is used as a rough proxy when arm DoF is unknown.</td></tr>
+  <tr><td>Action space</td><td>20%</td><td>Few shared command types (joint position, velocity, torque, end-effector pose, base or locomotion commands, gripper, hand joints). Human video has no robot actions at all.</td></tr>
+  <tr><td>Sensing</td><td>20%</td><td>Different sensor sets (RGB, depth, wrist camera, force/torque, tactile, LiDAR). Left out when a sensor list is not known.</td></tr>
+  <tr><td>Dynamics and control rate</td><td>15%</td><td>Large ratio between control rates and between payloads. A human source adds a fixed penalty for different mass and forces.</td></tr>
+  <tr><td>Hand and contact</td><td>20%</td><td>Hand to gripper (or the reverse), missing end effector, different finger DoF.</td></tr>
+  </tbody></table>
+  <p class="muted" style="margin-top:12px">Tiers: Low under 25, Moderate 25 to 49, High 50 to 74, Very high 75 and up. Specs come from the sources listed on each spec card. Each spec card shows whether the numbers are from the manufacturer, a third party, or a typical setup. See also the <a href="articles/robot-embodiment-gap.html">embodiment gap guide</a> and <a href="articles/cross-embodiment-learning.html">cross-embodiment learning</a>.</p>
+  <p class="muted">Specs are checked against the linked sources. See the <a href="editorial-policy.html">editorial policy</a> for how corrections are handled.</p>
+  </div>
+</main>
+<footer class="footer"><div class="w"><a href="about.html">About</a><a href="sources.html">Sources</a><a href="editorial-policy.html">Editorial Policy</a><a href="privacy.html">Privacy</a></div></footer>
+<script src="assets/gapcheck.js"></script>
+<script>
+(function(){
+var GC=window.GapCheck,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CATS=[['arm','Robot arms'],['mobile','Mobile manipulators'],['humanoid','Humanoids'],['hand','Hands and grippers'],['human','Human data']];
+function fill(sel,val){var h='';CATS.forEach(function(c){var l=GC.ROBOTS.filter(function(r){return r.cat===c[0]});if(!l.length)return;h+='<optgroup label="'+c[1]+'">'+l.map(function(r){return'<option value="'+r.id+'">'+esc(r.name)+'</option>'}).join('')+'</optgroup>'});
+ h+='<optgroup label="Your own"><option value="custom">Custom specs...</option></optgroup>';sel.innerHTML=h;sel.value=val}
+var A=$('gc-a'),B=$('gc-b'),custom={a:null,b:null};
+var SENS=['rgb','depth','wrist_cam','joint_torque','ft_sensor','tactile','lidar'];
+function customForm(side){var d=custom[side]||{},id='c'+side;
+ var h='<b>Enter specs for your robot</b> <span class="muted" style="font-size:13px">Leave unknown fields empty. Unknown fields are left out of the score.</span><div class="gc-cg" style="margin-top:10px">'+
+ '<div><label>Name</label><input type="text" data-k="name" value="'+esc(d.name||'')+'" maxlength="40"></div>'+
+ '<div><label>Base</label><select data-k="base"><option value="fixed">Fixed</option><option value="wheeled">Wheeled</option><option value="legged">Legged</option></select></div>'+
+ '<div><label>Arms (0-2)</label><input type="number" data-k="arms" min="0" max="2" value="'+esc(d.arms==null?1:d.arms)+'"></div>'+
+ '<div><label>DoF per arm</label><input type="number" data-k="armDof" min="0" value="'+esc(d.armDof||'')+'"></div>'+
+ '<div><label>Total DoF</label><input type="number" data-k="totalDof" min="0" value="'+esc(d.totalDof||'')+'"></div>'+
+ '<div><label>End effector</label><select data-k="ee"><option value="gripper">Parallel gripper</option><option value="hand">Multi-finger hand</option><option value="none">None</option></select></div>'+
+ '<div><label>Hand DoF</label><input type="number" data-k="handDof" min="0" value="'+esc(d.handDof||'')+'"></div>'+
+ '<div><label>Payload (kg)</label><input type="number" data-k="payload" min="0" step="0.1" value="'+esc(d.payload||'')+'"></div>'+
+ '<div><label>Control rate (Hz)</label><input type="number" data-k="hz" min="0" value="'+esc(d.hz||'')+'"></div></div>'+
+ '<div class="gc-checks"><b style="color:var(--text)">Sensors:</b>'+SENS.map(function(s){return'<label><input type="checkbox" data-s="'+s+'"'+((d.sensors||[]).indexOf(s)>=0?' checked':'')+'> '+s.replace('_',' ')+'</label>'}).join('')+
+ '<label><input type="checkbox" data-k="sensorsKnown"'+(d.sensorsKnown?' checked':'')+'> I listed all of them</label></div>'+
+ '<div class="gc-checks"><b style="color:var(--text)">Commands it accepts:</b>'+Object.keys(GC.NAMES).map(function(s){return'<label><input type="checkbox" data-a="'+s+'"'+((d.actions||[]).indexOf(s)>=0?' checked':'')+'> '+GC.NAMES[s]+'</label>'}).join('')+'</div>';
+ var el=$('gc-'+id);el.innerHTML=h;if(d.base)el.querySelector('[data-k=base]').value=d.base;if(d.ee)el.querySelector('[data-k=ee]').value=d.ee;
+ el.oninput=el.onchange=function(){var o={sensors:[],actions:[]};el.querySelectorAll('[data-k]').forEach(function(x){o[x.dataset.k]=x.type==='checkbox'?x.checked:x.value});el.querySelectorAll('[data-s]').forEach(function(x){if(x.checked)o.sensors.push(x.dataset.s)});el.querySelectorAll('[data-a]').forEach(function(x){if(x.checked)o.actions.push(x.dataset.a)});custom[side]=o;run(true)}}
+function get(side){var v=(side==='a'?A:B).value;if(v==='custom')return GC.customRobot(custom[side]||{});return GC.ROBOTS.filter(function(r){return r.id===v})[0]}
+function conf(r){var m={manufacturer:'manufacturer',typical:'typical setup','third-party':'third party'};return'<span class="gc-conf">'+m[r.conf]+'</span>'}
+function spec(r){if(r.id==='custom')return'<div class="gc-spec"><b>'+esc(r.name)+'</b> <span class="gc-conf">entered by you</span></div>';
+ return'<div class="gc-spec"><b>'+esc(r.name)+'</b>'+conf(r)+'<br>'+esc(r.notes)+'<br>'+r.src.map(function(u){return'<a href="'+esc(u)+'" rel="noopener nofollow" target="_blank">'+esc(u.replace(/^https?:\/\/(www\.)?/,''))+'</a>'}).join('<br>')+'</div>'}
+function show(v){return v===null||v===undefined?'unknown':v}
+function render(r){
+ var tierCls='t-'+(r.tier==='Very high'?'Very':r.tier);
+ var h='<div class="gc-sum"><div class="gc-score"><div class="gc-num">'+(r.overall===null?'?':r.overall)+'</div><div class="gc-tier '+tierCls+'">'+esc(r.tier)+' gap</div><div class="muted" style="font-size:13px;margin-top:6px">data coverage '+r.coverage+'%</div></div><div>'+
+ '<p class="gc-route">'+esc(r.src.name)+' <span>→</span> '+esc(r.dst.name)+'</p>'+
+ '<p class="muted" style="margin:0">'+(r.blockers.length?'Biggest blockers: '+esc(r.blockers.join(', '))+'.':'No axis passed 40 out of 100.')+' Higher means harder. This is an estimate from published specs.</p></div></div>';
+ r.warnings.forEach(function(w){h+='<div class="gc-warn">'+esc(w)+'</div>'});
+ h+='<h2>Gap by axis</h2><div class="gc-axes">';
+ r.axes.forEach(function(a){h+='<div class="gc-ax"><div class="gc-axh"><span>'+esc(a.label)+' <span class="muted" style="font-weight:400;font-size:12px">weight '+Math.round(a.weight*100)+'%</span></span><span>'+(a.score===null?'not scored':a.score+'/100')+'</span></div>'+
+  '<div class="gc-bar'+(a.score===null?' na':'')+'"><i style="width:'+(a.score===null?100:a.score)+'%"></i></div><ul>'+a.why.map(function(w){return'<li>'+esc(w)+'</li>'}).join('')+'</ul></div>'});
+ h+='</div><h2>Suggested approach</h2><div class="gc-ap">'+r.approach.map(function(p,i){return'<div class="gc-apc"><div class="ey">Step '+(i+1)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p><a href="'+esc(p.guide[0])+'">Read: '+esc(p.guide[1])+' →</a></div>'}).join('')+'</div>';
+ h+='<p class="muted">A small amount of data from the target robot usually closes what rules cannot predict. Test slowly, and keep a safe stop within reach.</p>';
+ h+='<div class="gc-actions"><button class="gc-btn p" id="gc-share">Copy link to this result</button><button class="gc-btn" onclick="window.print()">Print or save as PDF</button></div>';
+ h+='<h2>Specs used</h2><div class="gc-specs">'+spec(r.src)+spec(r.dst)+'</div>';
+ $('gc-out').innerHTML=h;
+ $('gc-share').onclick=function(){var b=this;navigator.clipboard.writeText(location.href).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link to this result'},1800)},function(){b.textContent='Copy failed, copy the address bar'})}}
+function enc(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return''}}
+function dec(s){try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function run(keep){
+ $('gc-ca').classList.toggle('on',A.value==='custom');$('gc-cb').classList.toggle('on',B.value==='custom');
+ if(!keep){if(A.value==='custom'&&!$('gc-ca').innerHTML)customForm('a');if(B.value==='custom'&&!$('gc-cb').innerHTML)customForm('b')}
+ var a=get('a'),b=get('b');if(!a||!b)return;var r=GC.evaluate(a,b);render(r);
+ var p=['a='+A.value,'b='+B.value];if(A.value==='custom'&&custom.a)p.push('ca='+enc(custom.a));if(B.value==='custom'&&custom.b)p.push('cb='+enc(custom.b));
+ history.replaceState(null,'','#'+p.join('&'))}
+var q={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)q[x.slice(0,i)]=x.slice(i+1)});
+function valid(v){return v==='custom'||GC.ROBOTS.some(function(r){return r.id===v})}
+fill(A,valid(q.a)?q.a:'human-video');fill(B,valid(q.b)?q.b:'unitree-g1');
+if(q.ca)custom.a=dec(q.ca);if(q.cb)custom.b=dec(q.cb);
+if(A.value==='custom')customForm('a');if(B.value==='custom')customForm('b');
+A.onchange=B.onchange=function(){run(false)};
+$('gc-swap').onclick=function(){var t=A.value;A.value=B.value;B.value=t;var c=custom.a;custom.a=custom.b;custom.b=c;['a','b'].forEach(function(s){$('gc-c'+s).innerHTML='';if((s==='a'?A:B).value==='custom')customForm(s)});run(true)};
+run(true);
+})();
+</script>
+</body>
+</html>
