@@ -15,8 +15,8 @@
     { id: 'xarm7', name: 'UFACTORY xArm 7', maker: 'UFACTORY', cat: 'arm', base: 'fixed', arms: 1, armDof: 7, totalDof: 7, ee: 'gripper', handDof: 1, payload: 3.5, hz: null, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'joint_vel', 'eef_pose'], conf: 'manufacturer',
       notes: '7 DoF, 3.5 kg payload, 700 mm reach, +/-0.1 mm repeatability. Gripper assumed.',
       src: ['https://www.shop.ufactory.cc/products/xarm-7', 'https://docs.xarm.ufactory.cc/8.technical_specifications.html'] },
-    { id: 'aloha-viperx', name: 'ALOHA bimanual (ViperX 300)', maker: 'Stanford / Trossen', cat: 'arm', base: 'fixed', arms: 2, armDof: 6, totalDof: 14, ee: 'gripper', handDof: 1, payload: 0.75, hz: 50, sensors: ['rgb', 'wrist_cam'], sensorsKnown: true, actions: ['joint_pos', 'gripper_width'], conf: 'manufacturer',
-      notes: 'Two 6-DoF follower arms plus grippers, 0.75 kg working payload. 50 Hz is the control rate used in the ALOHA paper. Four cameras (top, front, two wrist).',
+    { id: 'aloha-viperx', name: 'ALOHA bimanual (ViperX 300)', maker: 'Stanford / Trossen', cat: 'arm', base: 'fixed', arms: 2, armDof: 6, totalDof: 14, ee: 'gripper', handDof: 1, payload: 0.75, hz: 50, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'gripper_width'], conf: 'manufacturer',
+      notes: 'Two 6-DoF follower arms plus grippers, 0.75 kg working payload. 50 Hz is the control rate used in the ALOHA paper. Four cameras (top, front, two wrist); camera views are not scored. The 50 Hz teleoperation and recording rate and joint-position actions are stated in the ALOHA paper.',
       src: ['https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/avx300s.html', 'https://tonyzhaozh.github.io/aloha/aloha.pdf'] },
     { id: 'so-101', name: 'SO-101 (LeRobot)', maker: 'Hugging Face / community', cat: 'arm', base: 'fixed', arms: 1, armDof: 5, totalDof: 6, ee: 'gripper', handDof: 1, payload: null, hz: null, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'gripper_width'], conf: 'typical',
       notes: 'Low-cost arm with six Feetech STS3215 servos (five joints plus gripper). Camera setup is up to the builder, so sensing is left unknown.',
@@ -27,19 +27,19 @@
     { id: 'unitree-g1', name: 'Unitree G1 (EDU, Dex3-1)', maker: 'Unitree', cat: 'humanoid', base: 'legged', arms: 2, armDof: 5, totalDof: 23, ee: 'hand', handDof: 7, payload: 3, hz: null, sensors: ['tactile'], sensorsKnown: false, actions: ['joint_pos', 'joint_vel', 'locomotion_cmd', 'hand_joint'], conf: 'manufacturer',
       notes: '23 to 43 DoF depending on version, 5 DoF per arm, about 3 kg arm load. The EDU version can carry the 7-DoF Dex3-1 three-finger hand with 33 tactile sensors. Camera set not taken from a source.',
       src: ['https://www.unitree.com/g1/', 'https://www.unitree.com/Dex3-1/', 'https://support.unitree.com/home/en/G1_developer/about_G1'] },
-    { id: 'unitree-h1', name: 'Unitree H1', maker: 'Unitree', cat: 'humanoid', base: 'legged', arms: 2, armDof: 4, totalDof: 19, ee: 'none', handDof: null, payload: null, hz: null, sensors: ['lidar', 'depth'], sensorsKnown: true, actions: ['joint_pos', 'joint_vel', 'locomotion_cmd'], conf: 'manufacturer',
+    { id: 'unitree-h1', name: 'Unitree H1', maker: 'Unitree', cat: 'humanoid', base: 'legged', arms: 2, armDof: 4, totalDof: 19, ee: 'none', handDof: null, payload: null, hz: null, sensors: ['lidar', 'depth'], sensorsKnown: false, actions: ['joint_pos', 'joint_vel', 'locomotion_cmd'], conf: 'manufacturer',
       notes: '19 DoF (4 per arm, 5 per leg, 1 waist), about 180 cm and 47 kg, 3D LiDAR plus depth camera. Hands are optional add-ons, so none is assumed.',
       src: ['https://www.unitree.com/h1/', 'https://support.unitree.com/home/en/H1_developer/About_H1'] },
     { id: 'agility-digit', name: 'Agility Digit', maker: 'Agility Robotics', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 16, ee: 'unknown', handDof: null, payload: 23, hz: null, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'locomotion_cmd'], conf: 'third-party',
       notes: 'Digit 5 payload up to 23 kg (50 lb) is from the manufacturer sheet. The 16 DoF figure is from a third-party spec page for an earlier version, and sources disagree on arm DoF, so arm DoF is left unknown.',
       src: ['https://resources.agilityrobotics.com/hubfs/Digit%205%20Product%20Sheet.pdf', 'https://www.humanoidaccessories.com/robots/digit-v4'] },
-    { id: 'figure-03', name: 'Figure 03', maker: 'Figure AI', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 30, ee: 'hand', handDof: null, payload: 20, hz: null, sensors: ['tactile', 'wrist_cam', 'rgb'], sensorsKnown: true, actions: ['joint_pos', 'locomotion_cmd', 'hand_joint'], conf: 'third-party',
-      notes: '173 cm, 61 kg, 20 kg payload, tactile fingertips and palm cameras. The 30 DoF count comes from a third-party database, not from Figure.',
+    { id: 'figure-03', name: 'Figure 03', maker: 'Figure AI', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 30, ee: 'hand', handDof: null, payload: 20, hz: null, sensors: ['tactile', 'wrist_cam', 'rgb'], sensorsKnown: false, actions: ['joint_pos', 'locomotion_cmd', 'hand_joint'], conf: 'third-party',
+      notes: '173 cm, 61 kg, 20 kg payload. Figure confirms tactile fingertips and an embedded palm camera in each hand. Height, weight, payload and the 30 DoF count come from a third-party database, not from the Figure page, so they are rough.',
       src: ['https://www.figure.ai/news/introducing-figure-03', 'https://humanoidarena.ai/robots/figure-03'] },
     { id: 'apptronik-apollo', name: 'Apptronik Apollo', maker: 'Apptronik', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 71, ee: 'unknown', handDof: null, payload: 25, hz: null, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'locomotion_cmd'], conf: 'third-party',
       notes: '173 cm, 73 kg, 25 kg payload. All numbers here come from a community-maintained database and the 71 DoF count probably includes hands, so treat it as rough.',
       src: ['https://humanoidarena.ai/robots/apptronik-apollo', 'https://apptronik.com/news-collection/apptronik-unveils-apollo'] },
-    { id: 'atlas', name: 'Boston Dynamics Atlas', maker: 'Boston Dynamics', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 56, ee: 'hand', handDof: null, payload: null, hz: null, sensors: ['tactile', 'rgb'], sensorsKnown: true, actions: ['joint_pos', 'locomotion_cmd', 'hand_joint'], conf: 'manufacturer',
+    { id: 'atlas', name: 'Boston Dynamics Atlas', maker: 'Boston Dynamics', cat: 'humanoid', base: 'legged', arms: 2, armDof: null, totalDof: 56, ee: 'hand', handDof: null, payload: null, hz: null, sensors: ['tactile', 'rgb'], sensorsKnown: false, actions: ['joint_pos', 'locomotion_cmd', 'hand_joint'], conf: 'manufacturer',
       notes: '1.9 m, 90 kg, 56 DoF, tactile fingers and palm, 360-degree camera view (spec sheet rev 10/15/2026).',
       src: ['https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf'] },
     { id: '1x-neo', name: '1X NEO', maker: '1X', cat: 'humanoid', base: 'legged', arms: 2, armDof: 7, totalDof: 75, ee: 'hand', handDof: 22, payload: 8.16, hz: null, sensors: [], sensorsKnown: false, actions: ['joint_pos', 'locomotion_cmd', 'hand_joint'], conf: 'manufacturer',
@@ -131,17 +131,30 @@
     why.push('Action interfaces are typical research interfaces, not a guarantee of what your setup exposes.');
     return { score: clamp(s), why: why };
   }
+  var INTRINSIC = ['force', 'tactile', 'lidar'];
+  function intr(l) {
+    var out = [];
+    l.forEach(function (x) {
+      var y = (x === 'joint_torque' || x === 'ft_sensor') ? 'force' : x;
+      if (INTRINSIC.indexOf(y) >= 0 && out.indexOf(y) < 0) out.push(y);
+    });
+    return out;
+  }
   function sen(a, b) {
-    if (!a.sensorsKnown || !b.sensorsKnown) {
-      return { score: null, why: ['Sensor suites are not fully known for ' + (!a.sensorsKnown && !b.sensorsKnown ? 'both sides' : (!a.sensorsKnown ? a.name : b.name)) + ', so sensing is not scored. Compare camera views and proprioception yourself.'] };
+    var cam = 'Cameras depend on how each robot is set up, so they are not scored: match camera views, image size and frame rate yourself.';
+    if (a.cat === 'human') return { score: 40, why: ['Human video carries no force, touch or joint-state signals. A policy that needs them cannot get them from the source data: +40.', cam] };
+    var sa = intr(a.sensors), sb = intr(b.sensors);
+    if (!sa.length) {
+      if (a.sensorsKnown) return { score: 0, why: ['The source relies on no force, tactile or LiDAR input, so there is nothing to lose on transfer.', cam] };
+      return { score: null, why: ['Built-in sensors of ' + a.name + ' are not fully known, so sensing is not scored.', cam] };
     }
-    var fam = function (l) { return l.map(function (x) { return (x === 'joint_torque' || x === 'ft_sensor') ? 'force' : x; }); };
-    var sa = fam(a.sensors), sb = fam(b.sensors);
-    var j = jacc(sa, sb), s = Math.round((1 - j) * 80);
+    if (!b.sensorsKnown) return { score: null, why: ['The source uses ' + sa.join(', ') + ' input, but the target sensor list is not fully known, so sensing is not scored.', cam] };
     var miss = sa.filter(function (x) { return sb.indexOf(x) < 0; });
-    var why = ['Source sensors: ' + (a.sensors.join(', ') || 'none listed') + '. Target sensors: ' + (b.sensors.join(', ') || 'none listed') + '.'];
-    if (miss.length) why.push('Joint torque and wrist force/torque sensing are grouped together as "force". Source inputs the target lacks: ' + miss.join(', ') + '.');
-    if (a.cat === 'human') why.push('Human video gives only RGB: no depth, force or joint state.');
+    var s = Math.round(60 * miss.length / sa.length);
+    var why = ['Source built-in sensing: ' + sa.join(', ') + '. Target: ' + (sb.join(', ') || 'none confirmed') + '.'];
+    if (miss.length) why.push('Source inputs the target lacks: ' + miss.join(', ') + ' (+' + s + ').');
+    else why.push('The target has every built-in sensing type the source uses.');
+    why.push('Joint torque and wrist force/torque sensing are grouped as "force". ' + cam);
     return { score: clamp(s), why: why };
   }
   function dyn(a, b) {
@@ -153,7 +166,7 @@
     }
     if (known(a.payload) && known(b.payload)) {
       var p = Math.min(50, Math.round(20 * Math.abs(Math.log(a.payload / b.payload) / Math.LN2)));
-      parts.push(p); why.push('Payload ' + a.payload + ' kg vs ' + b.payload + ' kg: +' + p + '.');
+      parts.push(p); why.push('Payload ' + a.payload + ' kg vs ' + b.payload + ' kg: +' + p + ' (vendors define payload differently, for example per arm or whole body, so this is rough).');
     }
     if (!parts.length) return { score: null, why: ['Control rate and payload are not known on both sides, so dynamics are not scored.'] };
     var avg = parts.reduce(function (x, y) { return x + y; }, 0) / parts.length;

@@ -95,7 +95,7 @@ table.gc-t{width:100%;border-collapse:collapse;font-size:14px}
   <table class="gc-t"><thead><tr><th>Axis</th><th>Weight</th><th>What raises the gap</th></tr></thead><tbody>
   <tr><td>Body and kinematics</td><td>25%</td><td>Different base type (fixed, wheeled, legged), different arm count, different arm DoF. Total DoF is used as a rough proxy when arm DoF is unknown.</td></tr>
   <tr><td>Action space</td><td>20%</td><td>Few shared command types (joint position, velocity, torque, end-effector pose, base or locomotion commands, gripper, hand joints). Human video has no robot actions at all.</td></tr>
-  <tr><td>Sensing</td><td>20%</td><td>Different sensor sets (RGB, depth, wrist camera, force/torque, tactile, LiDAR). Left out when a sensor list is not known.</td></tr>
+  <tr><td>Sensing</td><td>20%</td><td>Built-in sensing the source uses (force/torque, tactile, LiDAR) that the target lacks. Human video counts as having none. Cameras are not scored because they depend on how each robot is set up. Left out when the sensor list is not known.</td></tr>
   <tr><td>Dynamics and control rate</td><td>15%</td><td>Large ratio between control rates and between payloads. A human source adds a fixed penalty for different mass and forces.</td></tr>
   <tr><td>Hand and contact</td><td>20%</td><td>Hand to gripper (or the reverse), missing end effector, different finger DoF.</td></tr>
   </tbody></table>
