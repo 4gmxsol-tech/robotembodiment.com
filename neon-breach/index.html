@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Breach - 3D FPS prototype</title>
+<style>
+html,body{margin:0;height:100%;background:#05070c;overflow:hidden;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#fff;user-select:none}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}
+#cross i{position:absolute;background:#fff;opacity:.9;box-shadow:0 0 3px #000}
+#cross .h{left:0;top:12px;width:26px;height:2px}#cross .v{left:12px;top:0;width:2px;height:26px}
+#cross .gap{position:absolute;left:9px;top:9px;width:8px;height:8px;background:#05070c;}
+#hit{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #ff4d4d;border-radius:50%;opacity:0;transition:opacity .12s}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,0,0,.75));opacity:0;transition:opacity .25s}
+.bl{position:absolute;bottom:22px;left:26px}.br{position:absolute;bottom:22px;right:26px;text-align:right}.tl{position:absolute;top:18px;left:26px}.tr{position:absolute;top:18px;right:26px;text-align:right}
+.big{font-size:44px;font-weight:800;letter-spacing:-1px;text-shadow:0 2px 8px #000}.sm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+#hpbar{width:240px;height:10px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;margin-top:6px}#hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22d3a6,#7be0a4);transition:width .15s}
+#msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:34px;font-weight:800;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .4s;text-align:center}
+#menu{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(10,16,30,.6),rgba(3,5,10,.94));z-index:5}
+#menu .card{text-align:center;max-width:560px;padding:30px}
+#menu h1{font-size:64px;margin:0;letter-spacing:-2px;background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu p{color:#b8c0d8;line-height:1.6}
+#menu button{margin-top:14px;padding:14px 38px;font-size:19px;font-weight:800;border:0;border-radius:12px;background:#22d3ee;color:#04202a;cursor:pointer}
+kbd{background:#1a2236;border:1px solid #33405e;border-radius:6px;padding:1px 7px;font-size:13px}
+#wl{position:absolute;bottom:90px;right:26px;text-align:right;font-size:14px;opacity:.85}
+</style></head><body>
+<div id="hud">
+ <div id="vig"></div><div id="hit"></div>
+ <div id="cross"><i class="h"></i><i class="v"></i><div class="gap"></div></div>
+ <div class="tl"><div class="sm">Wave</div><div class="big" id="wave">1</div></div>
+ <div class="tr"><div class="sm">Score</div><div class="big" id="score">0</div></div>
+ <div class="bl"><div class="sm">Health</div><div class="big" id="hp">100</div><div id="hpbar"><i></i></div></div>
+ <div class="br"><div class="sm" id="wname">Rifle</div><div class="big"><span id="ammo">30</span><span style="font-size:22px;opacity:.6"> / <span id="res">120</span></span></div></div>
+ <div id="wl"><kbd>1</kbd> Rifle &nbsp; <kbd>2</kbd> Shotgun</div>
+ <div id="msg"></div>
+</div>
+<div id="menu"><div class="card"><h1>NEON BREACH</h1><p>Hold the arena against waves of drones. Low-poly 3D first-person shooter prototype. Everything you see and hear is generated in code.</p>
+<p><kbd>W A S D</kbd> move &nbsp; <kbd>Mouse</kbd> aim &nbsp; <kbd>Click</kbd> fire &nbsp; <kbd>R</kbd> reload &nbsp; <kbd>Shift</kbd> sprint &nbsp; <kbd>1</kbd><kbd>2</kbd> weapons &nbsp; <kbd>Space</kbd> jump</p>
+<button id="play">CLICK TO PLAY</button></div></div>
+<script type="module" src="game.js"></script>
+</body></html>
