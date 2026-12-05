@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point Clouds for Robots Explained: Formats, Filtering and Registration</title>
+<meta name="description" content="Point clouds for robots explained: what a point cloud is, where it comes from, common file formats, voxel filtering, plane fitting with RANSAC and ICP registration.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-point-clouds-explained.html"><meta property="og:title" content="Point Clouds for Robots Explained: Formats, Filtering and Registration"><meta property="og:description" content="Point clouds for robots explained: what a point cloud is, where it comes from, common file formats, voxel filtering, plane fitting with RANSAC and ICP registration."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-point-clouds-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Point Clouds for Robots Explained: Formats, Filtering and Registration", "description": "Point clouds for robots explained: what a point cloud is, where it comes from, common file formats, voxel filtering, plane fitting with RANSAC and ICP registration.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-point-clouds-explained.html", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Point Clouds for Robots Explained: Formats, Filtering and Registration", "item": "https://robotembodiment.com/articles/robot-point-clouds-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Point Clouds for Robots Explained: Formats, Filtering and Registration"><meta name="twitter:description" content="Point clouds for robots explained: what a point cloud is, where it comes from, common file formats, voxel filtering, plane fitting with RANSAC and ICP registration."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Perception</div><h1>Point Clouds for Robots Explained: Formats, Filtering and Registration</h1><p class="muted">A point cloud is a set of 3D points, each with x, y and z coordinates and sometimes color or intensity. Lidar and depth cameras produce them. Robots usually downsample, remove outliers, fit planes and align clouds before using them.</p><div class="article-meta">Published December 5, 2026 &middot; Updated December 5, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is a point cloud?</h2>
+<p>It is a list of points in space, measured by a sensor. There is no surface, only samples. Extra fields may include color, intensity or time.</p>
+<p>Sources include lidar, stereo cameras, time-of-flight cameras and structured light. See <a href="lidar-for-robots-explained.html">Lidar for Robots</a> and <a href="robot-cameras-and-depth-sensing-explained.html">Cameras and Depth Sensing</a>.</p>
+<h2>Which file formats are common?</h2>
+<table><thead><tr><th>Format</th><th>Common use</th></tr></thead><tbody><tr><td>PCD</td><td>Point Cloud Library native format</td></tr><tr><td>PLY</td><td>Meshes and clouds, widely supported</td></tr><tr><td>LAS/LAZ</td><td>Surveying and aerial lidar</td></tr><tr><td>ROS PointCloud2</td><td>Message type for live data in ROS</td></tr></tbody></table>
+<h2>How are clouds cleaned up?</h2>
+<ul><li>Voxel grid filter: keep one point per small cube to cut point count.</li><li>Statistical outlier removal: drop points far from their neighbors.</li><li>Crop box or pass-through filter: keep only the region of interest.</li><li>Ground removal: fit and remove the floor plane.</li></ul>
+<h2>How do robots use clouds?</h2>
+<p>RANSAC fits shapes such as planes by repeatedly testing random samples and keeping the model with most inliers. It is used to find tables and floors.</p>
+<p>Iterative closest point, or ICP, aligns two clouds by repeatedly matching nearest points and solving for the transform. It supports scan matching and object pose estimation. See <a href="robot-pose-estimation-explained.html">Pose Estimation</a> and <a href="slam-for-robots-explained.html">SLAM</a>.</p>
+<p>Open-source libraries include PCL and Open3D.</p>
+<h2>FAQ</h2>
+<h3>Why downsample?</h3>
+<p>Raw clouds can hold hundreds of thousands of points per frame, which is slow to process.</p>
+<h3>Does ICP always work?</h3>
+<p>No. It needs a good starting guess and enough shape detail, or it falls into a wrong match.</p>
+<h3>Is a point cloud a map?</h3>
+<p>Not yet. Clouds merged over time with poses can become a map.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="lidar-for-robots-explained.html">Lidar For Robots Explained</a><a href="robot-cameras-and-depth-sensing-explained.html">Robot Cameras And Depth Sensing Explained</a><a href="robot-pose-estimation-explained.html">Robot Pose Estimation Explained</a><a href="slam-for-robots-explained.html">Slam For Robots Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

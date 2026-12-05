@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URDF Explained: How Robots Are Described in ROS</title>
+<meta name="description" content="URDF explained: what links and joints are, which joint types exist, how xacro reduces repetition, how URDF differs from SDF, and how the description feeds the TF tree.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-urdf-robot-description-explained.html"><meta property="og:title" content="URDF Explained: How Robots Are Described in ROS"><meta property="og:description" content="URDF explained: what links and joints are, which joint types exist, how xacro reduces repetition, how URDF differs from SDF, and how the description feeds the TF tree."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-urdf-robot-description-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "URDF Explained: How Robots Are Described in ROS", "description": "URDF explained: what links and joints are, which joint types exist, how xacro reduces repetition, how URDF differs from SDF, and how the description feeds the TF tree.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-urdf-robot-description-explained.html", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "URDF Explained: How Robots Are Described in ROS", "item": "https://robotembodiment.com/articles/robot-urdf-robot-description-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="URDF Explained: How Robots Are Described in ROS"><meta name="twitter:description" content="URDF explained: what links and joints are, which joint types exist, how xacro reduces repetition, how URDF differs from SDF, and how the description feeds the TF tree."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Software</div><h1>URDF Explained: How Robots Are Described in ROS</h1><p class="muted">URDF, the Unified Robot Description Format, is an XML format that describes a robot's links, joints, shapes and inertia. ROS tools use it for visualization, kinematics and the TF tree. It describes one robot tree, so simulators often use SDF for worlds.</p><div class="article-meta">Published December 5, 2026 &middot; Updated December 5, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is URDF?</h2>
+<p>A URDF file lists the robot's rigid bodies, called links, and the joints that connect them. Each link can have visual shape, collision shape and inertial properties.</p>
+<p>The structure is a tree, with one root link and no loops. See <a href="robot-kinematics-explained.html">Robot Kinematics Explained</a>.</p>
+<h2>Which joint types does URDF support?</h2>
+<table><thead><tr><th>Type</th><th>Motion</th></tr></thead><tbody><tr><td>revolute</td><td>Rotation with limits</td></tr><tr><td>continuous</td><td>Rotation without limits</td></tr><tr><td>prismatic</td><td>Sliding with limits</td></tr><tr><td>fixed</td><td>No motion</td></tr><tr><td>floating</td><td>Six degrees of freedom</td></tr><tr><td>planar</td><td>Motion in a plane</td></tr></tbody></table>
+<h2>What are xacro and SDF?</h2>
+<p>Xacro is an XML macro language that generates URDF, so repeated parts such as wheels or fingers can be defined once with parameters.</p>
+<p>SDF, used by Gazebo, can describe whole worlds with several models, sensors and physics settings. URDF cannot describe closed kinematic loops. See <a href="robot-simulation-tools-explained.html">Robot Simulation Tools</a>.</p>
+<h2>How does URDF reach the rest of the system?</h2>
+<ul><li>robot_state_publisher reads it and publishes link transforms from joint states.</li><li>RViz draws the robot model from it.</li><li>MoveIt uses it for planning and collision checking.</li><li>Simulators spawn the robot from it.</li></ul>
+<p>Common errors are wrong inertia values, missing collision shapes and mixed units. Use meters and kilograms. See <a href="robot-coordinate-frames-and-transforms-explained.html">Coordinate Frames and Transforms</a>.</p>
+<h2>FAQ</h2>
+<h3>Is URDF only for ROS?</h3>
+<p>It started in ROS, but other tools can read it too.</p>
+<h3>Why do inertia values matter?</h3>
+<p>Simulation and dynamics use them, so bad values make motion look wrong.</p>
+<h3>Can URDF describe a parallel robot?</h3>
+<p>Not directly, because it does not support closed loops.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-kinematics-explained.html">Robot Kinematics Explained</a><a href="robot-coordinate-frames-and-transforms-explained.html">Robot Coordinate Frames And Transforms Explained</a><a href="robot-simulation-tools-explained.html">Robot Simulation Tools Explained</a><a href="robot-operating-system-ros-basics.html">Robot Operating System Ros Basics</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
