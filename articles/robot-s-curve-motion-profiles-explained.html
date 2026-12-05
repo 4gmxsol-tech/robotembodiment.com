@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion</title>
+<meta name="description" content="S-curve motion profiles explained: how trapezoidal and jerk-limited profiles differ, why limiting jerk reduces vibration, and how profile choice affects cycle time.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-s-curve-motion-profiles-explained.html"><meta property="og:title" content="S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion"><meta property="og:description" content="S-curve motion profiles explained: how trapezoidal and jerk-limited profiles differ, why limiting jerk reduces vibration, and how profile choice affects cycle time."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-s-curve-motion-profiles-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion", "description": "S-curve motion profiles explained: how trapezoidal and jerk-limited profiles differ, why limiting jerk reduces vibration, and how profile choice affects cycle time.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-s-curve-motion-profiles-explained.html", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion", "item": "https://robotembodiment.com/articles/robot-s-curve-motion-profiles-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion"><meta name="twitter:description" content="S-curve motion profiles explained: how trapezoidal and jerk-limited profiles differ, why limiting jerk reduces vibration, and how profile choice affects cycle time."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Fundamentals</div><h1>S-Curve Motion Profiles Explained: Trapezoidal vs Jerk-Limited Robot Motion</h1><p class="muted">A trapezoidal profile accelerates at a constant rate, which makes acceleration jump instantly at each corner. An S-curve profile limits jerk, the rate of change of acceleration, so the motion starts and stops smoothly. The smoother move reduces vibration and wear, at the price of a slightly longer move time.</p><div class="article-meta">Published December 5, 2026 &middot; Updated December 5, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is a trapezoidal velocity profile?</h2>
+<p>A trapezoidal profile speeds up at constant acceleration, cruises at constant velocity, then slows at constant deceleration. Plotted as velocity against time, it looks like a trapezoid. It is the simplest profile and is easy to compute and tune.</p>
+<p>Its flaw is that acceleration changes in a step. A step in acceleration means a very large jerk, and that excites the vibration modes of the arm, gripper and load.</p>
+<h2>What is jerk and why does it matter?</h2>
+<p>Jerk is the derivative of acceleration, the third derivative of position. It is measured in meters per second cubed. High jerk means force on the load changes suddenly, which shakes the payload and wears gears.</p>
+<p>The joint limits guide, <a href="robot-joint-velocity-acceleration-and-jerk-limits-explained.html">Joint Velocity, Acceleration and Jerk Limits</a>, covers how limits are set in practice.</p>
+<h2>How does an S-curve profile work?</h2>
+<p>An S-curve profile ramps acceleration up and down gradually instead of switching it. The velocity curve gets rounded corners and looks like an S where it meets the cruise speed. The common version has seven segments: three that build acceleration, a constant-acceleration stretch, and three that remove it.</p>
+<p>Short moves may never reach the maximum acceleration or speed, so the controller drops some segments. Good motion planners handle these cases automatically.</p>
+<h2>What is the cost of smoother motion?</h2>
+<p>Limiting jerk lengthens each move somewhat, because the robot spends time ramping acceleration. For fast pick and place, the extra time adds up across thousands of cycles.</p>
+<p>The gain is often larger than the loss. A smoother move lets the robot settle faster at the target, so total cycle time can improve even though the move itself is longer. See <a href="robot-cycle-time-analysis-explained.html">Robot Cycle Time Analysis</a>.</p>
+<h2>When should you use which profile?</h2>
+<p>Use a trapezoidal profile for light, stiff systems where simplicity matters. Use an S-curve for flexible arms, long reach, liquids, fragile loads and any case where residual vibration at the stop hurts quality.</p>
+<p>Check:</p>
+<ul><li>Residual vibration after the move stops</li><li>Settling time before the next action</li><li>Load stability, such as liquid sloshing</li><li>Gear and belt wear over months</li></ul>
+<h2>FAQ</h2>
+<h3>Is an S-curve always better?</h3>
+<p>No. It trades a little move time for smoothness, and for stiff, light systems the simple trapezoid can be enough.</p>
+<h3>What is a jerk limit?</h3>
+<p>It is a maximum allowed rate of change of acceleration, set per joint or per axis in the controller.</p>
+<h3>Does the profile affect accuracy?</h3>
+<p>Indirectly. Less vibration at the stop means the robot reaches the target pose sooner and more cleanly.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-joint-velocity-acceleration-and-jerk-limits-explained.html">Robot Joint Velocity Acceleration And Jerk Limits Explained</a><a href="robot-cycle-time-analysis-explained.html">Robot Cycle Time Analysis Explained</a><a href="robot-vibration-and-resonance-explained.html">Robot Vibration And Resonance Explained</a><a href="robot-motion-planning-basics.html">Robot Motion Planning Basics</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

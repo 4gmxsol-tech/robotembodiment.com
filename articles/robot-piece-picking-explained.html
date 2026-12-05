@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses</title>
+<meta name="description" content="Robotic piece picking explained: how robots pick individual items from totes, what vision and grippers they use, why item variety is hard, and how to judge performance.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-piece-picking-explained.html"><meta property="og:title" content="Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses"><meta property="og:description" content="Robotic piece picking explained: how robots pick individual items from totes, what vision and grippers they use, why item variety is hard, and how to judge performance."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-piece-picking-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses", "description": "Robotic piece picking explained: how robots pick individual items from totes, what vision and grippers they use, why item variety is hard, and how to judge performance.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-piece-picking-explained.html", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses", "item": "https://robotembodiment.com/articles/robot-piece-picking-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses"><meta name="twitter:description" content="Robotic piece picking explained: how robots pick individual items from totes, what vision and grippers they use, why item variety is hard, and how to judge performance."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Applications</div><h1>Robotic Piece Picking Explained: How Robots Pick Single Items in Warehouses</h1><p class="muted">Robotic piece picking means a robot picks single items, one at a time, from a tote or bin to fill an order. It combines a camera, a grasp planner and usually a suction gripper. The hard part is item variety: shape, packaging, weight and surface differ across thousands of products.</p><div class="article-meta">Published December 5, 2026 &middot; Updated December 5, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is piece picking?</h2>
+<p>In order fulfillment, piece picking, also called each picking, is picking single units rather than full cases or pallets. It is a labor-heavy step, since products vary widely and orders are small.</p>
+<p>A piece-picking cell usually receives a tote of items, picks from it and places the items in an order container or onto a sorter.</p>
+<h2>How does a robot find and grasp an item?</h2>
+<p>A camera, often with depth sensing, looks into the tote. Software identifies graspable surfaces, ranks candidate grasp points and sends the best one to the arm. Modern systems use learned models for the ranking. Background is in <a href="robot-bin-picking-explained.html">Bin Picking Explained</a> and <a href="robot-grasp-planning-basics.html">Grasp Planning Basics</a>.</p>
+<p>After the pick the system checks for a successful grasp, scans or identifies the item and places it where the order needs it.</p>
+<h2>Which grippers are used?</h2>
+<p>Suction is the most common choice, since many retail items have a flat or sealed surface. Some cells combine suction with fingers or use tool changers for items that suction cannot hold. See <a href="robot-vacuum-suction-grippers-explained.html">Vacuum Suction Grippers</a>.</p>
+<p>Bags, polybags and porous packaging are harder for suction, and tiny items need precise placement.</p>
+<h2>What makes it difficult?</h2>
+<p>Item variety is the main difficulty. A catalogue can contain tens of thousands of products with different shapes, and new products arrive constantly. Clutter, transparent packaging, reflective surfaces and deformable items also challenge vision.</p>
+<p>Systems usually hand difficult items to a human, through a remote operator or a manual station, and use these cases to improve the model.</p>
+<h2>How do you judge performance?</h2>
+<p>Ask for results on your own catalogue and measure the figures that count:</p>
+<ul><li>Picks per hour at a stated success rate</li><li>Rate of items needing human help</li><li>Damage and mis-pick rate</li><li>Uptime over weeks, not hours</li><li>Time to add new products</li></ul>
+<h2>FAQ</h2>
+<h3>Is piece picking fully automated today?</h3>
+<p>Partly. Many systems automate most picks and escalate the rest to people.</p>
+<h3>Why are totes used?</h3>
+<p>They standardize how items arrive, which simplifies vision and handling.</p>
+<h3>How is it related to goods-to-person?</h3>
+<p>Goods-to-person systems bring totes to a picking station, and a robot can do the picking there. See the goods-to-person article.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-bin-picking-explained.html">Robot Bin Picking Explained</a><a href="robot-grasp-planning-basics.html">Robot Grasp Planning Basics</a><a href="robot-goods-to-person-warehouse-systems-explained.html">Robot Goods To Person Warehouse Systems Explained</a><a href="robot-pick-and-place-explained.html">Robot Pick And Place Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

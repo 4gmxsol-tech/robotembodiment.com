@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 vs ROS 1 Explained: What Changed and Which to Use</title>
+<meta name="description" content="ROS 2 vs ROS 1 explained: the main differences in communication, real-time support, security and platforms, plus when to choose each for a robot project.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-ros-2-vs-ros-1-explained.html"><meta property="og:title" content="ROS 2 vs ROS 1 Explained: What Changed and Which to Use"><meta property="og:description" content="ROS 2 vs ROS 1 explained: the main differences in communication, real-time support, security and platforms, plus when to choose each for a robot project."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-ros-2-vs-ros-1-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 vs ROS 1 Explained: What Changed and Which to Use", "description": "ROS 2 vs ROS 1 explained: the main differences in communication, real-time support, security and platforms, plus when to choose each for a robot project.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-ros-2-vs-ros-1-explained.html", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "ROS 2 vs ROS 1 Explained: What Changed and Which to Use", "item": "https://robotembodiment.com/articles/robot-ros-2-vs-ros-1-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 vs ROS 1 Explained: What Changed and Which to Use"><meta name="twitter:description" content="ROS 2 vs ROS 1 explained: the main differences in communication, real-time support, security and platforms, plus when to choose each for a robot project."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Software</div><h1>ROS 2 vs ROS 1 Explained: What Changed and Which to Use</h1><p class="muted">ROS 2 is the newer generation of the Robot Operating System, built for production robots with a decentralized design, DDS-based communication, real-time options and security features. ROS 1 relied on a central master and has reached end of life. New projects should normally start on ROS 2.</p><div class="article-meta">Published December 5, 2026 &middot; Updated December 5, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is the main difference?</h2>
+<p>ROS 1 used a central process called the master, which nodes contacted to find each other. If it failed, discovery failed. ROS 2 removed the master. Nodes discover one another directly through the middleware layer.</p>
+<p>This change makes multi-robot and distributed setups simpler and removes a single point of failure. For the basics see <a href="robot-operating-system-ros-basics.html">Robot Operating System Basics</a>.</p>
+<h2>What communication layer does ROS 2 use?</h2>
+<p>ROS 2 uses the Data Distribution Service standard, DDS, through an abstraction layer. That gives configurable quality-of-service settings, such as reliable or best-effort delivery, so a sensor stream and a command channel can behave differently.</p>
+<p>Several middleware implementations exist, and the choice can affect latency and behavior. Test with the one you plan to ship.</p>
+<h2>What about real-time control and security?</h2>
+<p>ROS 2 was designed with real-time control in mind, though a real-time result still needs a real-time operating system and careful code. See <a href="robot-latency-and-real-time-control-explained.html">Latency and Real-Time Control</a>.</p>
+<p>ROS 2 also includes security features such as authentication and encryption through DDS security, which ROS 1 lacked.</p>
+<h2>What platforms does ROS 2 support?</h2>
+<p>ROS 2 supports Linux, Windows and macOS, with Linux the best supported and most common on robots. It also has better support for embedded and microcontroller targets through micro-ROS.</p>
+<p>Check the official release list for the supported platform of each ROS 2 distribution, since support windows differ.</p>
+<h2>When would you still use ROS 1?</h2>
+<p>ROS 1 Noetic, the last ROS 1 release, reached end of life in May 2025, according to the ROS project. Existing robots running ROS 1 may be bridged to ROS 2 during a gradual move.</p>
+<p>For new work, the practical advice is:</p>
+<ul><li>Start new projects on a current ROS 2 long-term-support release</li><li>Port old packages only when they provide clear value</li><li>Use the ROS 1 bridge for a gradual migration</li><li>Check that each driver and library you need exists for ROS 2</li></ul>
+<h2>FAQ</h2>
+<h3>Is ROS an operating system?</h3>
+<p>No. It is a set of libraries and tools that run on an operating system such as Linux.</p>
+<h3>Can ROS 1 and ROS 2 run together?</h3>
+<p>Yes, with a bridge, though it adds complexity.</p>
+<h3>Is ROS 2 required for commercial robots?</h3>
+<p>No, but it is the usual choice for new products because of its support and design.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-operating-system-ros-basics.html">Robot Operating System Ros Basics</a><a href="robot-latency-and-real-time-control-explained.html">Robot Latency And Real Time Control Explained</a><a href="robot-communication-buses-canbus-ethercat-explained.html">Robot Communication Buses Canbus Ethercat Explained</a><a href="robot-simulation-tools-explained.html">Robot Simulation Tools Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
