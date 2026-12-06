@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRT and Sampling-Based Motion Planning Explained</title>
+<meta name="description" content="RRT and sampling-based motion planning explained: how rapidly-exploring random trees grow, how PRM differs, what RRT* adds, and when to use each for robot arms.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-rrt-sampling-based-motion-planning-explained.html"><meta property="og:title" content="RRT and Sampling-Based Motion Planning Explained"><meta property="og:description" content="RRT and sampling-based motion planning explained: how rapidly-exploring random trees grow, how PRM differs, what RRT* adds, and when to use each for robot arms."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-rrt-sampling-based-motion-planning-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RRT and Sampling-Based Motion Planning Explained", "description": "RRT and sampling-based motion planning explained: how rapidly-exploring random trees grow, how PRM differs, what RRT* adds, and when to use each for robot arms.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-rrt-sampling-based-motion-planning-explained.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "RRT and Sampling-Based Motion Planning Explained", "item": "https://robotembodiment.com/articles/robot-rrt-sampling-based-motion-planning-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RRT and Sampling-Based Motion Planning Explained"><meta name="twitter:description" content="RRT and sampling-based motion planning explained: how rapidly-exploring random trees grow, how PRM differs, what RRT* adds, and when to use each for robot arms."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Planning</div><h1>RRT and Sampling-Based Motion Planning Explained</h1><p class="muted">A rapidly-exploring random tree (RRT) finds a feasible path by growing a tree from random samples in the robot&#x27;s configuration space. It works well in high-dimensional spaces such as robot arms, where grids become too large. Plain RRT returns a feasible path, not the shortest one.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>How does an RRT work?</h2>
+<ul><li>Pick a random configuration in the space.</li><li>Find the nearest node already in the tree.</li><li>Take a small step from that node toward the sample.</li><li>If the step is collision-free, add it as a new node.</li><li>Repeat until a node reaches the goal region.</li></ul>
+<p>Steve LaValle introduced the RRT in 1998, and Hsu and colleagues developed a similar idea independently.</p>
+<h2>How is PRM different?</h2>
+<p>A probabilistic roadmap (PRM) first samples many collision-free configurations and links nearby ones into a graph. It then answers many queries on that graph, so it suits a fixed environment. An RRT builds a fresh tree for each query.</p>
+<h2>What does RRT* add?</h2>
+<p>RRT* (Karaman and Frazzoli, 2011) rewires the tree as it grows so path cost improves over time. It is asymptotically optimal: the cost of the solution converges to the optimum as samples increase, but that can take a long time in practice.</p>
+<h2>Which planner fits which job?</h2>
+<table><thead><tr><th>Planner</th><th>Strength</th><th>Weakness</th></tr></thead><tbody><tr><td>RRT</td><td>Fast feasible path, high dimensions</td><td>Jagged, not optimal</td></tr><tr><td>RRT*</td><td>Improves toward optimal</td><td>Slower</td></tr><tr><td>PRM</td><td>Reuses a roadmap</td><td>Needs a static scene</td></tr></tbody></table>
+<p>Paths from sampling planners are usually shortcut and smoothed before a controller runs them.</p>
+<h2>FAQ</h2>
+<h3>Is RRT guaranteed to find a path?</h3>
+<p>It is probabilistically complete: if a path exists, the chance of finding it approaches 1 as samples grow.</p>
+<h3>Why are the paths jagged?</h3>
+<p>Random samples produce irregular segments, so a smoothing step is common.</p>
+<h3>Does RRT need a map?</h3>
+<p>It needs a collision checker, not a grid map.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-motion-planning-basics.html">Robot Motion Planning Basics</a><a href="robot-collision-avoidance-explained.html">Robot Collision Avoidance Explained</a><a href="task-and-motion-planning-explained.html">Task And Motion Planning Explained</a><a href="trajectory-optimization-for-robots-explained.html">Trajectory Optimization For Robots Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

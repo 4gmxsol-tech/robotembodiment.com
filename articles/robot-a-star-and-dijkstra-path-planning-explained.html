@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A* vs Dijkstra Path Planning for Robots Explained</title>
+<meta name="description" content="A* vs Dijkstra explained for robot path planning: how each search works, what an admissible heuristic is, and when A* returns the shortest path on a grid.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-a-star-and-dijkstra-path-planning-explained.html"><meta property="og:title" content="A* vs Dijkstra Path Planning for Robots Explained"><meta property="og:description" content="A* vs Dijkstra explained for robot path planning: how each search works, what an admissible heuristic is, and when A* returns the shortest path on a grid."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-a-star-and-dijkstra-path-planning-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A* vs Dijkstra Path Planning for Robots Explained", "description": "A* vs Dijkstra explained for robot path planning: how each search works, what an admissible heuristic is, and when A* returns the shortest path on a grid.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-a-star-and-dijkstra-path-planning-explained.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "A* vs Dijkstra Path Planning for Robots Explained", "item": "https://robotembodiment.com/articles/robot-a-star-and-dijkstra-path-planning-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A* vs Dijkstra Path Planning for Robots Explained"><meta name="twitter:description" content="A* vs Dijkstra explained for robot path planning: how each search works, what an admissible heuristic is, and when A* returns the shortest path on a grid."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Navigation</div><h1>A* vs Dijkstra Path Planning for Robots Explained</h1><p class="muted">Dijkstra and A* both find the lowest-cost path through a graph, such as a grid map. A* adds a heuristic estimate of the remaining distance, so it usually expands fewer cells. With an admissible heuristic, A* still returns an optimal path.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>How does Dijkstra's algorithm work?</h2>
+<p>It keeps a frontier of cells and always expands the one with the lowest known cost from the start, g. When it reaches the goal, that path is the cheapest, provided no edge cost is negative.</p>
+<p>It explores in all directions equally, so it can waste effort on cells far from the goal.</p>
+<h2>What does A* add?</h2>
+<p>A* ranks frontier cells by f = g + h, where h is a guess of the cost from that cell to the goal. This pulls the search toward the goal.</p>
+<p>Dijkstra is the special case where h is always 0.</p>
+<h2>What is an admissible heuristic?</h2>
+<p>A heuristic is admissible if it never overestimates the true remaining cost. Then A* is guaranteed to return an optimal path.</p>
+<p>On a grid where the robot moves only up, down, left and right, Manhattan distance is admissible. With 8-way moves, straight-line (Euclidean) or octile distance fits.</p>
+<h2>Which one should a robot use?</h2>
+<table><thead><tr><th>Situation</th><th>Choice</th></tr></thead><tbody><tr><td>Known goal on a grid or graph</td><td>A*</td></tr><tr><td>Costs to every cell needed</td><td>Dijkstra</td></tr><tr><td>Very large or high-dimensional space</td><td>Sampling planners such as RRT</td></tr><tr><td>Map changes while moving</td><td>Replanning variants such as D* Lite</td></tr></tbody></table>
+<p>Navigation stacks usually run a global planner like this on a costmap, then a local controller follows the path.</p>
+<h2>FAQ</h2>
+<h3>Is A* always faster than Dijkstra?</h3>
+<p>With a useful heuristic it usually expands fewer cells. With h = 0 it behaves like Dijkstra.</p>
+<h3>Can A* give a non-optimal path?</h3>
+<p>Yes, if the heuristic overestimates. Some planners do this on purpose for speed.</p>
+<h3>Does A* work in continuous space?</h3>
+<p>Not directly. The space is usually turned into a grid or a graph first.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-occupancy-grids-and-costmaps-explained.html">Robot Occupancy Grids And Costmaps Explained</a><a href="robot-motion-planning-basics.html">Robot Motion Planning Basics</a><a href="robot-navigation-stacks-explained.html">Robot Navigation Stacks Explained</a><a href="robot-path-following-and-pure-pursuit-explained.html">Robot Path Following And Pure Pursuit Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ackermann Steering and the Bicycle Model Explained</title>
+<meta name="description" content="Ackermann steering and the bicycle model explained: how car-like robots turn, the turning radius formula, a worked example, and why they cannot spin in place.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-ackermann-steering-and-bicycle-model-explained.html"><meta property="og:title" content="Ackermann Steering and the Bicycle Model Explained"><meta property="og:description" content="Ackermann steering and the bicycle model explained: how car-like robots turn, the turning radius formula, a worked example, and why they cannot spin in place."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-ackermann-steering-and-bicycle-model-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ackermann Steering and the Bicycle Model Explained", "description": "Ackermann steering and the bicycle model explained: how car-like robots turn, the turning radius formula, a worked example, and why they cannot spin in place.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-ackermann-steering-and-bicycle-model-explained.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Ackermann Steering and the Bicycle Model Explained", "item": "https://robotembodiment.com/articles/robot-ackermann-steering-and-bicycle-model-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ackermann Steering and the Bicycle Model Explained"><meta name="twitter:description" content="Ackermann steering and the bicycle model explained: how car-like robots turn, the turning radius formula, a worked example, and why they cannot spin in place."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Mobile Robots</div><h1>Ackermann Steering and the Bicycle Model Explained</h1><p class="muted">A car-like robot steers its front wheels and has a minimum turning radius. The bicycle model approximates it as one front and one rear wheel. The turning radius is the wheelbase divided by the tangent of the steering angle.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is the bicycle model?</h2>
+<p>It collapses the two wheels on each axle into one at the center. The rear wheel follows the heading, and the front wheel turns by steering angle delta. The wheelbase L is the distance between the axles.</p>
+<p>The model suits low speeds, where tires do not slip much.</p>
+<h2>What is the turning radius?</h2>
+<p>R = L / tan(delta) for the rear axle center.</p>
+<p>Example: with a wheelbase of 1.0 m and a steering angle of 20 degrees, tan(20 degrees) is about 0.364, so R is about 2.75 m. A smaller steering angle gives a larger radius, and the radius shrinks as the maximum angle grows.</p>
+<h2>What is Ackermann geometry?</h2>
+<p>When a car turns, the inner front wheel must steer at a larger angle than the outer one, because they travel on circles of different radius. Ackermann linkages set this difference so the wheels roll with little scrub.</p>
+<h2>How does it compare with differential drive?</h2>
+<table><thead><tr><th>Feature</th><th>Ackermann</th><th>Differential</th></tr></thead><tbody><tr><td>Spin in place</td><td>No</td><td>Yes</td></tr><tr><td>Minimum turn radius</td><td>Yes</td><td>Zero</td></tr><tr><td>High-speed stability</td><td>Better</td><td>Weaker</td></tr><tr><td>Planning</td><td>Needs curvature limits</td><td>Simple</td></tr></tbody></table>
+<p>Planners for car-like robots use curvature-limited paths, such as Dubins or Reeds-Shepp curves.</p>
+<h2>FAQ</h2>
+<h3>Can an Ackermann robot park sideways?</h3>
+<p>Not directly. It needs a multi-point maneuver.</p>
+<h3>Why is the model called a bicycle?</h3>
+<p>Because it reduces the four wheels to two.</p>
+<h3>Does the model work at high speed?</h3>
+<p>Not well. Tire slip matters, and a dynamic model is needed.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-drive-systems-wheels-tracks-explained.html">Robot Drive Systems Wheels Tracks Explained</a><a href="robot-path-following-and-pure-pursuit-explained.html">Robot Path Following And Pure Pursuit Explained</a><a href="amr-vs-agv-mobile-robots-explained.html">Amr Vs Agv Mobile Robots Explained</a><a href="robot-navigation-stacks-explained.html">Robot Navigation Stacks Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

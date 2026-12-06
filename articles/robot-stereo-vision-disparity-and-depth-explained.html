@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stereo Vision for Robots: Disparity and Depth Explained</title>
+<meta name="description" content="Stereo vision explained: how disparity between two camera images gives depth, the Z = f times B over d formula, a worked example, and why error grows with distance.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-stereo-vision-disparity-and-depth-explained.html"><meta property="og:title" content="Stereo Vision for Robots: Disparity and Depth Explained"><meta property="og:description" content="Stereo vision explained: how disparity between two camera images gives depth, the Z = f times B over d formula, a worked example, and why error grows with distance."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-stereo-vision-disparity-and-depth-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Stereo Vision for Robots: Disparity and Depth Explained", "description": "Stereo vision explained: how disparity between two camera images gives depth, the Z = f times B over d formula, a worked example, and why error grows with distance.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-stereo-vision-disparity-and-depth-explained.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Stereo Vision for Robots: Disparity and Depth Explained", "item": "https://robotembodiment.com/articles/robot-stereo-vision-disparity-and-depth-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stereo Vision for Robots: Disparity and Depth Explained"><meta name="twitter:description" content="Stereo vision explained: how disparity between two camera images gives depth, the Z = f times B over d formula, a worked example, and why error grows with distance."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Perception</div><h1>Stereo Vision for Robots: Disparity and Depth Explained</h1><p class="muted">Stereo vision measures depth from two cameras set a known distance apart. A point appears shifted between the two images, and that shift is called disparity. Depth equals focal length times baseline divided by disparity, so small disparities mean far objects.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is the depth formula?</h2>
+<p>For rectified images, Z = f x B / d, where f is the focal length in pixels, B the baseline in meters and d the disparity in pixels.</p>
+<p>Example: f = 700 px and B = 0.12 m. A disparity of 20 px gives Z = 700 x 0.12 / 20 = 4.2 m. A disparity of 40 px gives 2.1 m, and 10 px gives 8.4 m.</p>
+<h2>Why does error grow with distance?</h2>
+<p>Depth is inversely related to disparity, so one pixel of matching error changes the depth more when disparity is small. At 20 px, a 1 px error moves the result from 4.2 m to about 4.4 m. At 10 px, a 1 px error moves 8.4 m to about 9.3 m.</p>
+<p>A wider baseline or higher resolution improves far-range accuracy.</p>
+<h2>How are matches found?</h2>
+<ul><li>Calibrate the cameras and rectify the images so matches lie on the same row.</li><li>Run a matching algorithm, such as block matching or semi-global matching, to get a disparity map.</li><li>Convert disparity to depth with the formula.</li></ul>
+<p>OpenCV provides both block matching (StereoBM) and semi-global matching.</p>
+<h2>What goes wrong?</h2>
+<table><thead><tr><th>Problem</th><th>Cause</th></tr></thead><tbody><tr><td>Holes in the map</td><td>Occlusion or no texture</td></tr><tr><td>Noisy depth on blank walls</td><td>Nothing to match</td></tr><tr><td>Wrong scale</td><td>Bad calibration</td></tr><tr><td>Failure in dark scenes</td><td>Low light</td></tr></tbody></table>
+<p>Active stereo cameras project a pattern to add texture.</p>
+<h2>FAQ</h2>
+<h3>How is stereo different from time-of-flight?</h3>
+<p>Stereo computes depth from two images. Time-of-flight measures light travel time.</p>
+<h3>Does a bigger baseline help?</h3>
+<p>It improves far accuracy but widens the blind zone up close.</p>
+<h3>Is calibration optional?</h3>
+<p>No. Poor calibration gives wrong depth.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-cameras-and-depth-sensing-explained.html">Robot Cameras And Depth Sensing Explained</a><a href="robot-ultrasonic-and-time-of-flight-sensors-explained.html">Robot Ultrasonic And Time Of Flight Sensors Explained</a><a href="robot-calibration-explained.html">Robot Calibration Explained</a><a href="robot-perception-pipelines-explained.html">Robot Perception Pipelines Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

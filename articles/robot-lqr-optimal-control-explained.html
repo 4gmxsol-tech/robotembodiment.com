@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LQR Optimal Control for Robots Explained</title>
+<meta name="description" content="LQR optimal control explained: the quadratic cost, the Q and R weights, the gain matrix K, the Riccati equation, and where LQR is used on robots.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-lqr-optimal-control-explained.html"><meta property="og:title" content="LQR Optimal Control for Robots Explained"><meta property="og:description" content="LQR optimal control explained: the quadratic cost, the Q and R weights, the gain matrix K, the Riccati equation, and where LQR is used on robots."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-lqr-optimal-control-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LQR Optimal Control for Robots Explained", "description": "LQR optimal control explained: the quadratic cost, the Q and R weights, the gain matrix K, the Riccati equation, and where LQR is used on robots.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-lqr-optimal-control-explained.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://robotembodiment.com/assets/og-robot-embodiment.png", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "LQR Optimal Control for Robots Explained", "item": "https://robotembodiment.com/articles/robot-lqr-optimal-control-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LQR Optimal Control for Robots Explained"><meta name="twitter:description" content="LQR optimal control explained: the quadratic cost, the Q and R weights, the gain matrix K, the Riccati equation, and where LQR is used on robots."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Control</div><h1>LQR Optimal Control for Robots Explained</h1><p class="muted">The linear quadratic regulator (LQR) computes a state-feedback gain that minimizes a quadratic cost for a linear system. You choose weights for state error and control effort, and the math returns the gain. It is common for balancing robots and for stabilizing around an operating point.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What problem does LQR solve?</h2>
+<p>For a linear system x' = Ax + Bu, LQR finds the control u = -Kx that minimizes the cost J, the integral of x'Qx + u'Ru over time.</p>
+<p>Q penalizes state error and R penalizes control effort. Both are chosen by the engineer.</p>
+<h2>How is K computed?</h2>
+<p>K comes from the solution of the algebraic Riccati equation, which standard libraries solve in one call. In Python this is available in the control package, and MATLAB offers an lqr function.</p>
+<h2>How do the Q and R weights change behavior?</h2>
+<table><thead><tr><th>Change</th><th>Typical effect</th></tr></thead><tbody><tr><td>Larger Q entry</td><td>Tracks that state tightly, uses more control</td></tr><tr><td>Larger R</td><td>Gentler, slower control</td></tr><tr><td>Both scaled equally</td><td>Same gain K</td></tr></tbody></table>
+<h2>Where does LQR fit on a robot?</h2>
+<ul><li>Balancing a two-wheeled or inverted pendulum robot around upright.</li><li>Stabilizing a drone near hover.</li><li>Tracking a trajectory with a linearized model at each step.</li><li>As the inner part of a larger controller.</li></ul>
+<p>LQR assumes a linear model. Far from the linearization point, performance can degrade, and constraints on inputs are not handled unless added. Model predictive control covers constraints.</p>
+<h2>FAQ</h2>
+<h3>Is LQR better than PID?</h3>
+<p>It handles several states at once and gives a principled tuning method, but it needs a model. PID needs none.</p>
+<h3>Does LQR guarantee stability?</h3>
+<p>For a controllable linear system with suitable weights, the closed loop is stable. Real robots add nonlinearity and delay.</p>
+<h3>Can LQR handle limits on motor torque?</h3>
+<p>Not by itself. Add saturation handling or use MPC.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="pid-control-for-robots-explained.html">Pid Control For Robots Explained</a><a href="model-predictive-control-for-robots.html">Model Predictive Control For Robots</a><a href="robot-dynamics-explained.html">Robot Dynamics Explained</a><a href="robot-balance-and-zmp-explained.html">Robot Balance And Zmp Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
