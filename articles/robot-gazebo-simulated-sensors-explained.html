@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar</title>
+<meta name="description" content="Gazebo sensor models let teams test robot software against simulated IMU, contact and lidar data before using the corresponding hardware.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-gazebo-simulated-sensors-explained.html"><meta property="og:title" content="Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar"><meta property="og:description" content="Gazebo sensor models let teams test robot software against simulated IMU, contact and lidar data before using the corresponding hardware."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-gazebo-simulated-sensors-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar","description":"Gazebo sensor models let teams test robot software against simulated IMU, contact and lidar data before using the corresponding hardware.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-gazebo-simulated-sensors-explained.html","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar","item":"https://robotembodiment.com/articles/robot-gazebo-simulated-sensors-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar"><meta name="twitter:description" content="Gazebo sensor models let teams test robot software against simulated IMU, contact and lidar data before using the corresponding hardware."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Simulation</div><h1>Simulated Robot Sensors in Gazebo Explained: IMU, Contact and Lidar</h1><p class="muted">Gazebo can simulate sensor models such as IMUs, contact sensors and lidar within a robot world. Simulated readings help test integration and perception code, but they are not a substitute for measuring the real sensor’s noise, timing and limits.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>Which sensors can Gazebo simulate?</h2>
+<p>Gazebo’s sensor components include models for common devices such as inertial measurement units, contact sensors and lidar. A simulation world defines the sensor and its placement, and configured systems publish data into the simulation.</p>
+<p>Supported sensor types and plugins depend on the simulator version and setup. Check the documentation for the version in use before copying configuration.</p>
+<h2>What does a simulated IMU report?</h2>
+<p>An IMU model can provide orientation, angular velocity and linear acceleration in the simulated environment. A robot can use those streams to exercise its data pipeline and state-estimation interfaces.</p>
+<p>Simulated values depend on the world and sensor model. They do not automatically reproduce a specific device’s bias, vibration response or calibration error.</p>
+<h2>How does a contact sensor help?</h2>
+<p>A contact sensor reports contact events for configured collision geometry. It is useful for testing whether a robot or environment component produces the expected signal when surfaces touch.</p>
+<p>A simulated contact event is not a safety-rated collision detector. Validate protective behavior with the required hardware and safety process.</p>
+<h2>How does a simulated lidar produce data?</h2>
+<p>A lidar model casts rays through the simulated scene and reports ranges over a configured angular field. Software can subscribe to the resulting scan and test obstacle processing or navigation logic.</p>
+<p>Range, angular resolution and update rate are simulator settings, not universal properties of a real scanner. Choose parameters that match the test goal and document them.</p>
+<h2>How should teams use sensor simulation?</h2>
+<ul>
+<li>Use simulation to test message flow, frame handling and basic algorithms.</li>
+<li>Introduce realistic noise and timing models when they matter to the experiment.</li>
+<li>Compare simulation output with measurements from the target hardware.</li>
+<li>Test failures such as missing data, delayed messages and transforms.</li>
+<li>Keep collision or protective-stop validation separate from simulation-only tests.</li>
+</ul>
+<p>Primary reference: <a href="https://gazebosim.org/docs/latest/sensors/" rel="noopener">Gazebo sensor tutorial</a>.</p>
+<h2>FAQ</h2>
+<h3>Does Gazebo simulation prove a sensor will work on hardware?</h3>
+<p>No. It tests software under a model; hardware noise, timing and environment can differ.</p>
+<h3>Can a contact sensor replace a safety scanner?</h3>
+<p>No. A simulated contact sensor is not a substitute for application-specific safety equipment.</p>
+<h3>Are simulated lidar settings the same for every robot?</h3>
+<p>No. The range and sampling settings depend on the simulator model and the device being represented.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-simulation-tools-explained.html">Robot Simulation Tools Explained</a><a href="robot-cameras-and-depth-sensing-explained.html">Robot Cameras And Depth Sensing Explained</a><a href="robot-sensor-fusion-explained.html">Robot Sensor Fusion Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

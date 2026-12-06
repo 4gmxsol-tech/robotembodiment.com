@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Bag Recording Explained: Capture and Replay Robot Data</title>
+<meta name="description" content="ROS 2 bag tools record selected communications for later inspection and replay, helping teams debug robot behavior and compare software changes.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-ros-2-bag-recording-explained.html"><meta property="og:title" content="ROS 2 Bag Recording Explained: Capture and Replay Robot Data"><meta property="og:description" content="ROS 2 bag tools record selected communications for later inspection and replay, helping teams debug robot behavior and compare software changes."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-ros-2-bag-recording-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 Bag Recording Explained: Capture and Replay Robot Data","description":"ROS 2 bag tools record selected communications for later inspection and replay, helping teams debug robot behavior and compare software changes.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-ros-2-bag-recording-explained.html","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"ROS 2 Bag Recording Explained: Capture and Replay Robot Data","item":"https://robotembodiment.com/articles/robot-ros-2-bag-recording-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Bag Recording Explained: Capture and Replay Robot Data"><meta name="twitter:description" content="ROS 2 bag tools record selected communications for later inspection and replay, helping teams debug robot behavior and compare software changes."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Software</div><h1>ROS 2 Bag Recording Explained: Capture and Replay Robot Data</h1><p class="muted">ROS 2 bag tools record selected data streams and save them for later inspection or playback. A recording helps reproduce software inputs, but it does not automatically recreate every detail of the physical run, such as external timing or hardware state.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is a ROS 2 bag?</h2>
+<p>A bag is a recording of selected ROS communications, commonly topics, stored with message data and timing information. Teams use bags to inspect failures, share reproducible examples and test processing nodes without repeating the original run.</p>
+<p>A bag contains only the data and metadata actually recorded. It cannot recover a topic that was omitted or a sensor detail that the original message never carried.</p>
+<h2>How do teams record data?</h2>
+<p>The ros2 bag command-line tools can record chosen topics and later report information about a recording. Select topics that explain the behavior being investigated, such as commands, sensor observations, state estimates and diagnostics.</p>
+<p>Check storage, bandwidth and privacy constraints before long captures. High-rate cameras and point clouds can produce large files quickly.</p>
+<h2>How does playback help debugging?</h2>
+<p>Playback republishes recorded data so developers can run a node or pipeline against a known input. This makes it easier to compare a code change with previous behavior and reproduce an issue that is difficult to trigger on demand.</p>
+<p>Playback timing and QoS can affect what a subscriber receives. Validate that the replay setup matches the test question rather than assuming it is identical to live hardware.</p>
+<h2>What does a bag not reproduce?</h2>
+<p>A bag may not contain actuator feedback at the right resolution, physical forces, unrecorded network events, operator actions or the robot’s exact environmental conditions. Time synchronization and missing transforms can also limit replay.</p>
+<p>Treat a successful replay as evidence about the recorded software path, not proof that the robot will behave the same way in every physical situation.</p>
+<h2>How should a team make recordings useful?</h2>
+<ul>
+<li>Record the smallest set of topics that still captures the issue and its context.</li>
+<li>Keep topic names, software version, robot configuration and test conditions with the recording.</li>
+<li>Check the bag summary and confirm the expected streams are present.</li>
+<li>Protect recordings that include images, audio, location or other sensitive data.</li>
+<li>Replay in a controlled setup and note any differences from the original run.</li>
+</ul>
+<p>Primary reference: <a href="http://docs.ros.org/en/ros2_documentation/kilted/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html" rel="noopener">ROS 2 Kilted recording and playback tutorial</a>.</p>
+<h2>FAQ</h2>
+<h3>Can a bag replay a whole robot run exactly?</h3>
+<p>Not necessarily. It replays recorded data, but unrecorded hardware state and environmental conditions are absent.</p>
+<h3>Can I record every topic?</h3>
+<p>You can choose broad capture where resources permit, but high-rate data can use substantial storage and bandwidth.</p>
+<h3>Why does a replayed node receive no messages?</h3>
+<p>Check recorded topics, playback state, topic names and the publisher-subscriber QoS compatibility.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-ros-2-qos-policies-explained.html">Robot Ros 2 Qos Policies Explained</a><a href="robot-perception-pipelines-explained.html">Robot Perception Pipelines Explained</a><a href="robot-failure-recovery-explained.html">Robot Failure Recovery Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

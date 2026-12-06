@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Components and Composition Explained</title>
+<meta name="description" content="ROS 2 composition lets teams load multiple node components into a container process, trading process isolation for flexible deployment and communication.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-ros-2-components-composition-explained.html"><meta property="og:title" content="ROS 2 Components and Composition Explained"><meta property="og:description" content="ROS 2 composition lets teams load multiple node components into a container process, trading process isolation for flexible deployment and communication."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-ros-2-components-composition-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 Components and Composition Explained","description":"ROS 2 composition lets teams load multiple node components into a container process, trading process isolation for flexible deployment and communication.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-ros-2-components-composition-explained.html","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"ROS 2 Components and Composition Explained","item":"https://robotembodiment.com/articles/robot-ros-2-components-composition-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Components and Composition Explained"><meta name="twitter:description" content="ROS 2 composition lets teams load multiple node components into a container process, trading process isolation for flexible deployment and communication."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Software</div><h1>ROS 2 Components and Composition Explained</h1><p class="muted">ROS 2 components are nodes that can be loaded into a container process instead of being launched only as separate processes. Composition can simplify deployment and enable intra-process communication, but it changes fault isolation and resource management.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What is a ROS 2 component?</h2>
+<p>A component is a node implementation registered so a component manager can discover and load it. A container process hosts one or more loaded components.</p>
+<p>This lets a system choose deployment at runtime: components may share a process or run separately, depending on how the launch setup loads them.</p>
+<h2>Why compose nodes into one process?</h2>
+<p>Composition can reduce the number of operating-system processes and may allow messages to be passed within a process without the same serialization and transport path used between processes.</p>
+<p>Performance depends on the message types, executor, memory ownership and configuration. Measure the actual application rather than assuming composition always makes it faster.</p>
+<h2>What are the trade-offs?</h2>
+<table><thead><tr><th>Deployment</th><th>Benefit</th><th>Trade-off</th></tr></thead><tbody><tr><td>Separate processes</td><td>Failure and resource boundaries are clearer</td><td>More process and transport overhead</td></tr><tr><td>Shared container</td><td>Convenient grouping and possible intra-process path</td><td>A process fault can affect several components</td></tr><tr><td>Mixed deployment</td><td>Can isolate selected components</td><td>More configuration to validate</td></tr></tbody></table>
+<h2>How do teams load components?</h2>
+<p>A component manager exposes a way to discover and load registered components. Launch descriptions can start a container and request particular components with chosen names, namespaces and parameters.</p>
+<p>A load request succeeding is not the same as each component being fully configured or active. Check node state and expected interfaces after startup.</p>
+<h2>When should nodes remain separate?</h2>
+<p>Keep a component in its own process when a stronger failure boundary, independent restart or different runtime environment matters more than reducing process overhead. Safety and fault-containment requirements should guide this choice.</p>
+<p>A mixed system is common: compose tightly coupled high-throughput components while isolating drivers or services whose failure should not take down unrelated functionality.</p>
+<h2>What should be checked before deployment?</h2>
+<ul>
+<li>Confirm each component is registered and discoverable.</li>
+<li>Check container logs, node names and namespaces.</li>
+<li>Measure latency and CPU or memory use in the actual configuration.</li>
+<li>Test what happens if one component crashes or fails to initialize.</li>
+<li>Verify lifecycle and restart behavior for the deployed layout.</li>
+</ul>
+<p>Primary reference: <a href="https://docs.ros.org/en/rolling/Tutorials/Composition.html" rel="noopener">ROS 2 composition tutorial</a>.</p>
+<h2>FAQ</h2>
+<h3>Are components different from nodes?</h3>
+<p>They are node implementations that can be loaded into a component container.</p>
+<h3>Does composition guarantee zero-copy messages?</h3>
+<p>No. The data path depends on message ownership and configuration; measure it in the target system.</p>
+<h3>Can a composed component be restarted alone?</h3>
+<p>It depends on the component manager and orchestration setup, unlike restarting an independent process.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-operating-system-ros-basics-explained.html">Robot Operating System Ros Basics Explained</a><a href="robot-ros-2-lifecycle-nodes-explained.html">Robot Ros 2 Lifecycle Nodes Explained</a><a href="robot-ros-2-launch-files-explained.html">Robot Ros 2 Launch Files Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks</title>
+<meta name="description" content="A robot planning scene combines the robot model and state with known objects and collision information so a planner can test candidate motions.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-motion-planning-scene-explained.html"><meta property="og:title" content="Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks"><meta property="og:description" content="A robot planning scene combines the robot model and state with known objects and collision information so a planner can test candidate motions."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-motion-planning-scene-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks","description":"A robot planning scene combines the robot model and state with known objects and collision information so a planner can test candidate motions.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-motion-planning-scene-explained.html","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks","item":"https://robotembodiment.com/articles/robot-motion-planning-scene-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks"><meta name="twitter:description" content="A robot planning scene combines the robot model and state with known objects and collision information so a planner can test candidate motions."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Planning</div><h1>Robot Motion Planning Scenes Explained: Robot State, Obstacles and Collision Checks</h1><p class="muted">A robot planning scene represents the robot and relevant parts of its environment for motion planning. It gives collision checking a shared model of joint state, attached tools and world objects, but it is only as reliable as its sensor updates and modeling assumptions.</p><div class="article-meta">Published December 6, 2026 &middot; Updated December 6, 2026 &middot; Robot Embodiment Editorial</div><div class="article-grid"><article>
+<h2>What information belongs in a planning scene?</h2>
+<p>A planning scene commonly includes the robot model and current joint state, collision geometry for the robot, objects in the world and any objects attached to the robot. Planning tools use this representation to assess candidate states and motions.</p>
+<p>The scene may also contain allowed-collision rules and other constraints. These are modeling choices, so overly broad exceptions can permit contacts the application did not intend.</p>
+<h2>How does a planner use the scene?</h2>
+<p>A motion planner searches for a path or trajectory that moves the robot from a start state toward a goal while respecting constraints. Collision checking evaluates candidate robot configurations against self-collision and modeled world geometry.</p>
+<p>A collision-free path in the scene does not prove the real robot will be collision-free. Missing obstacles, inaccurate geometry, latency and control tracking errors can change the physical result.</p>
+<h2>How do sensors update the world model?</h2>
+<p>Depth cameras and lidar can contribute point clouds or depth images to world geometry updates. A planning-scene monitor coordinates shared scene state and sensor-derived geometry for consumers such as planners and visualization tools.</p>
+<p>Sensor filtering, the robot self-filter, transforms and timestamps matter. A stale or incorrectly framed observation can put an obstacle in the wrong place.</p>
+<h2>What happens when a robot picks up an object?</h2>
+<p>After a grasp, the object should be represented as attached to the relevant robot link. The planner can then account for the payload geometry as the arm moves.</p>
+<p>When the object is released, update the scene so it becomes a world object at its new location. Otherwise subsequent collision checks reason about an outdated arrangement.</p>
+<h2>How should a team validate a scene?</h2>
+<ul>
+<li>Check the robot model and collision meshes against the installed hardware and tool.</li>
+<li>Confirm sensor frames and timestamps before trusting observed obstacles.</li>
+<li>Verify that attached objects move with the correct link and detach at release.</li>
+<li>Test both self-collision and world-collision cases in simulation and controlled hardware trials.</li>
+<li>Monitor how often the scene changes and how old its inputs are.</li>
+</ul>
+<p>Primary reference: <a href="https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html" rel="noopener">MoveIt Planning Scene Monitor documentation</a>.</p>
+<h2>FAQ</h2>
+<h3>Does a planning scene guarantee collision-free motion?</h3>
+<p>No. It supports collision checks against the modeled scene, which can omit or misplace real objects.</p>
+<h3>Are visual meshes always used for collision checks?</h3>
+<p>Not necessarily. Robot models commonly separate detailed visual geometry from simpler collision geometry.</p>
+<h3>Why update the scene after grasping?</h3>
+<p>The carried object changes the robot’s effective shape and must be considered during later motion planning.</p>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-grasp-planning-basics.html">Robot Grasp Planning Basics</a><a href="robot-point-clouds-explained.html">Robot Point Clouds Explained</a><a href="robot-collision-avoidance-explained.html">Robot Collision Avoidance Explained</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
