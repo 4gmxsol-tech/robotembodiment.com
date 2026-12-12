@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI</title>
+<meta name="description" content="BEHAVIOR-1K is a simulation benchmark for household activities, built around tasks, scenes and objects in OmniGibson. It is designed to test long-horizon embodied behavior, not to certify that a simulated policy will work on a physical home robot.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-behavior-1k-benchmark-explained.html"><meta property="og:title" content="BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI"><meta property="og:description" content="BEHAVIOR-1K is a simulation benchmark for household activities, built around tasks, scenes and objects in OmniGibson. It is designed to test long-horizon embodied behavior, not to certify that a simulated policy will work on a physical home robot."><meta property="og:type" content="article"><meta property="og:url" content="https://robotembodiment.com/articles/robot-behavior-1k-benchmark-explained.html"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI","description":"BEHAVIOR-1K is a simulation benchmark for household activities, built around tasks, scenes and objects in OmniGibson. It is designed to test long-horizon embodied behavior, not to certify that a simulated policy will work on a physical home robot.","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/robot-behavior-1k-benchmark-explained.html","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://robotembodiment.com/assets/og-robot-embodiment.png","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI","item":"https://robotembodiment.com/articles/robot-behavior-1k-benchmark-explained.html"}]}</script><meta property="og:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"><meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI"><meta name="twitter:description" content="BEHAVIOR-1K is a simulation benchmark for household activities, built around tasks, scenes and objects in OmniGibson. It is designed to test long-horizon embodied behavior, not to certify that a simulated policy will work on a physical home robot."><meta name="twitter:image" content="https://robotembodiment.com/assets/og-robot-embodiment.png"></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero"><div class="ey page-kicker">Research guide</div><h1>BEHAVIOR-1K Explained: A Benchmark for Everyday Embodied AI</h1><p class="muted">Kinematics is the geometry of motion. It tells a robot where its hand is when the joints are in a given pose, and which joint angles put the hand where the task needs it.</p><div class="article-meta">Published December 12, 2026 · Updated December 12, 2026 · Robot Embodiment Editorial</div><div class="article-grid"><article><p>BEHAVIOR-1K is a simulation benchmark for household activities, built around tasks, scenes and objects in OmniGibson. It is designed to test long-horizon embodied behavior, not to certify that a simulated policy will work on a physical home robot.</p>
+<h2>What does the research cover at a glance?</h2><table><thead><tr><th>Aspect</th><th>What the paper describes</th></tr></thead><tbody><tr><td>Focus</td><td>Household simulation</td></tr><tr><td>Evidence</td><td>Published research paper and its stated evaluation setup</td></tr><tr><td>Boundary</td><td>Results apply to the reported tasks and platforms, not every robot deployment</td></tr></tbody></table>
+<h2>What is BEHAVIOR-1K?</h2>
+<p>It is a research benchmark for human-centered robotics, pairing definitions of everyday activities with the OmniGibson simulation environment.</p>
+<h2>What does the 1K refer to?</h2>
+<p>The paper defines 1,000 everyday activities, grounded in 50 scenes and more than 9,000 objects with physical and semantic properties.</p>
+<h2>What kinds of tasks does it test?</h2>
+<p>The benchmark emphasizes extended activities involving multiple steps and object interactions, rather than a single isolated reach or grasp.</p>
+<h2>Does simulation success prove real-world performance?</h2>
+<p>No. The paper includes an initial sim-to-real study, but perception, contact, dynamics and scene differences can change outcomes on hardware.</p>
+<h2>Why use the benchmark?</h2>
+<p>A shared suite lets researchers compare methods under defined conditions and study where planning and manipulation fail.</p>
+<h2>What do readers often ask?</h2>
+<h3>What is the key takeaway?</h3><p>Use the paper’s stated scope and evaluation setup when interpreting its results, and check whether those assumptions match the robot and task you care about.</p>
+<h3>Does this guarantee safe deployment on a new robot?</h3><p>No. The benchmark or method does not replace platform-specific integration, controlled testing or safety review.</p>
+<h2>Which primary sources support this guide?</h2><ul>
+<li><a href="https://arxiv.org/abs/2403.09227" rel="noopener">BEHAVIOR-1K paper</a></li>
+<li><a href="https://behavior.stanford.edu/" rel="noopener">Project documentation</a></li>
+</ul>
+<h2>Which site guides add useful context?</h2><ul><li><a href="robot-simulation-tools-explained.html">robot simulation tools explained</a></li><li><a href="sim-to-real-robotics.html">sim to real robotics</a></li></ul>
+</article>
+    <aside class="article-aside" aria-label="Related guides">
+      <div class="aside-card">
+        <div class="ey">Related guides</div>
+        <a href="robot-actuators-electric-hydraulic-series-elastic.html">Robot Actuators Explained</a>
+<a href="robot-action-spaces-joint-vs-cartesian.html">Robot Action Spaces</a>
+<a href="robot-motion-planning-basics.html">Robot Motion Planning Basics</a>
+<a href="robot-embodiment-gap.html">Robot Embodiment Gap</a>
+      </div>
+    </aside>
+</div></main><footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
