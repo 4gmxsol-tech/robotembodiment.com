@@ -24,6 +24,13 @@
 <p>Yes, if the heuristic overestimates. Some planners do this on purpose for speed.</p>
 <h3>Does A* work in continuous space?</h3>
 <p>Not directly. The space is usually turned into a grid or a graph first.</p>
+<h2>Key numbers for A* and Dijkstra</h2>
+<ul>
+<li><strong>Dijkstra's algorithm is A* with the heuristic set to zero</strong>, which is why A* is described as Dijkstra plus a guess about the goal direction.</li>
+<li><strong>A* was published in 1968</strong> by Peter Hart, Nils Nilsson and Bertram Raphael.</li>
+<li><strong>Optimality has one condition:</strong> the heuristic must be admissible, meaning it never overestimates the true cost to the goal. An overestimating heuristic makes A* faster and no longer guaranteed optimal.</li>
+<li><strong>A consistent heuristic never needs a node reopened</strong>, which is the practical difference between a correct implementation and a slow one.</li>
+</ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">
       <div class="aside-card">

@@ -28,6 +28,13 @@
 <p>Only if the task needs in-hand manipulation. For simple pick and place a gripper is cheaper and more robust.</p>
 <h3>How are these hands taught?</h3>
 <p>Through teleoperation demonstrations, reinforcement learning in simulation or a mix of both.</p>
+<h2>Key numbers for dexterous hands</h2>
+<ul>
+<li><strong>Dexterity means in-hand manipulation:</strong> reorienting or regrasping an object with the fingers, not moving the whole arm to a new place.</li>
+<li><strong>Most research hands carry 6 to 24 actuated degrees of freedom</strong>; each added degree buys workspace and costs weight, price and control complexity. Commercial examples such as the Shadow Dexterous Hand publish their joint and motor counts per configuration (<a href="https://shadowrobot.com/dexterous-hand-series/" rel="noopener noreferrer">Shadow Robot</a>).</li>
+<li><strong>Underactuated tendon drives</strong> let one motor move several joints, which is how lower-cost hands reach many joints with few actuators.</li>
+<li><strong>Tactile sensing is the bottleneck:</strong> without contact sensing the hand cannot tell whether it is holding the object or crushing it.</li>
+</ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">
       <div class="aside-card">
