@@ -45,6 +45,13 @@
 <li>Plans near people need extra margins and speed limits for <a href="robot-safety-and-human-robot-interaction.html">safety</a>.</li>
 </ul>
 <p>Understanding motion planning helps cut through claims about robot autonomy. A smooth demonstration may rest on a learned policy, a planner or, often, both.</p>
+<h2>Key numbers for motion planning</h2>
+<ul>
+<li><strong>Configuration space dimension equals degrees of freedom.</strong> A six-joint arm plans in a six-dimensional space; every added degree of freedom increases the volume the planner must search.</li>
+<li><strong>OMPL is the default planning library in MoveIt</strong>, the ROS motion-planning framework used on most research arms (<a href="https://ompl.kavrakilab.org/" rel="noopener noreferrer">ompl.kavrakilab.org</a>).</li>
+<li><strong>Three planner families</strong> cover the field: geometric planners, control-based planners and multilevel planners (<a href="https://ompl.kavrakilab.org/planners.html" rel="noopener noreferrer">OMPL planner list</a>).</li>
+<li><strong>RRT* is asymptotically optimal</strong>: as samples grow it converges to the lowest-cost path, which plain RRT does not guarantee (Karaman and Frazzoli, 2011).</li>
+</ul>
 <h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Motion_planning" rel="noopener">Motion planning (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Rapidly-exploring_random_tree" rel="noopener">Rapidly-exploring random tree (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Probabilistic_roadmap" rel="noopener">Probabilistic roadmap (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Collision_detection" rel="noopener">Collision detection (Wikipedia)</a></li></ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">

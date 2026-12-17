@@ -19,6 +19,13 @@
 <p>Learned policies inherit whatever the low-level controller does. A policy trained on a stiff robot learns stiff habits and may fail the first time contact goes slightly wrong. Giving the policy control over impedance, commanding not just where to move but how softly, has become a common research pattern, because it lets one body handle both precise assembly and gentle interaction. It also changes the <a href="robot-action-spaces-joint-vs-cartesian.html">action space</a> the policy sees, which affects how easily skills transfer between robots with different hardware.</p>
 <h2>Practical takeaways</h2>
 <p>Impedance control is the difference between a robot that avoids the world and a robot that works in it. When evaluating a platform, ask whether stiffness is controllable, whether the hardware supports soft behavior and whether the learning stack exposes impedance to the policy. The answers predict how the machine will handle the first contact that did not go to plan.</p>
+<h2>Key numbers for impedance control</h2>
+<ul>
+<li><strong>Mechanical impedance is the ratio of force output to velocity input</strong>, the mechanical analogue of electrical impedance (<a href="https://en.wikipedia.org/wiki/Impedance_control" rel="noopener noreferrer">impedance control</a>).</li>
+<li><strong>A second-order impedance behaves like a mass-spring-damper:</strong> F = M x&#776; + B x&#775; + K x, with mass M, damping B and stiffness K as the three gains you tune.</li>
+<li><strong>Introduced by Neville Hogan in 1985</strong> in "Impedance Control: An Approach to Manipulation", ASME Journal of Dynamic Systems, Measurement, and Control.</li>
+<li><strong>Why not position control:</strong> pure position or torque control performs poorly in contact, because it fights the environment instead of yielding to it.</li>
+</ul>
 <h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Mechanical_impedance" rel="noopener">Mechanical impedance (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Compliant_mechanism" rel="noopener">Compliant mechanism (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Series_elastic_actuator" rel="noopener">Series elastic actuator (Wikipedia)</a></li></ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">

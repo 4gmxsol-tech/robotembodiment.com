@@ -17,6 +17,13 @@
 <p>Underactuation makes the embodiment thesis concrete. When the controller cannot simply command every motion, behavior emerges from the dialogue between control and physics, and the body's natural dynamics become part of the intelligence. Two underactuated robots with different mass distributions need genuinely different skills, not just re-tuned gains, which is a sharp case of the <a href="robot-embodiment-gap.html">embodiment gap</a>. It also explains why dynamic robots are hard to teleport between: the skill lives in the coupling, and the coupling is the body.</p>
 <h2>Practical takeaways</h2>
 <p>When a machine walks, flies or swings, suspect underactuation and look for how the design exploits it: passive springs, pendulum dynamics, momentum management. When a machine must be stiffly precise in all directions, expect full actuation and its costs. Neither is superior. They are different answers to the question of who does the work, the motors or the physics.</p>
+<h2>Key numbers for underactuated robots</h2>
+<ul>
+<li><strong>Definition:</strong> a robot is underactuated when it has fewer independent actuators than degrees of freedom, so some motions can only be produced by dynamics, not commanded directly.</li>
+<li><strong>Acrobot:</strong> two links, one actuator at the elbow, and the goal is to swing the tip up to a height - the standard minimal example (<a href="https://underactuated.mit.edu/" rel="noopener noreferrer">Underactuated Robotics, Russ Tedrake</a>).</li>
+<li><strong>Cart-pole:</strong> two degrees of freedom (cart position and pole angle) driven by one force on the cart.</li>
+<li><strong>Why it matters:</strong> walking, flying and dexterous manipulation are all underactuated, because contact and momentum, not motors, shape much of the motion.</li>
+</ul>
 <h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Underactuation" rel="noopener">Underactuation (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Acrobot" rel="noopener">Acrobot (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Passive_dynamics" rel="noopener">Passive dynamics (Wikipedia)</a></li></ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">

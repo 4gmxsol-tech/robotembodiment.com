@@ -21,6 +21,13 @@
 <p>Take a one meter arm carrying a two kilogram payload at its tip, held horizontally. Gravity pulls with about twenty newtons, acting at one meter from the shoulder, so the shoulder motor must supply roughly twenty newton meters just to hold still, before the arm's own weight is counted. Double the payload and the torque doubles. Extend the arm and it grows with distance. Such estimates explain motor and gearbox sizing, and why robots with long reach or heavy tools need much stronger joints than their size suggests.</p>
 <h2>Where models fall short</h2>
 <p>Real robots break the tidy equations in many ways. Gearboxes add friction and backlash, cables add drag, links flex slightly, and contact with the world adds forces that are hard to predict. Payloads change the inertia when the robot picks something up. Good practice keeps the model simple enough to trust, measures the main parameters, and relies on feedback to absorb what is left. Dynamics is the bridge between commands and motion, and knowing where its assumptions hold is part of understanding what a robot can actually do.</p>
+<h2>Key numbers for robot dynamics</h2>
+<ul>
+<li><strong>Two directions:</strong> forward dynamics computes accelerations from applied forces; inverse dynamics computes the joint forces needed for a given motion.</li>
+<li><strong>Recursive Newton-Euler runs in O(n)</strong> for an n-joint chain, which is why inverse dynamics is cheap enough to run inside a control loop (Featherstone, <a href="https://en.wikipedia.org/wiki/Featherstone%27s_algorithm" rel="noopener noreferrer">Featherstone's algorithm</a>).</li>
+<li><strong>The rigid-body equation of motion</strong> is M(q)q&#776; + C(q,q&#775;)q&#775; + g(q) = tau, with mass matrix M, Coriolis and centrifugal terms C, gravity g and joint torque tau.</li>
+<li><strong>Libraries that implement it:</strong> Pinocchio, RBDL and Drake, all built on the same recursive algorithms.</li>
+</ul>
 <h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Dynamics_(mechanics)" rel="noopener">Dynamics (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Moment_of_inertia" rel="noopener">Moment of inertia (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Coriolis_force" rel="noopener">Coriolis force (Wikipedia)</a></li></ul>
 </article>
     <aside class="article-aside" aria-label="Related guides">
