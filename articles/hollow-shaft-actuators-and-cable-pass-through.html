@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow-Shaft Actuators and Cable Pass-Through</title><meta name="description" content="A hollow-shaft joint routes cable through its own axis instead of around it. What that changes for the brake, the reducer and the length of a humanoid joint.">
+<link rel="canonical" href="https://robotembodiment.com/articles/hollow-shaft-actuators-and-cable-pass-through.html"><meta property="og:title" content="Hollow-Shaft Actuators and Cable Pass-Through">
+<meta property="og:description" content="A hollow-shaft joint routes cable through its own axis instead of around it. What that changes for the brake, the reducer and the length of a humanoid joint."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/hollow-shaft-actuators-and-cable-pass-through.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hollow-Shaft Actuators and Cable Pass-Through", "description": "A hollow-shaft joint routes cable through its own axis instead of around it. What that changes for the brake, the reducer and the length of a humanoid joint.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/hollow-shaft-actuators-and-cable-pass-through.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Hollow-Shaft Actuators and Cable Pass-Through", "item": "https://robotembodiment.com/articles/hollow-shaft-actuators-and-cable-pass-through.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hollow-Shaft Actuators and Cable Pass-Through"><meta name="twitter:description" content="A hollow-shaft joint routes cable through its own axis instead of around it. What that changes for the brake, the reducer and the length of a humanoid joint."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Actuation</div>
+<h1>Hollow-Shaft Actuators and Cable Pass-Through</h1>
+<p class="muted">A hollow-shaft joint lets the harness pass straight through the axis of rotation, so the cable does not have to loop around the joint and the dress pack stops fighting the mechanism. It also changes what can be built into the joint: the brake has to be a large-diameter, thin disc that fits around the hole.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Why route cable through the axis?</h2>
+<p>Because a cable that crosses a rotating joint away from the axis is both twisted and bent, and the further it sits from the axis the more it moves for the same rotation. Passing the harness through the centre reduces that motion to a twist, which torsion-rated cable can survive, and it removes the loop of cable that would otherwise snag on the joint housing.</p>
+<h2>What does a hollow shaft demand of the brake?</h2>
+<p>A large inner diameter. Kendrion's Servo Slim Line is built around exactly that: ultra-flat spring-applied brakes with a large inner diameter for space-saving integration into hollow-shaft drives, developed for compact lightweight robots with payloads up to about 20 kg. The brake becomes a thin annulus around the bore instead of a disc on the end of the shaft.</p>
+<h2>What does it cost?</h2>
+<ul>
+<li>Length. The motor, reducer and brake all have to be arranged around the bore, which usually makes the joint longer than a solid-shaft equivalent.</li>
+<li>Torque density. Removing material from the centre of a brake or a reducer reduces the radius at which friction acts, so more area is needed for the same holding torque.</li>
+<li>Sealing and service. The bore is a path into the joint, so it needs its own seal and its own service access.</li>
+<li>Cable specification. The harness in the bore is the part that wears, so it has to be torsion-rated cable with a defined twist zone, not ordinary flexible cable.</li>
+</ul>
+<h2>Where does it make the most difference?</h2>
+<p>In a wrist or a shoulder where several cables have to cross the joint: power for the hand, encoder lines, a camera link and a force sensor. Routing four cables around a joint is a dress-pack problem that consumes volume and eventually fails; routing them through the bore turns it into one specification, the torsion rating of the harness.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Does a hollow shaft weaken the joint?</strong> It reduces the material at the centre, where a solid shaft contributes least to torsional stiffness, so the loss is smaller than it looks. The housing usually becomes the limiting part.</li>
+<li>
+<strong>Can any brake be used in a hollow joint?</strong> No. It has to be a large-diameter, thin design, which is a different product family from a standard servo brake.</li>
+<li>
+<strong>Is a hollow joint harder to seal?</strong> Yes. The bore is an open path into the joint, so it needs a seal and a gland rated for the same environment as the rest of the housing.</li>
+<li>
+<strong>Does the cable need to be torsion-rated?</strong> Yes. Even in the bore the harness twists as the joint turns, so it needs a rating in degrees per metre and a defined free length.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-wiring-and-cable-management-explained.html">Wiring and cable management explained</a>, <a href="robot-quasi-direct-drive-actuators-explained.html">Quasi-direct-drive actuators explained</a>, <a href="robot-joint-torque-sensing-explained.html">Robot joint torque sensing explained</a></p>
+<p class="muted">Sources consulted: <a href="https://www.kendrion.com/en/products-services/industrial-brakes/spring-applied-brakes/servo-slim-line" rel="noopener">Kendrion: Servo Slim Line spring-applied brakes for hollow-shaft drives</a>, <a href="https://www.igus.co.uk/flexible-cable/types/robot-cable" rel="noopener">igus: chainflex torsion cables for robot joints</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-wiring-and-cable-management-explained.html">Wiring and cable management explained</a>, <a href="robot-quasi-direct-drive-actuators-explained.html">Quasi-direct-drive actuators explained</a>, <a href="robot-joint-torque-sensing-explained.html">Robot joint torque sensing explained</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

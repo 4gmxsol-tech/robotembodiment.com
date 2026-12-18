@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slip Rings for Continuous Rotation Joints</title><meta name="description" content="A slip ring lets a joint rotate without limit by passing power and signals through sliding contacts. Circuit count, current rating, speed limits and brush wear.">
+<link rel="canonical" href="https://robotembodiment.com/articles/slip-rings-for-continuous-rotation.html"><meta property="og:title" content="Slip Rings for Continuous Rotation Joints">
+<meta property="og:description" content="A slip ring lets a joint rotate without limit by passing power and signals through sliding contacts. Circuit count, current rating, speed limits and brush wear."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/slip-rings-for-continuous-rotation.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Slip Rings for Continuous Rotation Joints", "description": "A slip ring lets a joint rotate without limit by passing power and signals through sliding contacts. Circuit count, current rating, speed limits and brush wear.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/slip-rings-for-continuous-rotation.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Slip Rings for Continuous Rotation Joints", "item": "https://robotembodiment.com/articles/slip-rings-for-continuous-rotation.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Slip Rings for Continuous Rotation Joints"><meta name="twitter:description" content="A slip ring lets a joint rotate without limit by passing power and signals through sliding contacts. Circuit count, current rating, speed limits and brush wear."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Actuation</div>
+<h1>Slip Rings for Continuous Rotation Joints</h1>
+<p class="muted">A slip ring passes power and signals across a joint that rotates continuously, which is the one case cable routing cannot solve. Moog's AC6231 capsule carries eight 15 A circuits at speeds up to 2,500 rpm, and it uses replaceable fibre brush blocks because the brush is the part that wears.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>When does a joint need a slip ring?</h2>
+<p>When it turns more than a cable can survive. A torsion-rated cable is rated in degrees per metre, so a joint that rotates through a limited arc can be routed; a turret, a rotating sensor head or a joint that must spin indefinitely cannot. At that point the choice is a slip ring, a rotary transformer for power only, or a wireless link for data with a separate power solution.</p>
+<h2>What does the datasheet actually promise?</h2>
+<table>
+<thead>
+<tr><th>Specification</th><th>What it constrains</th></tr>
+</thead>
+<tbody>
+<tr><td>Circuit count and current</td><td>How many signals and how much power cross the joint; the AC6231 offers eight 15 A circuits</td></tr>
+<tr><td>Speed</td><td>Mechanical limit of the brush and ring, up to 2,500 rpm on that capsule</td></tr>
+<tr><td>Contact technology</td><td>Fibre brushes in that model, with replaceable brush blocks because they are the wear item</td></tr>
+<tr><td>Electrical noise</td><td>A sliding contact is a noisy connection, which decides whether an encoder or a bus can cross it</td></tr>
+</tbody>
+</table>
+<h2>What does a slip ring cost the design?</h2>
+<ul>
+<li>Length. A capsule sits on the rotation axis and adds axial length to the joint.</li>
+<li>Maintenance. Brushes wear, and the replacement interval becomes part of the machine's service plan.</li>
+<li>Signal quality. A high-speed bus across sliding contacts needs a dedicated channel or a fibre rotary joint, not a spare power circuit.</li>
+<li>Sealing. The ring cavity needs its own protection, because it is open to the outside through the rotating interface.</li>
+</ul>
+<h2>What is the alternative?</h2>
+<p>For a joint that turns less than a full revolution, a service loop of torsion-rated cable is simpler, cheaper and has no wear part. The engineering question is not whether the joint rotates but how many full turns it makes over its life: a wrist that sweeps back and forth needs a cable, and a turret that spins needs a ring.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Can a slip ring carry Ethernet?</strong> Some can, with dedicated high-frequency channels or fibre rotary joints. A standard power circuit will not carry a bus reliably.</li>
+<li>
+<strong>How long do brushes last?</strong> It depends on current, speed and environment. The brush blocks are replaceable on the AC6231 precisely because the interval is finite.</li>
+<li>
+<strong>Is a slip ring waterproof?</strong> Only if the specific model is rated for it. The rotating interface needs its own seal, and the rating applies to the assembly, not to the joint around it.</li>
+<li>
+<strong>Can I use one for a humanoid wrist?</strong> Rarely. Humanoid joints turn through a limited arc, so a torsion-rated cable loop is the usual answer and a slip ring is reserved for turrets and continuous-rotation heads.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-wiring-and-cable-management-explained.html">Wiring and cable management explained</a>, <a href="energy-chains-for-robot-axes.html">Energy chains for robot axes</a>, <a href="robot-encoders-and-position-feedback-explained.html">Encoders and position feedback explained</a></p>
+<p class="muted">Sources consulted: <a href="https://www.moog.com/content/dam/moog/literature/products/slip-rings/AC6231_DtS.pdf" rel="noopener">Moog AC6231 slip ring capsule datasheet</a>, <a href="https://motioncontrolproducts.com/wp-content/uploads/2026/01/slip-ring-catalogue-mcp.pdf.pdf" rel="noopener">Motion Control Products: slip ring catalogue</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-wiring-and-cable-management-explained.html">Wiring and cable management explained</a>, <a href="energy-chains-for-robot-axes.html">Energy chains for robot axes</a>, <a href="robot-encoders-and-position-feedback-explained.html">Encoders and position feedback explained</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

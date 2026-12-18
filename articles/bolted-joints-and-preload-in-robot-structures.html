@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolted Joints and Preload in Robot Structures</title><meta name="description" content="A bolted joint holds because the bolt is stretched. Why preload, friction coefficient and settlement decide whether a robot joint stays stiff under load.">
+<link rel="canonical" href="https://robotembodiment.com/articles/bolted-joints-and-preload-in-robot-structures.html"><meta property="og:title" content="Bolted Joints and Preload in Robot Structures">
+<meta property="og:description" content="A bolted joint holds because the bolt is stretched. Why preload, friction coefficient and settlement decide whether a robot joint stays stiff under load."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/bolted-joints-and-preload-in-robot-structures.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bolted Joints and Preload in Robot Structures", "description": "A bolted joint holds because the bolt is stretched. Why preload, friction coefficient and settlement decide whether a robot joint stays stiff under load.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/bolted-joints-and-preload-in-robot-structures.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Bolted Joints and Preload in Robot Structures", "item": "https://robotembodiment.com/articles/bolted-joints-and-preload-in-robot-structures.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bolted Joints and Preload in Robot Structures"><meta name="twitter:description" content="A bolted joint holds because the bolt is stretched. Why preload, friction coefficient and settlement decide whether a robot joint stays stiff under load."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Bolted Joints and Preload in Robot Structures</h1>
+<p class="muted">A bolted joint in a robot arm holds its stiffness because the bolt is stretched, not because it was tightened hard. The clamp load that stretch creates is what keeps the two faces together under load, and the friction under the head is what decides how much of the torque actually became preload.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What is preload?</h2>
+<p>The tension in the bolt after tightening. That tension clamps the joint, and the joint only stays closed while the clamp load exceeds the separating force from the load. Nord-Lock's guidance works an example: a preload of 75% of the bolt's yield strength, applied to an M16 bolt in grade 8.8, gives 75 kN of clamp force from a 100 kN yield figure.</p>
+<h2>Why does friction matter so much?</h2>
+<p>Because only part of the torque you apply becomes preload; the rest is lost to friction under the head and in the threads. That is why friction is tested rather than assumed, and why the test standard matters: DIN 946 is the friction test standard referenced in Nord-Lock's bolted joint guidance, and the coefficient it measures is what turns a torque figure into a clamp load.</p>
+<table>
+<thead>
+<tr><th>Input</th><th>Effect on clamp load</th></tr>
+</thead>
+<tbody>
+<tr><td>Friction coefficient</td><td>Higher friction means less preload for the same torque</td></tr>
+<tr><td>Lubrication (for example MoS2)</td><td>Lowers friction, so more of the torque becomes preload</td></tr>
+<tr><td>Bolt grade</td><td>Sets the yield strength, and with it the preload ceiling</td></tr>
+<tr><td>Settlement</td><td>Flattens the surfaces, so preload drops after the first load cycles</td></tr>
+</tbody>
+</table>
+<h2>Why do robot joints come loose?</h2>
+<ul>
+<li>Settlement, not vibration. The first load cycles flatten the contact surfaces and the bolt loses preload without turning.</li>
+<li>A joint designed for a static load that now sees reversing loads from a moving arm.</li>
+<li>A soft interface, such as a polymer shim, that creeps under the clamp load.</li>
+<li>Reused fasteners stretched past yield by a torque spec copied from a larger bolt.</li>
+</ul>
+<h2>How do you keep a joint stiff?</h2>
+<p>Specify preload as a percentage of yield rather than a torque figure, measure friction with the actual coating and lubricant, and re-torque after the first load cycle. For a robot joint, stiffness matters as much as strength: a joint that has lost half its clamp load still holds the arm up, but it has also lost the stiffness the kinematics assumed, which shows up as a tool-tip error that no calibration can remove.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Should I use a torque wrench or a stretch measurement?</strong> A stretch measurement is more accurate, because it measures preload directly. A torque wrench measures friction plus preload, so its accuracy depends on the friction assumption.</li>
+<li>
+<strong>Do thread-locking compounds replace preload?</strong> No. They stop the fastener rotating, but they do not restore the clamp load lost to settlement.</li>
+<li>
+<strong>Why re-torque after the first cycle?</strong> Because the contact surfaces settle. The bolt has not turned, but the clamp load has fallen, and one re-torque recovers it.</li>
+<li>
+<strong>Does a washer change the joint?</strong> It changes the friction under the head and the bearing area. A hardened washer is what keeps the preload predictable and stops the head from embedding in aluminium.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="robot-backlash-and-mechanical-compliance-explained.html">Backlash and mechanical compliance explained</a>, <a href="robot-payload-and-inertia-matching-explained.html">Payload and inertia matching</a></p>
+<p class="muted">Sources consulted: <a href="https://www.dropsonline.org/assets/documents/Nordlock-Reliable-Securing-of-Bolted-Joints-follow-up-to-DROPS-February-2013.pdf" rel="noopener">Nord-Lock / DROPS: reliable securing of bolted joints</a>, <a href="https://www.nord-lock.com/nord-lock/torquelator/" rel="noopener">Nord-Lock: torque and preload calculator</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="robot-backlash-and-mechanical-compliance-explained.html">Backlash and mechanical compliance explained</a>, <a href="robot-payload-and-inertia-matching-explained.html">Payload and inertia matching</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

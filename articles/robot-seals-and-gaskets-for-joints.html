@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Joint Seals: O-Rings, Lip Seals and IP</title><meta name="description" content="A joint&#x27;s IP rating is decided by its seals. Static O-ring squeeze, rotary lip seals, and the places a sealed robot joint starts leaking.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-seals-and-gaskets-for-joints.html"><meta property="og:title" content="Robot Joint Seals: O-Rings, Lip Seals and IP">
+<meta property="og:description" content="A joint&#x27;s IP rating is decided by its seals. Static O-ring squeeze, rotary lip seals, and the places a sealed robot joint starts leaking."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/robot-seals-and-gaskets-for-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Joint Seals: O-Rings, Lip Seals and IP", "description": "A joint's IP rating is decided by its seals. Static O-ring squeeze, rotary lip seals, and the places a sealed robot joint starts leaking.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-seals-and-gaskets-for-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Robot Joint Seals: O-Rings, Lip Seals and IP", "item": "https://robotembodiment.com/articles/robot-seals-and-gaskets-for-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Robot Joint Seals: O-Rings, Lip Seals and IP"><meta name="twitter:description" content="A joint&#x27;s IP rating is decided by its seals. Static O-ring squeeze, rotary lip seals, and the places a sealed robot joint starts leaking."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Sealing</div>
+<h1>Robot Joint Seals: O-Rings, Lip Seals and IP</h1>
+<p class="muted">A robot joint is sealed by two kinds of seal: a static one where two surfaces clamp together, and a dynamic one where a shaft rotates. The static side is straightforward, an O-ring squeezed into a groove; the dynamic side is a lip seal with a defined running surface, and it is where a joint leaks first.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How much should a static O-ring be squeezed?</h2>
+<p>Seal suppliers publish a working range rather than a single number. Gallagher Seals states that for static O-rings the ideal squeeze percentage runs from about 10% to 35%, and that the groove can be triangular, rectangular or dovetail as long as the squeeze lands in that band. Too little and the seal does not follow the surface; too much and the rubber takes a permanent set and the joint cannot be assembled without damaging it.</p>
+<h2>What changes on a rotating joint?</h2>
+<p>A lip seal runs against the shaft, so the shaft surface becomes part of the seal. Roughness, hardness, concentricity and the direction of the machining marks all matter, and a seal running on a scratched shaft leaks no matter how well the groove was made. A joint that rotates through a limited arc rather than continuously is harder still, because the same small band of seal lip does all the work.</p>
+<h2>Where does a sealed joint fail first?</h2>
+<ul>
+<li>The cable exit, if the gland is not rated for the same pressure and motion as the joint.</li>
+<li>The flange face, where two anodised surfaces meet and a thin O-ring is over-compressed by uneven bolt torque.</li>
+<li>The rotary lip, when the shaft is not hardened or the seal runs dry.</li>
+<li>The fastener holes, which are open paths into the joint unless they are blind or sealed.</li>
+</ul>
+<h2>How do you pick a seal material?</h2>
+<p>Match the elastomer to the fluid and the temperature range, not to the catalogue's cheapest option. A joint that sees washdown chemicals, lubricating grease and a hot motor in the same cavity needs one material that survives all three, and the seal supplier's compatibility table is the only reliable way to check. A seal that swells in the grease will drag on the shaft and fail in the field, months after the prototype passed.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Does an IP rating prove a joint is sealed?</strong> It proves a sample passed a defined test. It does not describe the seal geometry, the running surface or how the rating degrades as the lip wears.</li>
+<li>
+<strong>Can I reuse an O-ring after opening a joint?</strong> No. A compressed O-ring has taken a set, and reusing it is the most common cause of a leak after a rebuild.</li>
+<li>
+<strong>What is the most common sealing mistake?</strong> Over-tightening the flange bolts, which distorts the groove and squeezes one side of the O-ring past its elastic limit.</li>
+<li>
+<strong>Do I need a breather?</strong> If the joint's internal air volume changes with temperature, yes. A sealed cavity without a breather pushes lubricant past the lip seal as it warms.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-ip-ratings-and-environmental-protection-explained.html">IP ratings and environmental protection explained</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a></p>
+<p class="muted">Sources consulted: <a href="https://www.gallagherseals.com/technical-resources/hardware-recommendations-static-o-ring-gland-design" rel="noopener">Gallagher Seals: static O-ring gland design</a>, <a href="https://www.trelleborg.com/-/media/tss-media-repository/tss%5Fwebsite/pdf-and-other-literature/catalogs/o%5Fring%5Fgb%5Fen.pdf" rel="noopener">Trelleborg: O-rings and back-up rings catalogue</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-ip-ratings-and-environmental-protection-explained.html">IP ratings and environmental protection explained</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

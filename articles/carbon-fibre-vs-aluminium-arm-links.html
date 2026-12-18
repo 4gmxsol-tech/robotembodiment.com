@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Fibre vs Aluminium Robot Arm Links</title><meta name="description" content="Carbon fibre gives about 1.5 times the specific stiffness of 6061 aluminium and far less elongation. What the material trade means for a robot arm link.">
+<link rel="canonical" href="https://robotembodiment.com/articles/carbon-fibre-vs-aluminium-arm-links.html"><meta property="og:title" content="Carbon Fibre vs Aluminium Robot Arm Links">
+<meta property="og:description" content="Carbon fibre gives about 1.5 times the specific stiffness of 6061 aluminium and far less elongation. What the material trade means for a robot arm link."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/carbon-fibre-vs-aluminium-arm-links.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Carbon Fibre vs Aluminium Robot Arm Links", "description": "Carbon fibre gives about 1.5 times the specific stiffness of 6061 aluminium and far less elongation. What the material trade means for a robot arm link.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/carbon-fibre-vs-aluminium-arm-links.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Carbon Fibre vs Aluminium Robot Arm Links", "item": "https://robotembodiment.com/articles/carbon-fibre-vs-aluminium-arm-links.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Carbon Fibre vs Aluminium Robot Arm Links"><meta name="twitter:description" content="Carbon fibre gives about 1.5 times the specific stiffness of 6061 aluminium and far less elongation. What the material trade means for a robot arm link."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Carbon Fibre vs Aluminium Robot Arm Links</h1>
+<p class="muted">A carbon fibre link is not simply lighter than an aluminium one; it is stiffer per kilogram and far more brittle. Published comparison tables put carbon at roughly 1.5 times the specific stiffness of 6061-T6 aluminium and about a tenth of its elongation at break, which is the trade a link designer actually makes.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How do the numbers compare?</h2>
+<table>
+<thead>
+<tr><th>Property</th><th>Carbon fibre laminate</th><th>Aluminium 6061-T6</th></tr>
+</thead>
+<tbody>
+<tr><td>Density</td><td>1,500 to 1,600 kg/m3</td><td>2,700 kg/m3</td></tr>
+<tr><td>Young's modulus</td><td>50 to 70 GPa</td><td>68.9 GPa</td></tr>
+<tr><td>Specific stiffness (E/rho)</td><td>31 to 47 MJ/kg</td><td>25.5 MJ/kg</td></tr>
+<tr><td>Specific strength</td><td>313 to 600 kJ/kg</td><td>102 kJ/kg</td></tr>
+<tr><td>Elongation at break</td><td>1 to 1.5%</td><td>12%</td></tr>
+<tr><td>Maximum service temperature</td><td>120 to 180 C</td><td>150 to 200 C</td></tr>
+</tbody>
+</table>
+<p>Read the modulus row carefully: a carbon laminate's stiffness can be lower than aluminium's, because the resin carries no load and the fibres only help in the directions they run. The advantage appears when you divide by density, which is the number that matters for a link at the end of an arm.</p>
+<h2>Why does specific stiffness decide an arm link?</h2>
+<p>Because a link's deflection under its own mass grows with length and falls with stiffness, and every kilogram in the link is also mass the upstream joints must accelerate. A carbon tube with the same bending stiffness as an aluminium tube is roughly 40% lighter, which shows up as less torque at the shoulder and a higher first resonance for the whole arm.</p>
+<h2>Where does carbon bite back?</h2>
+<ul>
+<li>Elongation. Carbon fails at around 1 to 1.5% strain against 12% for 6061, so it does not dent, it shatters.</li>
+<li>Joining. A bolted insert in a composite link needs a metallic sleeve or a bonded insert; you cannot simply tap a thread into the laminate.</li>
+<li>Damage tolerance. An impact that dents aluminium can leave a delamination that is invisible from outside and halves the link's strength.</li>
+<li>Temperature. A laminate's service temperature can be lower than the metal it replaces, which matters next to a hot actuator.</li>
+</ul>
+<h2>When is aluminium the better choice?</h2>
+<p>Short links, joints and anything that has to survive being knocked. Aluminium is isotropic, easy to machine, threads directly and fails visibly. Carbon earns its cost in long, slender links where bending stiffness per kilogram sets the design, which in a humanoid usually means the upper arm, the thigh and sometimes the shin.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is carbon fibre always stiffer than aluminium?</strong> No. A quasi-isotropic laminate's modulus can be lower than 6061's. The advantage is specific stiffness, which accounts for density.</li>
+<li>
+<strong>Can I bolt carbon directly?</strong> Only with a proper insert or sleeve. A bolt through a bare laminate crushes the matrix and the joint loosens.</li>
+<li>
+<strong>Why is elongation important for a robot link?</strong> A link that deforms 12% before failing gives visible warning. A link that fails at 1% does not, which changes the safety case for the whole arm.</li>
+<li>
+<strong>Does carbon reduce vibration?</strong> Usually yes, because the lighter link raises the arm's natural frequency and the laminate adds some damping, though the joints often dominate the dynamic behaviour.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>, <a href="robot-payload-and-inertia-matching-explained.html">Robot payload and inertia matching</a></p>
+<p class="muted">Sources consulted: <a href="https://engineeringwiki.org/materials/compare/carbon-fibre-vs-aluminium" rel="noopener">Engineering wiki: carbon fibre vs aluminium comparison</a>, <a href="https://doi.org/10.1109/icit.2015.7125567" rel="noopener">Benchmark of advanced structural materials for lightweight design of industrial robots (ICIT 2015)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>, <a href="robot-payload-and-inertia-matching-explained.html">Robot payload and inertia matching</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

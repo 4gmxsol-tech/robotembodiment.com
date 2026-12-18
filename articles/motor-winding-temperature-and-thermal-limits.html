@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor Winding Temperature and Thermal Limits</title><meta name="description" content="A servo motor&#x27;s real limit is often winding temperature, not torque. What a 155 C winding limit and a 100 C ambient ceiling mean for a robot joint duty cycle.">
+<link rel="canonical" href="https://robotembodiment.com/articles/motor-winding-temperature-and-thermal-limits.html"><meta property="og:title" content="Motor Winding Temperature and Thermal Limits">
+<meta property="og:description" content="A servo motor&#x27;s real limit is often winding temperature, not torque. What a 155 C winding limit and a 100 C ambient ceiling mean for a robot joint duty cycle."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/motor-winding-temperature-and-thermal-limits.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Motor Winding Temperature and Thermal Limits", "description": "A servo motor's real limit is often winding temperature, not torque. What a 155 C winding limit and a 100 C ambient ceiling mean for a robot joint duty cycle.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/motor-winding-temperature-and-thermal-limits.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Motor Winding Temperature and Thermal Limits", "item": "https://robotembodiment.com/articles/motor-winding-temperature-and-thermal-limits.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Motor Winding Temperature and Thermal Limits"><meta name="twitter:description" content="A servo motor&#x27;s real limit is often winding temperature, not torque. What a 155 C winding limit and a 100 C ambient ceiling mean for a robot joint duty cycle."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Actuation</div>
+<h1>Motor Winding Temperature and Thermal Limits</h1>
+<p class="muted">A servo motor's datasheet torque is limited by the winding temperature, not by the magnets. On maxon's EC-max 30 the maximum permissible winding temperature is +155 C and the ambient range runs from -40 to +100 C, which together define how hard the motor can work and how long it can keep doing it.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Why is the winding the limit?</h2>
+<p>Because the heat is generated there. Current through copper produces resistive loss, and that loss has to travel through the winding, the stator and the housing before it reaches the air. The temperature that matters is the hottest point in the winding, and the insulation system is what sets the ceiling: maxon publishes +155 C as the maximum permissible winding temperature for the EC-max 30.</p>
+<h2>What does the ambient rating tell you?</h2>
+<p>That the motor's own cooling path assumes an environment. The same EC-max 30 is rated from -40 to +100 C ambient, but a motor sitting inside a sealed humanoid joint sees neither figure: it sees the air its own housing creates, heated by the neighbouring motor and the brake. A joint designed for 40 C room air and installed in a warm enclosure runs hotter than the datasheet suggests, and the thermal margin disappears.</p>
+<h2>What decides the duty cycle?</h2>
+<ul>
+<li>Thermal resistance from winding to housing, and from housing to ambient: two numbers that together set the temperature rise per watt.</li>
+<li>Thermal time constant, which decides how long a peak can last before the winding reaches its limit.</li>
+<li>Continuous torque rating, which is the torque the motor can hold indefinitely at the rated conditions.</li>
+<li>Peak torque, which is a thermal promise about a short interval, not a capability for a whole shift.</li>
+</ul>
+<h2>How do you protect a joint in practice?</h2>
+<p>Model the thermal path with the real enclosure, then measure. A thermocouple on the winding of a prototype joint after a representative duty cycle is worth more than any calculation, because the enclosure, the brake coil and the neighbouring joint all contribute heat that a single-motor datasheet does not describe. If the measured winding temperature is within 20 C of the limit at the end of a normal shift, the joint has no margin for a hot day or a worn bearing.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is peak torque a continuous rating?</strong> No. It is available for a short interval set by the thermal time constant, and repeating it without cooling will overheat the winding.</li>
+<li>
+<strong>What happens at 155 C?</strong> That is the maximum permissible winding temperature on this motor. Insulation degrades faster above it, and the failure is a short circuit rather than a graceful derating.</li>
+<li>
+<strong>Does a hot ambient reduce torque?</strong> Yes, in effect. A higher ambient means less temperature headroom between the winding and its limit, so the continuous torque the motor can sustain falls.</li>
+<li>
+<strong>Can I cool a joint with a fan?</strong> Rarely in a sealed joint. Most humanoid joints rely on conduction into the housing, which is why housing material and contact area matter as much as airflow.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-thermal-management-explained.html">Thermal management in robot joints</a>, <a href="robot-motor-sizing-explained.html">Motor sizing explained</a>, <a href="robot-quasi-direct-drive-actuators-explained.html">Quasi-direct-drive actuators explained</a></p>
+<p class="muted">Sources consulted: <a href="https://www.etranstechnik.fr/mat/LINMOT/documentation/Moteurs/EC%20Motors/Maxon/Maxon%20-%20EC-max_30_272770.pdf" rel="noopener">maxon EC-max 30 datasheet: winding temperature and ambient range</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-thermal-management-explained.html">Thermal management in robot joints</a>, <a href="robot-motor-sizing-explained.html">Motor sizing explained</a>, <a href="robot-quasi-direct-drive-actuators-explained.html">Quasi-direct-drive actuators explained</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexure Hinges and Compliant Robot Joints</title><meta name="description" content="A flexure hinge bends a solid piece of material instead of sliding, so it has no backlash and no wear. The models, the limits and where compliance belongs.">
+<link rel="canonical" href="https://robotembodiment.com/articles/flexure-hinges-and-compliant-joints.html"><meta property="og:title" content="Flexure Hinges and Compliant Robot Joints">
+<meta property="og:description" content="A flexure hinge bends a solid piece of material instead of sliding, so it has no backlash and no wear. The models, the limits and where compliance belongs."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/flexure-hinges-and-compliant-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Flexure Hinges and Compliant Robot Joints", "description": "A flexure hinge bends a solid piece of material instead of sliding, so it has no backlash and no wear. The models, the limits and where compliance belongs.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/flexure-hinges-and-compliant-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Flexure Hinges and Compliant Robot Joints", "item": "https://robotembodiment.com/articles/flexure-hinges-and-compliant-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flexure Hinges and Compliant Robot Joints"><meta name="twitter:description" content="A flexure hinge bends a solid piece of material instead of sliding, so it has no backlash and no wear. The models, the limits and where compliance belongs."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Flexure Hinges and Compliant Robot Joints</h1>
+<p class="muted">A flexure hinge replaces a bearing with a thin section of material that bends, so it has no clearance, no lubricant and no sliding wear. The price is a small range of motion and a stiffness that couples rotation to translation, which is why the design equations matter more than the drawing.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What does a flexure hinge buy?</h2>
+<ul>
+<li>Zero backlash, because there is no clearance to take up.</li>
+<li>No wear and no lubricant, which matters in a cleanroom or a vacuum.</li>
+<li>Repeatable motion, because the elastic deformation is the mechanism.</li>
+<li>A single machined part, which removes assembly tolerance from the joint.</li>
+</ul>
+<h2>What are the limits?</h2>
+<p>Range and stress. A flexure only bends elastically, so its travel is set by the strain the material can take before yielding, and the hinge's thin section concentrates that strain. A circular notch hinge is the usual compromise: it bends predictably and can be machined, at the cost of a centre of rotation that shifts as it deflects.</p>
+<h2>Where do the equations come from?</h2>
+<p>Dirksen and Lammering's 2011 paper in Mechanical Sciences derives analytical expressions for planar flexure hinges, covering displacements, stresses, maximum elastic deformation, bending stiffness, the centre of rotation and the first natural frequencies, for both circular notch hinges and rectangular leaf hinges. Those expressions are what let a designer size a hinge without a finite element run for every iteration.</p>
+<h2>What do the models not tell you?</h2>
+<p>Fatigue, manufacturing tolerance and the effect of the load path around the hinge. A notch that is analytically fine can fail after a few million cycles if the stress range is high, and a wire-EDM surface finish is not the same as a milled one. Treat the analytical model as the sizing tool and the fatigue test as the acceptance test.</p>
+<h2>Where does a flexure belong in a robot?</h2>
+<p>Where the motion is small, the load is predictable and the joint has to be exact: a sensor mount, a compliant wrist for insertion tasks, a precision stage inside a gripper. It is a poor fit for a limb joint that needs a large range, because the strain required grows with the angle and the hinge becomes a spring the actuator must fight.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Can a flexure hinge rotate a full turn?</strong> No. It relies on elastic strain, so its range is a few degrees to a few tens of degrees depending on the material and geometry.</li>
+<li>
+<strong>Does a flexure add stiffness to the joint?</strong> Yes. The hinge is a spring, so the actuator works against its stiffness, and that stiffness is part of the control model.</li>
+<li>
+<strong>What material is used?</strong> Spring steels, titanium and engineering plastics are common; the choice follows the strain limit, the fatigue requirement and whether the part has to be machined in one piece.</li>
+<li>
+<strong>Is a flexure good for a vacuum robot?</strong> Often, yes, because it needs no lubricant and generates no particles, provided the material's outgassing is acceptable.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-backlash-and-mechanical-compliance-explained.html">Backlash and mechanical compliance explained</a>, <a href="robot-actuators-electric-hydraulic-series-elastic.html">Series elastic actuators explained</a>, <a href="soft-robots-explained.html">Soft robots explained</a></p>
+<p class="muted">Sources consulted: <a href="https://ms.copernicus.org/articles/2/109/2011/" rel="noopener">Dirksen and Lammering, on mechanical properties of planar flexure hinges, Mechanical Sciences 2, 109-117 (2011)</a>, <a href="https://doi.org/10.1016/j.precisioneng.2007.05.002" rel="noopener">Review of circular flexure hinge design equations, Precision Engineering</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-backlash-and-mechanical-compliance-explained.html">Backlash and mechanical compliance explained</a>, <a href="robot-actuators-electric-hydraulic-series-elastic.html">Series elastic actuators explained</a>, <a href="soft-robots-explained.html">Soft robots explained</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

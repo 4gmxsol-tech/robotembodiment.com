@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aluminium Extrusion Frames for Robot Cells</title><meta name="description" content="An aluminium profile frame is a structure with published numbers. What a 40x40 profile&#x27;s 7.38 cm4 and 1.37 kg per metre mean for guards, mounts and robot bases.">
+<link rel="canonical" href="https://robotembodiment.com/articles/aluminium-extrusion-frames-for-robot-cells.html"><meta property="og:title" content="Aluminium Extrusion Frames for Robot Cells">
+<meta property="og:description" content="An aluminium profile frame is a structure with published numbers. What a 40x40 profile&#x27;s 7.38 cm4 and 1.37 kg per metre mean for guards, mounts and robot bases."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/aluminium-extrusion-frames-for-robot-cells.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Aluminium Extrusion Frames for Robot Cells", "description": "An aluminium profile frame is a structure with published numbers. What a 40x40 profile's 7.38 cm4 and 1.37 kg per metre mean for guards, mounts and robot bases.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/aluminium-extrusion-frames-for-robot-cells.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Aluminium Extrusion Frames for Robot Cells", "item": "https://robotembodiment.com/articles/aluminium-extrusion-frames-for-robot-cells.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a robot arm less stiff than a machine tool?", "acceptedAnswer": {"@type": "Answer", "text": "A serial arm stacks joint, actuator and transmission compliance in series, and each joint's error is multiplied by its distance to the tool. A machine tool's structure is much shorter and its joints are preloaded slides."}}, {"@type": "Question", "name": "Does stiffness depend on the payload?", "acceptedAnswer": {"@type": "Answer", "text": "The arm's own compliance does not change with payload, but the deflection under a given force does depend on pose, and a heavier payload increases the forces the joints carry."}}, {"@type": "Question", "name": "Can software fix a flexible arm?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Feedforward compensation of backlash and friction cut the measured path error from 198 to 14 micrometres in one study, but it cannot remove the compliance that a load produces."}}, {"@type": "Question", "name": "What is a good stiffness number?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single figure. Compare against the process: a task that tolerates 0.1 mm needs far less than one that tolerates 0.01 mm, and the number has to be quoted for a pose and a direction."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aluminium Extrusion Frames for Robot Cells"><meta name="twitter:description" content="An aluminium profile frame is a structure with published numbers. What a 40x40 profile&#x27;s 7.38 cm4 and 1.37 kg per metre mean for guards, mounts and robot bases."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Aluminium Extrusion Frames for Robot Cells</h1>
+<p class="muted">Most robot cells are built on aluminium extrusion, and the profile datasheet is a structure table: item's Profile 8 40x40 E has 7.38 cm4 of bending inertia on both axes, 1.09 cm4 in torsion and a mass of 1.37 kg per metre. Those four numbers decide what a frame can carry before it starts to ring.</p>
+<div class="article-meta">Published December 18, 2026 &middot; Updated December 18, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What do the profile numbers mean?</h2>
+<table>
+<thead>
+<tr><th>Property</th><th>Profile 8 40x40 E</th></tr>
+</thead>
+<tbody>
+<tr><td>Section</td><td>40 x 40 mm</td></tr>
+<tr><td>Mass</td><td>1.37 kg/m</td></tr>
+<tr><td>Moment of inertia, x and y</td><td>7.38 cm4</td></tr>
+<tr><td>Moment of inertia, torsional</td><td>1.09 cm4</td></tr>
+</tbody>
+</table>
+<p>Deflection of a frame member under a load falls with the bending inertia and rises with the cube of the span, so doubling the span of the same profile makes it eight times more flexible. That is why a guard rail spanning three metres on 40x40 looks rigid and behaves like a spring.</p>
+<h2>Why is torsional inertia so much lower?</h2>
+<p>An open profile is weak in torsion, and the 1.09 cm4 figure is roughly a seventh of the bending figure. A frame loaded off-centre twists rather than bends, so a bracket mounted on one face of a 40x40 beam deflects in a way that a simple beam calculation does not predict. Closed sections and diagonal bracing are the fix, not a bigger open profile.</p>
+<h2>Where does a cell frame matter to the robot?</h2>
+<ul>
+<li>The robot base, if the arm is bolted to the frame rather than to the floor: the frame's stiffness adds to the arm's compliance.</li>
+<li>Guard and fence mounts, where a deflection of a few millimetres changes the safety distance calculation.</li>
+<li>Sensor and camera brackets, where vibration shows up as measurement noise.</li>
+<li>Cable tray runs, where a long unsupported span resonates at the machine's own frequency.</li>
+</ul>
+<h2>How do you design one properly?</h2>
+<p>Treat the frame as a structure with loads and spans, not as a kit of parts: check the span against the profile's inertia, brace the open faces in torsion, and put the robot base on its own stiff subframe rather than on the guard frame. Then check the assembled frame's first resonance against the robot's motion frequencies, because a frame that rings at the same rate as the arm's acceleration is a frame that will be blamed for every accuracy problem in the cell.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is an aluminium frame stiff enough for a robot base?</strong> Only for a small arm. A heavy robot needs a steel or concrete base, and the frame should carry guards and services instead.</li>
+<li>
+<strong>Why use extrusions at all?</strong> Because they are modular, adjustable and cheap to change, which matters more than stiffness for a cell that will be reconfigured.</li>
+<li>
+<strong>What is the torsional inertia for?</strong> It predicts how much a frame twists under an off-centre load, which is usually the real failure mode of a guard or sensor mount.</li>
+<li>
+<strong>Do I need diagonal bracing?</strong> For any frame taller than about a metre, yes. Bracing in the plane of the frame is the cheapest way to recover torsional stiffness.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-work-cell-design-and-layout-explained.html">Work cell design and layout explained</a>, <a href="robot-mounting-and-installation-explained.html">Mounting and installation explained</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a></p>
+<p class="muted">Sources consulted: <a href="https://cdn.item24.com/product-assets/DOK_PROD_7000009_%23SALL_%23AIN_%23V1.pdf" rel="noopener">item: Profile 8 40x40 E technical data</a>, <a href="https://www.item24.com/en-ch/profile-8-40x40-4no-light-natural-48888" rel="noopener">item: Profile 8 40x40 product page</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-work-cell-design-and-layout-explained.html">Work cell design and layout explained</a>, <a href="robot-mounting-and-installation-explained.html">Mounting and installation explained</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
