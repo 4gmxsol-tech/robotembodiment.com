@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bearing Preload Classes in a Robot Joint</title><meta name="description" content="SKF preload classes run from extra light to heavy and are not standardised. What a preload class does to stiffness, speed and heat in a robot joint.">
+<link rel="canonical" href="https://robotembodiment.com/articles/bearing-preload-classes-in-robot-joints.html"><meta property="og:title" content="Bearing Preload Classes in a Robot Joint">
+<meta property="og:description" content="SKF preload classes run from extra light to heavy and are not standardised. What a preload class does to stiffness, speed and heat in a robot joint."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/bearing-preload-classes-in-robot-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bearing Preload Classes in a Robot Joint", "description": "SKF preload classes run from extra light to heavy and are not standardised. What a preload class does to stiffness, speed and heat in a robot joint.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/bearing-preload-classes-in-robot-joints.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Bearing Preload Classes in a Robot Joint", "item": "https://robotembodiment.com/articles/bearing-preload-classes-in-robot-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Clearance or preload?", "acceptedAnswer": {"@type": "Answer", "text": "Clearance is a gap; preload is a force holding the parts together."}}, {"@type": "Question", "name": "Does heavier preload improve accuracy?", "acceptedAnswer": {"@type": "Answer", "text": "It reduces deflection under load but does not correct geometric error."}}, {"@type": "Question", "name": "Can preload be set by locknut torque?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliably on a matched pair."}}, {"@type": "Question", "name": "Why does it matter on an arm?", "acceptedAnswer": {"@type": "Answer", "text": "Joint stiffness sets tool deflection, multiplied by the distance to the tool."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bearing Preload Classes in a Robot Joint"><meta name="twitter:description" content="SKF preload classes run from extra light to heavy and are not standardised. What a preload class does to stiffness, speed and heat in a robot joint."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Bearing Preload Classes in a Robot Joint</h1>
+<p class="muted">A preloaded angular contact bearing pair is what gives a robot joint its stiffness, and the preload is chosen from a class rather than a number. SKF states plainly that preload values are not standardized and are found in each product table, so a class letter means nothing until you read the catalogue it came from.</p>
+<div class="article-meta">Published December 19, 2026 &middot; Updated December 19, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What does preload do to a bearing pair?</h2>
+<p>A single super-precision angular contact bearing cannot be preloaded on its own: it needs a second bearing to locate it in the opposite direction. Preload is the axial force holding the pair together before any working load arrives.</p>
+<p>That force removes clearance, so the pair is stiff from the first newton of load. It is why a joint on a matched pair feels rigid while a joint on a single deep groove bearing feels soft.</p>
+<h2>Which classes does SKF list?</h2>
+<table>
+<thead><tr><th>Series</th><th>Classes</th></tr></thead>
+<tbody>
+<tr><td>719 D, 70 D, 72 D</td><td>A extra light, B light, C moderate, D heavy</td></tr>
+<tr><td>718 D, 719 E, 70 E</td><td>A light, B moderate, C heavy</td></tr>
+<tr><td>Asymmetric sets</td><td>L, M and F, reduced versions of light, moderate and heavy</td></tr>
+</tbody>
+</table>
+<p>The same letter means a different amount in a different series. A is extra light in one family and light in another, which is the practical trap when a bearing is substituted.</p>
+<h2>What does preload cost?</h2>
+<ul>
+<li>Heat: preload is friction before the joint does any work, and it rises with speed.</li>
+<li>Life: a heavier preload lowers the external load the bearing can carry at the same rating.</li>
+<li>Torque: the drive has to overcome the preload friction on every move.</li>
+<li>Assembly: a heavy preload needs a stiffer housing and a flatter face to distribute evenly.</li>
+</ul>
+<h2>How is a special preload specified?</h2>
+<p>SKF identifies matched sets with a special preload by the suffix G followed by a number, which is the mean preload of the set in daN. The option is not available for sets of three or more universally matchable bearings.</p>
+<p>Sets of three or more carry a heavier preload than a pair, obtained by multiplying the single-bearing values by a catalogue factor. A three-bearing set is not one and a half pairs.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Clearance or preload?</strong> Clearance is a gap between rolling elements and raceway; preload is negative clearance, a force holding the parts together.</li>
+<li><strong>Does heavier preload improve accuracy?</strong> It makes the pair stiffer, so deflection under load falls. It does not correct geometric error in the housing.</li>
+<li><strong>Can preload be set by locknut torque?</strong> Not reliably on a matched pair. The preload class is manufactured, not adjusted.</li>
+<li><strong>Why does it matter on an arm?</strong> Because joint stiffness sets tool deflection, and in a serial arm every joint error is multiplied by the distance to the tool.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-cycloidal-reducers.html">Robot cycloidal reducers</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a></p>
+<p class="muted">Sources consulted: <a href="https://www.skf.com/group/products/super-precision-bearings/angular-contact-ball-bearings/preload-clearance-stiffness" rel="noopener">SKF: preload, clearance and stiffness</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-cycloidal-reducers.html">Robot cycloidal reducers</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear Guide Rails: Accuracy and Preload Classes</title><meta name="description" content="HIWIN HG guideways come in five accuracy classes from normal to ultra precision and three preload codes. What the letters on a guideway order mean.">
+<link rel="canonical" href="https://robotembodiment.com/articles/linear-guide-rails-and-preload-for-robot-axes.html"><meta property="og:title" content="Linear Guide Rails: Accuracy and Preload Classes">
+<meta property="og:description" content="HIWIN HG guideways come in five accuracy classes from normal to ultra precision and three preload codes. What the letters on a guideway order mean."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/linear-guide-rails-and-preload-for-robot-axes.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Linear Guide Rails: Accuracy and Preload Classes", "description": "HIWIN HG guideways come in five accuracy classes from normal to ultra precision and three preload codes. What the letters on a guideway order mean.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/linear-guide-rails-and-preload-for-robot-axes.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Linear Guide Rails: Accuracy and Preload Classes", "item": "https://robotembodiment.com/articles/linear-guide-rails-and-preload-for-robot-axes.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is accuracy the same as preload?", "acceptedAnswer": {"@type": "Answer", "text": "No. Accuracy is how closely the rail follows a line; preload is how tightly the block grips it."}}, {"@type": "Question", "name": "Can a C class rail be upgraded later?", "acceptedAnswer": {"@type": "Answer", "text": "No. The class is set when the rail is ground."}}, {"@type": "Question", "name": "Does more preload reduce vibration?", "acceptedAnswer": {"@type": "Answer", "text": "It raises stiffness but also friction and heat; it is a trade."}}, {"@type": "Question", "name": "Why are super precision rails sold as pairs?", "acceptedAnswer": {"@type": "Answer", "text": "Because block and rail are ground together to reach that class."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Linear Guide Rails: Accuracy and Preload Classes"><meta name="twitter:description" content="HIWIN HG guideways come in five accuracy classes from normal to ultra precision and three preload codes. What the letters on a guideway order mean."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Linear Guide Rails: Accuracy and Preload Classes</h1>
+<p class="muted">A linear guideway is specified by two codes that are easy to confuse: the accuracy class, which is how closely the rail follows a straight line, and the preload class, which is how tightly the block grips the rail. HIWIN numbers five accuracy classes on its HG series, from normal to ultra precision, and three preload codes.</p>
+<div class="article-meta">Published December 19, 2026 &middot; Updated December 19, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Which accuracy classes exist?</h2>
+<table>
+<thead><tr><th>Class</th><th>Name</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>Normal</td><td>General automation where the rail is not the accuracy limit</td></tr>
+<tr><td>H</td><td>High</td><td>Most robot linear axes</td></tr>
+<tr><td>P</td><td>Precision</td><td>Measured positioning work</td></tr>
+<tr><td>SP</td><td>Super precision</td><td>Machine tool and metrology grade</td></tr>
+<tr><td>UP</td><td>Ultra precision</td><td>The top of the range</td></tr>
+</tbody>
+</table>
+<p>HIWIN states that the interchangeable type of block and rail can reach P class. Above that the block and rail are matched at the factory, which is why a super precision guideway is ordered as a pair and cannot be swapped in the field.</p>
+<h2>What does the preload code change?</h2>
+<p>Preload removes the internal clearance between the balls and the grooves, which raises stiffness and cuts play under a reversing load. The HG series uses Z0, ZA and ZB, with Z0 the lightest and ZB the heaviest.</p>
+<p>More preload is not automatically better. It raises running friction and heat, shortens life at the same external load, and demands a flatter mounting surface. An axis that reverses constantly benefits; a long travel axis that runs hot may not.</p>
+<h2>Why does mounting surface flatness decide the outcome?</h2>
+<p>A preloaded block is already squeezing the rail. Bolt that rail to a surface that is not flat and the rail bends to follow it, so the preload varies along the travel: tight in one place, loose in another.</p>
+<p>That variation shows up as torque ripple, uneven wear, and in the worst case a block that binds near one end. The flatness figure in the catalogue is a requirement on the machined surface, not a suggestion.</p>
+<h2>How do you choose between the two codes?</h2>
+<ul>
+<li>Start from the error budget: if the rail contributes less than a tenth of the total positioning error, a higher class buys nothing.</li>
+<li>Choose preload from the load direction: a reversing or cantilevered load needs more, a steady one less.</li>
+<li>Check the drive: a preloaded guideway on a small motor can eat a noticeable share of the torque in friction.</li>
+<li>Confirm the surface can be machined to the required flatness before ordering the higher class.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Is accuracy the same as preload?</strong> No. Accuracy is how closely the rail follows a line; preload is how tightly the block grips it. Both are separate codes in the part number.</li>
+<li><strong>Can a C class rail be upgraded later?</strong> No. The class is set when the rail is ground, and the block is matched to it.</li>
+<li><strong>Does more preload reduce vibration?</strong> It raises stiffness, which can reduce deflection, but it also raises friction and heat. It is a trade.</li>
+<li><strong>Why are super precision rails sold as pairs?</strong> Because block and rail are ground together to reach that class.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-linear-actuators-and-ball-screws.html">Robot linear actuators and ball screws</a>, <a href="robot-bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a></p>
+<p class="muted">Sources consulted: <a href="https://hiwin-linearmotion.com/images/products/linear-guide/hg-series/hg.pdf" rel="noopener">HIWIN: HG series linear guideways catalogue</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-linear-actuators-and-ball-screws.html">Robot linear actuators and ball screws</a>, <a href="robot-bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
