@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal Interface Materials in a Robot Joint</title><meta name="description" content="A Bergquist thermal grease is rated 4.3 W/m-K by ASTM D5470 and 5.3 W/m-K after drying. What a gap filler does between a motor and its housing.">
+<link rel="canonical" href="https://robotembodiment.com/articles/thermal-interface-materials-in-robot-joints.html"><meta property="og:title" content="Thermal Interface Materials in a Robot Joint">
+<meta property="og:description" content="A Bergquist thermal grease is rated 4.3 W/m-K by ASTM D5470 and 5.3 W/m-K after drying. What a gap filler does between a motor and its housing."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/thermal-interface-materials-in-robot-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Thermal Interface Materials in a Robot Joint", "description": "A Bergquist thermal grease is rated 4.3 W/m-K by ASTM D5470 and 5.3 W/m-K after drying. What a gap filler does between a motor and its housing.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/thermal-interface-materials-in-robot-joints.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Thermal Interface Materials in a Robot Joint", "item": "https://robotembodiment.com/articles/thermal-interface-materials-in-robot-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a thermal pad as good as grease?", "acceptedAnswer": {"@type": "Answer", "text": "Pads are easier to assemble and usually thicker, so resistance is higher."}}, {"@type": "Question", "name": "Is the material electrically insulating?", "acceptedAnswer": {"@type": "Answer", "text": "The datasheet describes it as not electrically insulative."}}, {"@type": "Question", "name": "What test gives the conductivity?", "acceptedAnswer": {"@type": "Answer", "text": "ASTM D5470 for thermal transmission of thin materials."}}, {"@type": "Question", "name": "Why a UV tracer?", "acceptedAnswer": {"@type": "Answer", "text": "To let automated inspection confirm the dispense."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Thermal Interface Materials in a Robot Joint"><meta name="twitter:description" content="A Bergquist thermal grease is rated 4.3 W/m-K by ASTM D5470 and 5.3 W/m-K after drying. What a gap filler does between a motor and its housing."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Thermal</div>
+<h1>Thermal Interface Materials in a Robot Joint</h1>
+<p class="muted">A robot joint dissipates heat through a path that runs from the winding to the housing, and every interface in that path costs a temperature drop. A thermal interface material fills the air gap between two machined surfaces; Bergquist rates its TGR 5000SF grease at 4.3 W/m-K by ASTM D5470, and at 5.3 W/m-K after drying.</p>
+<div class="article-meta">Published December 19, 2026 &middot; Updated December 19, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Why does an interface need a material at all?</h2>
+<p>Two machined surfaces touch at a small fraction of their area. The rest is air, and air is a poor conductor, so the joint that looks like metal-to-metal contact behaves like metal, air and metal in series.</p>
+<p>A gap filler replaces the air with something better. Its job is not to be a good conductor in absolute terms but to be far better than the air it displaces, and to stay in place through thermal cycling and vibration.</p>
+<h2>What does the datasheet number mean?</h2>
+<p>The 4.3 W/m-K figure for Bergquist TGR 5000SF is measured to ASTM D5470, the standard test for thermal transmission of thin materials. The same sheet quotes 5.3 W/m-K post dry, which is the value after the solvent carrier has evaporated in service.</p>
+<p>Read the test method, not just the number. A conductivity quoted without a method and a bond-line thickness is not comparable across suppliers, because the resistance of the interface depends on how thin the material ends up.</p>
+<h2>What else matters besides conductivity?</h2>
+<ul>
+<li>Bond line thickness: a thin layer conducts better but has to survive the surface roughness it is bridging.</li>
+<li>Electrical insulation: the same product is described as not electrically insulative, which matters if the housing is part of the insulation system.</li>
+<li>Dispensing: this is a dispensable grease with a UV tracer for automated optical inspection, not a pad.</li>
+<li>Pump-out and dry-out: a grease that migrates out of the gap leaves the joint back where it started.</li>
+</ul>
+<h2>Where does the interface sit in a joint?</h2>
+<p>The path is winding to stator, stator to housing, housing to ambient. A frameless motor bonded into a joint has one interface at the stator and another at the bearing housing, and the second is often the one that was designed last.</p>
+<p>Thermal grease is also a assembly variable: too little and the layer is incomplete, too much and the excess has nowhere to go but into the motor.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Is a thermal pad as good as grease?</strong> Pads are easier to assemble and usually thicker, so their thermal resistance is higher. Grease wins where the gap is tight.</li>
+<li><strong>Does the value change with temperature?</strong> Conductivity is quoted at a test temperature; the resistance of the joint changes with bond line and pressure.</li>
+<li><strong>Can I use it on a live part?</strong> This product is stated as not electrically insulative, so it is not an isolation layer.</li>
+<li><strong>Why the UV tracer?</strong> So an automated inspection can confirm the material was dispensed where it belongs.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-thermal-management.html">Robot thermal management</a>, <a href="robot-motor-winding-temperature-and-thermal-limits.html">Motor winding temperature</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a></p>
+<p class="muted">Sources consulted: <a href="https://datasheets.tdx.henkel.com/BERGQUIST-TGR-5000SF-en_US.pdf" rel="noopener">Bergquist TGR 5000SF datasheet (Henkel)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-thermal-management.html">Robot thermal management</a>, <a href="robot-motor-winding-temperature-and-thermal-limits.html">Motor winding temperature</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

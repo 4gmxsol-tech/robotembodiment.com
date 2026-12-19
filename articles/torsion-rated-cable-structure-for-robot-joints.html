@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Makes a Cable Survive Torsion in a Robot Joint</title><meta name="description" content="A torsion-rated cable is built differently: fine strand, TPE insulation, a torsion-resistant shield and a centre strain-relief element. What each layer does.">
+<link rel="canonical" href="https://robotembodiment.com/articles/torsion-rated-cable-structure-for-robot-joints.html"><meta property="og:title" content="What Makes a Cable Survive Torsion in a Robot Joint">
+<meta property="og:description" content="A torsion-rated cable is built differently: fine strand, TPE insulation, a torsion-resistant shield and a centre strain-relief element. What each layer does."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/torsion-rated-cable-structure-for-robot-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Makes a Cable Survive Torsion in a Robot Joint", "description": "A torsion-rated cable is built differently: fine strand, TPE insulation, a torsion-resistant shield and a centre strain-relief element. What each layer does.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/torsion-rated-cable-structure-for-robot-joints.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "What Makes a Cable Survive Torsion in a Robot Joint", "item": "https://robotembodiment.com/articles/torsion-rated-cable-structure-for-robot-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a chain cable be used in a joint?", "acceptedAnswer": {"@type": "Answer", "text": "Not without a torsion rating."}}, {"@type": "Question", "name": "What is the centre element for?", "acceptedAnswer": {"@type": "Answer", "text": "It carries tensile and torsional load."}}, {"@type": "Question", "name": "Does shield coverage matter mechanically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, an opened shield can chafe the jacket."}}, {"@type": "Question", "name": "Is a limited arc easier?", "acceptedAnswer": {"@type": "Answer", "text": "No, the same short length takes the whole twist."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What Makes a Cable Survive Torsion in a Robot Joint"><meta name="twitter:description" content="A torsion-rated cable is built differently: fine strand, TPE insulation, a torsion-resistant shield and a centre strain-relief element. What each layer does."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Wiring</div>
+<h1>What Makes a Cable Survive Torsion in a Robot Joint</h1>
+<p class="muted">A cable that crosses a rotating joint is twisted, not bent, and a cable built for bending fails in torsion. igus builds its CFROBOT9 hybrid cable for torsion applications with a pressure-extruded PUR jacket, TPE core insulation, a torsion-resistant tinned copper shield and a tensile and torsion-resistant centre element.</p>
+<div class="article-meta">Published December 19, 2026 &middot; Updated December 19, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Why is torsion a different load from bending?</h2>
+<p>Bending stretches the outside of the cable and compresses the inside, and the strands slide against each other along their length. Torsion twists the whole cross-section, so every layer has to accommodate an angle per unit length, and the layers want to unwind at different rates.</p>
+<p>A cable designed for a moving chain is not automatically suitable for a joint that rotates back and forth, which is why the torsion rating is a separate figure on the datasheet.</p>
+<h2>What does each layer do?</h2>
+<ul>
+<li>Conductor: a fine-wire strand in a bending-stable version, following DIN EN 60228, so the copper survives repeated movement.</li>
+<li>Insulation: a TPE mixture chosen for mechanical quality rather than dielectric strength alone.</li>
+<li>Shield: a tinned copper wrapping described as extremely torsion-resistant, with about 85 percent optical coverage.</li>
+<li>Centre element: a tensile and torsion-resistant core that carries the mechanical load the conductors should not.</li>
+<li>Jacket: a low-adhesion PUR mixture, halogen-free and abrasion resistant, to DIN EN 50363-10-2.</li>
+</ul>
+<h2>Why does the shield have its own torsion rating?</h2>
+<p>A wrapped foil shield tears when it is twisted; a served wire shield can open up and lose coverage. The datasheet describes this shield as a wrapping of tinned copper wires designed for the load, which is why it is quoted with a coverage figure rather than just a type.</p>
+<p>Losing coverage is not only an EMC problem. An opened shield is a path for the jacket to chafe from the inside.</p>
+<h2>What should a joint specification state?</h2>
+<p>The rotation angle per unit length, the number of cycles, the bend radius at the entry to the joint, and whether the motion is continuous rotation or a limited arc. A limited arc is harder on a cable than continuous rotation, because the same short length does all the work.</p>
+<p>Add the environment: oil, coolant and cleaning agents are named on this datasheet because a robot joint sees them, and a jacket that swells in coolant changes the bend radius it can survive.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Can a chain-rated cable be used in a joint?</strong> Not without a torsion rating; the loads are different.</li>
+<li><strong>What is the centre element for?</strong> It takes tensile and torsional load so the conductors do not.</li>
+<li><strong>Does shield coverage matter mechanically?</strong> Yes. An opened shield can chafe the jacket from inside.</li>
+<li><strong>Is a limited arc easier than full rotation?</strong> No. The same short length takes the whole twist.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-wiring-and-cable-management.html">Robot wiring and cable management</a>, <a href="robot-energy-chains-for-robot-axes.html">Energy chains for robot axes</a>, <a href="torsion-resistant-cabling-in-humanoid-joints.html">Torsion-resistant cabling in humanoid joints</a></p>
+<p class="muted">Sources consulted: <a href="https://www.igus.com/ContentData/Products/Downloads/2_EU_Data_sheet_chainflex_CFROBOT9.pdf" rel="noopener">igus chainflex CFROBOT9 datasheet (torsion cable)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-wiring-and-cable-management.html">Robot wiring and cable management</a>, <a href="robot-energy-chains-for-robot-axes.html">Energy chains for robot axes</a>, <a href="torsion-resistant-cabling-in-humanoid-joints.html">Torsion-resistant cabling in humanoid joints</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

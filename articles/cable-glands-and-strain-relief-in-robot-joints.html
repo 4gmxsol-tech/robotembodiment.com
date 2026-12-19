@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable Glands and Strain Relief in a Robot Joint</title><meta name="description" content="A brass cable gland seals and clamps: a CR sealing ring, a stated clamping range and an O-ring. Why the clamping range is the number that matters.">
+<link rel="canonical" href="https://robotembodiment.com/articles/cable-glands-and-strain-relief-in-robot-joints.html"><meta property="og:title" content="Cable Glands and Strain Relief in a Robot Joint">
+<meta property="og:description" content="A brass cable gland seals and clamps: a CR sealing ring, a stated clamping range and an O-ring. Why the clamping range is the number that matters."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/cable-glands-and-strain-relief-in-robot-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cable Glands and Strain Relief in a Robot Joint", "description": "A brass cable gland seals and clamps: a CR sealing ring, a stated clamping range and an O-ring. Why the clamping range is the number that matters.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/cable-glands-and-strain-relief-in-robot-joints.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Cable Glands and Strain Relief in a Robot Joint", "item": "https://robotembodiment.com/articles/cable-glands-and-strain-relief-in-robot-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the two jobs of a gland?", "acceptedAnswer": {"@type": "Answer", "text": "Sealing and strain relief."}}, {"@type": "Question", "name": "Why does clamping range matter?", "acceptedAnswer": {"@type": "Answer", "text": "A gland used outside its range either does not seal or damages the jacket."}}, {"@type": "Question", "name": "Is an O-ring needed too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes when the enclosure has its own IP rating: the thread is a leak path."}}, {"@type": "Question", "name": "Does a brass gland bond a shield?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the shield is clamped to it."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cable Glands and Strain Relief in a Robot Joint"><meta name="twitter:description" content="A brass cable gland seals and clamps: a CR sealing ring, a stated clamping range and an O-ring. Why the clamping range is the number that matters."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Sealing</div>
+<h1>Cable Glands and Strain Relief in a Robot Joint</h1>
+<p class="muted">A cable gland does two jobs at once, and both are specified on the datasheet: it seals the entry against water and dust, and it clamps the cable so the conductors inside never carry the pull. the Lapp SKINTOP MS-M is a nickel-plated brass gland with a CR sealing ring and a stated clamping range per size.</p>
+<div class="article-meta">Published December 19, 2026 &middot; Updated December 19, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What are the two jobs?</h2>
+<p>Sealing and strain relief. The seal is an elastomer ring compressed against the cable jacket; the strain relief is the same mechanism clamping the jacket so a pull on the cable stops at the gland rather than at the terminal.</p>
+<p>On a robot joint the second job matters more than the first, because the cable is moving. A gland that seals but does not clamp lets the movement reach the connector.</p>
+<h2>Why is the clamping range the critical figure?</h2>
+<p>Each gland size covers a range of cable diameters, and the range is the whole point: a gland used at the bottom of its range barely compresses the seal, and one used above its range cannot be assembled without damaging the jacket.</p>
+<p>That is why the datasheet lists a clamping range per thread size rather than a single diameter, and why a cable that measures at the edge of the range should move up a size.</p>
+<h2>What does the seal material have to survive?</h2>
+<ul>
+<li>Ozone and UV, which is why the sealing ring material is specified rather than left generic.</li>
+<li>Cleaning: the catalogue describes use on machinery washed with high-pressure cleaners and hot water.</li>
+<li>Temperature cycling, which hardens an elastomer and lets a gland that was tight become loose.</li>
+<li>Chemical exposure from cutting fluids and lubricants around a cell.</li>
+</ul>
+<h2>When do you need an O-ring as well?</h2>
+<p>A gland seals against the cable, and the O-ring seals the gland against the panel. Both are needed when the enclosure has its own IP rating: the gland's thread is a leak path unless it is sealed at the wall.</p>
+<p>That is the detail that turns an IP68 gland into an IP68 enclosure, and the reason a gland datasheet lists the O-ring dimension alongside the clamping range.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Does a metal gland need a separate earth?</strong> A brass gland bonds the cable shield only if the shield is clamped to it; the gland alone is not an EMC termination.</li>
+<li><strong>Can one gland size fit several cables?</strong> Within its stated clamping range, yes.</li>
+<li><strong>What does the reducing ring do?</strong> It lets one gland body take a smaller cable, which is useful on a joint that carries cables of different sizes.</li>
+<li><strong>Why not use a plastic gland?</strong> Weight and cost, at the price of thread strength and temperature range.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-seals-and-gaskets-for-joints.html">Robot joint seals</a>, <a href="robot-wiring-and-cable-management.html">Robot wiring and cable management</a>, <a href="robot-ip-ratings-and-environmental-protection-explained.html">IP ratings and environmental protection</a></p>
+<p class="muted">Sources consulted: <a href="https://products.lappgroup.com/fileadmin/documents/technische_doku/datenblaetter/skintop/DB53112000EN.pdf" rel="noopener">Lapp SKINTOP MS-M brass cable gland datasheet</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-seals-and-gaskets-for-joints.html">Robot joint seals</a>, <a href="robot-wiring-and-cable-management.html">Robot wiring and cable management</a>, <a href="robot-ip-ratings-and-environmental-protection-explained.html">IP ratings and environmental protection</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
