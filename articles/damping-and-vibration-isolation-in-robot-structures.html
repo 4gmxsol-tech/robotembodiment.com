@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damping and Vibration Isolation in Robot Structures</title><meta name="description" content="A robot arm rings because its damping is low and its first resonance is close to the control bandwidth. What structural damping, isolation and notch filters each fix.">
+<link rel="canonical" href="https://robotembodiment.com/articles/damping-and-vibration-isolation-in-robot-structures.html"><meta property="og:title" content="Damping and Vibration Isolation in Robot Structures">
+<meta property="og:description" content="A robot arm rings because its damping is low and its first resonance is close to the control bandwidth. What structural damping, isolation and notch filters each fix."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/damping-and-vibration-isolation-in-robot-structures.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Damping and Vibration Isolation in Robot Structures", "description": "A robot arm rings because its damping is low and its first resonance is close to the control bandwidth. What structural damping, isolation and notch filters each fix.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/damping-and-vibration-isolation-in-robot-structures.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Damping and Vibration Isolation in Robot Structures", "item": "https://robotembodiment.com/articles/damping-and-vibration-isolation-in-robot-structures.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What damping ratio does a robot arm have?", "acceptedAnswer": {"@type": "Answer", "text": "Typically well under a few percent for a welded or bolted metal structure. Composites and structures with joints and interfaces are somewhat higher, but still low compared with a rubber-mounted assembly."}}, {"@type": "Question", "name": "What is a notch filter for?", "acceptedAnswer": {"@type": "Answer", "text": "It removes gain from the control loop at one frequency, so the loop stops exciting a resonance. It works on the control side only and does nothing for vibration coming from outside."}}, {"@type": "Question", "name": "When is isolation the right answer?", "acceptedAnswer": {"@type": "Answer", "text": "When the disturbance is external and at a known frequency, such as a pump or a press nearby. The isolator's natural frequency has to be well below the disturbance for it to work."}}, {"@type": "Question", "name": "Does adding mass help?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers the resonant frequency, which can move it away from an excitation source, and it reduces the amplitude for the same force. It also slows the axis and costs torque."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Damping and Vibration Isolation in Robot Structures"><meta name="twitter:description" content="A robot arm rings because its damping is low and its first resonance is close to the control bandwidth. What structural damping, isolation and notch filters each fix."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Damping and Vibration Isolation in Robot Structures</h1>
+<p class="muted">A metal robot structure has a damping ratio of a fraction of a percent, so once it is excited it rings for a long time. The three fixes are different: add damping to the structure, isolate the source of vibration, or shape the control loop so it does not excite the resonance. Choosing the wrong one wastes the effort.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>Why does a robot ring?</h2>
+<p>Because its structure stores energy and releases it slowly. A resonance frequency follows from stiffness and mass, and the damping ratio decides how fast the oscillation decays after an impulse. A bolted aluminium arm might sit at 20 to 40 Hz with a damping ratio of one or two percent, which is close enough to a servo loop's bandwidth to interact with it. The result is the familiar settling wobble at the end of a fast move, and a positional error that no amount of encoder resolution removes.</p>
+<h2>How do you add damping to a structure?</h2>
+<ul><li>Constrained layer damping: a viscoelastic layer between two stiff skins, which converts bending strain into heat.</li><li>Joint damping: bolted and bonded interfaces add damping, which is why a welded frame rings more than a bolted one.</li><li>Particle or granular damping: a cavity filled with particles absorbs energy across a band of frequencies.</li><li>Tuned mass damper: a small mass on a spring tuned to the problem frequency, effective but narrow.</li><li>Filled structures: a casting or a tube filled with a damping compound, heavy but simple.</li></ul>
+<h2>When is isolation the answer?</h2>
+<p>When the vibration comes from outside the robot: a press, a compressor, a vehicle chassis, or a machine on the same floor. An isolator works when its natural frequency is roughly a third or less of the disturbance frequency, which is why soft mounts are needed for low-frequency disturbances and why a stiff rubber pad does very little. Isolation also has a cost: the robot's base moves relative to the world, so any measurement made in world coordinates has to account for it.</p>
+<h2>What can the control loop do?</h2>
+<p>Quite a lot, and cheaply. Reducing the loop gain reduces the excitation. A notch filter at the resonant frequency removes gain where the structure is sensitive. Input shaping replaces a step command with a shaped profile that cancels the oscillation at a known frequency. Feedforward can compensate the reaction torque of a fast move before it excites the structure. None of these fix a structure that is too flexible for the task, but they are the first things to try because they cost nothing in mass.</p>
+<h2>How do you find the resonance?</h2>
+<p>Measure it. A tap test with an accelerometer and a simple spectrum analyser gives the first modes in minutes, and a sweep through the servo with the axis locked shows which of them the loop is exciting. Record the frequency and the damping ratio, then repeat after any change to the structure or the tuning, because a resonance that moves is a resonance you can chase with a filter, and one that does not is a design problem.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>What damping ratio does a robot arm have?</strong> Typically well under a few percent for a welded or bolted metal structure. Composites and structures with joints and interfaces are somewhat higher, but still low compared with a rubber-mounted assembly.</li>
+<li>
+<strong>What is a notch filter for?</strong> It removes gain from the control loop at one frequency, so the loop stops exciting a resonance. It works on the control side only and does nothing for vibration coming from outside.</li>
+<li>
+<strong>When is isolation the right answer?</strong> When the disturbance is external and at a known frequency, such as a pump or a press nearby. The isolator's natural frequency has to be well below the disturbance for it to work.</li>
+<li>
+<strong>Does adding mass help?</strong> It lowers the resonant frequency, which can move it away from an excitation source, and it reduces the amplitude for the same force. It also slows the axis and costs torque.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>, <a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="impedance-control-for-robots.html">Impedance control for robots</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Damping" rel="noopener">Wikipedia: Damping</a>, <a href="https://en.wikipedia.org/wiki/Vibration_isolation" rel="noopener">Wikipedia: Vibration isolation</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>, <a href="arm-stiffness-under-load.html">Arm stiffness under load</a>, <a href="impedance-control-for-robots.html">Impedance control for robots</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

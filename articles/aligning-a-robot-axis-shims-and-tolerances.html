@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aligning a Robot Axis: Shims and Tolerances</title><meta name="description" content="A rail that is out of parallel by a few hundredths of a millimetre loads a bearing edge-first. How to measure alignment, where shims go, and how to check the result.">
+<link rel="canonical" href="https://robotembodiment.com/articles/aligning-a-robot-axis-shims-and-tolerances.html"><meta property="og:title" content="Aligning a Robot Axis: Shims and Tolerances">
+<meta property="og:description" content="A rail that is out of parallel by a few hundredths of a millimetre loads a bearing edge-first. How to measure alignment, where shims go, and how to check the result."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/aligning-a-robot-axis-shims-and-tolerances.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Aligning a Robot Axis: Shims and Tolerances", "description": "A rail that is out of parallel by a few hundredths of a millimetre loads a bearing edge-first. How to measure alignment, where shims go, and how to check the result.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/aligning-a-robot-axis-shims-and-tolerances.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Aligning a Robot Axis: Shims and Tolerances", "item": "https://robotembodiment.com/articles/aligning-a-robot-axis-shims-and-tolerances.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How flat does a mounting face need to be?", "acceptedAnswer": {"@type": "Answer", "text": "Rail manufacturers publish a flatness and parallelism specification for their rail, typically a few hundredths of a millimetre over the rail length. That number, not a general rule, is what the face has to meet."}}, {"@type": "Question", "name": "Where do shims go?", "acceptedAnswer": {"@type": "Answer", "text": "Under the rail or the bearing housing at the point where the indicator shows the error, in steps of the available shim thickness. Shimming at the wrong end doubles the error."}}, {"@type": "Question", "name": "Can you align with the bolts alone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tightening a bolt to pull a rail into place distorts the rail and preloads the bearing unevenly, which is worse than the misalignment you started with."}}, {"@type": "Question", "name": "How do you know it is right?", "acceptedAnswer": {"@type": "Answer", "text": "The indicator reading across the full travel, taken in both directions, plus a check that the axis moves without a change in drag torque."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aligning a Robot Axis: Shims and Tolerances"><meta name="twitter:description" content="A rail that is out of parallel by a few hundredths of a millimetre loads a bearing edge-first. How to measure alignment, where shims go, and how to check the result."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Assembly</div>
+<h1>Aligning a Robot Axis: Shims and Tolerances</h1>
+<p class="muted">Alignment is measured in hundredths of a millimetre and shows up as bearing noise, lost accuracy and premature wear months later. The practical method is to measure the error with a dial indicator, correct it with shim stock in defined steps, and re-measure until the axis is within the specification the bearing and rail manufacturers give.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What are you actually aligning?</h2>
+<p>Two things at once: the rail relative to its mounting face, and the two bearing seats relative to each other. A rail that is straight but mounted on a twisted face bends the carriage as it passes; two bearing bores that are not coaxial load the shaft's bearings at their edges. Both errors are small enough to be invisible by eye and large enough to halve a bearing's life.</p>
+<h2>How do you measure the error?</h2>
+<ul><li>Mount a dial indicator on the carriage and run it along a straight edge or a granite square for parallelism.</li><li>Use a precision level or an electronic level to check the twist of the mounting face along the rail.</li><li>Measure the height of each rail at several points with a height gauge, and compare the two rails of a pair.</li><li>For coaxial bearing seats, sweep the bore with an indicator mounted on a mandrel through the other bore.</li></ul><p>Record the readings at each station rather than a single number at the end, because the shape of the error tells you where the shim goes.</p>
+<h2>How do you correct it?</h2>
+<p>With shim stock, in the thinnest step that resolves the error. Brass or stainless shim is available in steps from a few hundredths of a millimetre, and a stack of thin shims is better than one thick one because it lets you fine-tune. Loosen the affected fasteners, insert the shim at the point the indicator identified, torque the fasteners in a cross pattern to the specified value, and measure again. Two iterations usually converge; if a third is needed, look for a burr or a damaged face rather than adding more shim.</p>
+<h2>Why does bolting sequence matter?</h2>
+<p>Because a rail is elastic. Tightening one end first pulls the rail against the face and can lift the other end by a few hundredths of a millimetre. Tightening in a cross pattern, in two stages, with a torque wrench, keeps the rail seated without introducing a wave. On a long rail, starting at the centre and working outwards is the usual sequence.</p>
+<h2>What changes after it is aligned?</h2>
+<p>Temperature. An aluminium structure grows more than a steel rail over the same temperature change, so an axis aligned cold can be out of specification warm. Where that matters, align at the operating temperature, or design the mounting so that the rail can slide in one direction while staying located in the other. Then check the axis again after the first hours of running, because settling and the first thermal cycles move a new assembly.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>How flat does a mounting face need to be?</strong> Rail manufacturers publish a flatness and parallelism specification for their rail, typically a few hundredths of a millimetre over the rail length. That number, not a general rule, is what the face has to meet.</li>
+<li>
+<strong>Where do shims go?</strong> Under the rail or the bearing housing at the point where the indicator shows the error, in steps of the available shim thickness. Shimming at the wrong end doubles the error.</li>
+<li>
+<strong>Can you align with the bolts alone?</strong> No. Tightening a bolt to pull a rail into place distorts the rail and preloads the bearing unevenly, which is worse than the misalignment you started with.</li>
+<li>
+<strong>How do you know it is right?</strong> The indicator reading across the full travel, taken in both directions, plus a check that the axis moves without a change in drag torque.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="linear-guide-rails-and-preload-for-robot-axes.html">Linear guide rails and preload</a>, <a href="bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Shim_(spacer)" rel="noopener">Wikipedia: Shim (spacer)</a>, <a href="https://en.wikipedia.org/wiki/Dial_indicator" rel="noopener">Wikipedia: Dial indicator</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="linear-guide-rails-and-preload-for-robot-axes.html">Linear guide rails and preload</a>, <a href="bolted-joints-and-preload-in-robot-structures.html">Bolted joints and preload</a>, <a href="robot-vibration-and-resonance-explained.html">Vibration and resonance in robot structures</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

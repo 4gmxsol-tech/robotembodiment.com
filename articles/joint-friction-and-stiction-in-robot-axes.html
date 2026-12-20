@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friction and Stiction in a Robot Joint</title><meta name="description" content="Stiction is why a slow robot move turns into a series of jumps. Where friction comes from in a joint, how it is modelled, and what compensation can and cannot fix.">
+<link rel="canonical" href="https://robotembodiment.com/articles/joint-friction-and-stiction-in-robot-axes.html"><meta property="og:title" content="Friction and Stiction in a Robot Joint">
+<meta property="og:description" content="Stiction is why a slow robot move turns into a series of jumps. Where friction comes from in a joint, how it is modelled, and what compensation can and cannot fix."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/joint-friction-and-stiction-in-robot-axes.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Friction and Stiction in a Robot Joint", "description": "Stiction is why a slow robot move turns into a series of jumps. Where friction comes from in a joint, how it is modelled, and what compensation can and cannot fix.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/joint-friction-and-stiction-in-robot-axes.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Friction and Stiction in a Robot Joint", "item": "https://robotembodiment.com/articles/joint-friction-and-stiction-in-robot-axes.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between friction and stiction?", "acceptedAnswer": {"@type": "Answer", "text": "Friction opposes motion once it exists. Stiction is the higher static force needed to start motion from rest, and it is the reason a slow axis moves in steps."}}, {"@type": "Question", "name": "Can a controller eliminate stick-slip?", "acceptedAnswer": {"@type": "Answer", "text": "It can reduce it. Feedforward that injects the expected friction torque, a small dither, and a torque loop instead of a position loop all help. The mechanical cause remains."}}, {"@type": "Question", "name": "Why is friction worse at low speed?", "acceptedAnswer": {"@type": "Answer", "text": "Because the lubricant film is thinner and the contact spends more time in the boundary regime, and because the Stribeck effect makes friction fall as speed rises from zero, which is an inherently unstable relationship."}}, {"@type": "Question", "name": "Does a harmonic drive have more friction than a planetary?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes per unit of transmitted torque, because the flexing and the wave generator contact add losses, though the exact figure depends on ratio, lubricant and temperature."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Friction and Stiction in a Robot Joint"><meta name="twitter:description" content="Stiction is why a slow robot move turns into a series of jumps. Where friction comes from in a joint, how it is modelled, and what compensation can and cannot fix."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Control</div>
+<h1>Friction and Stiction in a Robot Joint</h1>
+<p class="muted">Friction in a robot joint has a static part that must be overcome before motion starts and a velocity-dependent part that grows with speed. The static part is what produces stick-slip at low speed: the joint holds, then breaks free and jumps, and no amount of position gain removes the resulting error.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What does friction look like in a joint?</h2>
+<p>Three components. Coulomb friction, roughly constant once the joint moves, from sliding contacts in seals, gears and bearings. Viscous friction, proportional to speed, from the lubricant film. And the Stribeck effect, a drop in friction as speed rises from zero, which is what makes slow motion unstable: the joint sticks, breaks free, overshoots, sticks again. Add the gearbox's own backlash and the result is the familiar ripple in a slow move.</p>
+<h2>Where does it come from?</h2>
+<ul><li>Seals, which are the largest single contributor in many rotary joints.</li><li>The transmission: sliding contact in a harmonic drive's teeth, churning in a planetary gearbox's oil.</li><li>Bearings, especially preloaded ones and those with grease rather than oil.</li><li>Cable routing and any sliding guide inside the joint.</li><li>Temperature, which changes grease viscosity by an order of magnitude between a cold start and a warm run.</li></ul>
+<h2>How is it modelled?</h2>
+<p>For control, the usual model is a Coulomb term plus a viscous term plus a Stribeck term, with a separate static friction value that applies at zero velocity. The parameters are identified by moving the joint at a series of constant speeds and recording the torque, then by measuring the torque needed to break away from rest. A model identified warm will be wrong at a cold start, which is why some controllers schedule the parameters by temperature.</p>
+<h2>What compensation actually works?</h2>
+<p>Feedforward is the most effective: estimate the friction torque from the commanded velocity and add it to the motor command, so the loop does not have to discover it through error. A velocity-dependent gain or a small dither around zero speed helps break stiction. A joint torque sensor or a spring in series lets the loop control torque directly and sidesteps the friction between the motor and the load. Integral action alone is a poor fix, because it winds up while the joint is stuck and overshoots when it breaks free.</p>
+<h2>What is the mechanical fix?</h2>
+<p>Reduce the friction rather than compensate for it. Choose low-friction seals, a lubricant matched to the operating temperature range, and a transmission with a good efficiency at the speeds the joint actually uses. Preload only as much as backlash requires, since every increment of preload adds drag. And check that the joint is not fighting a cable or a bellows, which is a common source of a friction torque that appears only in one direction.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>What is the difference between friction and stiction?</strong> Friction opposes motion once it exists. Stiction is the higher static force needed to start motion from rest, and it is the reason a slow axis moves in steps.</li>
+<li>
+<strong>Can a controller eliminate stick-slip?</strong> It can reduce it. Feedforward that injects the expected friction torque, a small dither, and a torque loop instead of a position loop all help. The mechanical cause remains.</li>
+<li>
+<strong>Why is friction worse at low speed?</strong> Because the lubricant film is thinner and the contact spends more time in the boundary regime, and because the Stribeck effect makes friction fall as speed rises from zero, which is an inherently unstable relationship.</li>
+<li>
+<strong>Does a harmonic drive have more friction than a planetary?</strong> Usually yes per unit of transmitted torque, because the flexing and the wave generator contact add losses, though the exact figure depends on ratio, lubricant and temperature.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="impedance-control-for-robots.html">Impedance control for robots</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="backdrivability-in-robot-actuators.html">Backdrivability in robot actuators</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Stiction" rel="noopener">Wikipedia: Stiction</a>, <a href="https://en.wikipedia.org/wiki/Friction" rel="noopener">Wikipedia: Friction</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="impedance-control-for-robots.html">Impedance control for robots</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="backdrivability-in-robot-actuators.html">Backdrivability in robot actuators</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Screws vs Ball Screws in Robot Axes</title><meta name="description" content="A ball screw rolls and a lead screw slides, and that single difference sets efficiency, self-locking, life and contamination tolerance in a robot&#x27;s linear axis.">
+<link rel="canonical" href="https://robotembodiment.com/articles/lead-screws-vs-ball-screws-in-robot-axes.html"><meta property="og:title" content="Lead Screws vs Ball Screws in Robot Axes">
+<meta property="og:description" content="A ball screw rolls and a lead screw slides, and that single difference sets efficiency, self-locking, life and contamination tolerance in a robot&#x27;s linear axis."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/lead-screws-vs-ball-screws-in-robot-axes.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lead Screws vs Ball Screws in Robot Axes", "description": "A ball screw rolls and a lead screw slides, and that single difference sets efficiency, self-locking, life and contamination tolerance in a robot's linear axis.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/lead-screws-vs-ball-screws-in-robot-axes.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Lead Screws vs Ball Screws in Robot Axes", "item": "https://robotembodiment.com/articles/lead-screws-vs-ball-screws-in-robot-axes.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a ball screw always more efficient?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, typically around 90% against 30 to 50% for a sliding lead screw. Efficiency is the reason a ball screw needs a brake to hold a vertical load."}}, {"@type": "Question", "name": "Which one self-locks?", "acceptedAnswer": {"@type": "Answer", "text": "A lead screw with a lead angle below the friction angle self-locks, so the load cannot push the nut back. A ball screw generally backdrives under load."}}, {"@type": "Question", "name": "Why do ball screws fail early in dirty environments?", "acceptedAnswer": {"@type": "Answer", "text": "Because the balls recirculate through a return path that contamination can block. A sealed ball nut with wipers helps; a plain lead screw simply wears."}}, {"@type": "Question", "name": "What limits the length of a screw axis?", "acceptedAnswer": {"@type": "Answer", "text": "Critical speed and buckling. A long slender screw whips at high speed and buckles under compression, so beyond a point the axis needs a rotating nut or a belt instead."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lead Screws vs Ball Screws in Robot Axes"><meta name="twitter:description" content="A ball screw rolls and a lead screw slides, and that single difference sets efficiency, self-locking, life and contamination tolerance in a robot&#x27;s linear axis."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Transmission</div>
+<h1>Lead Screws vs Ball Screws in Robot Axes</h1>
+<p class="muted">A ball screw carries load on recirculating balls and reaches efficiencies around 90%, while a lead screw slides a nut on a thread and loses half its input to friction. The lead screw's friction is also what makes it self-locking and tolerant of dirt, which is why the cheaper screw is sometimes the better one for a robot axis.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How do the two transmit force?</h2>
+<p>A ball screw puts hardened balls between the screw thread and the nut, so the contact rolls and the friction is low. A lead screw, also called a trapezoidal or acme screw, slides a nut of bronze or polymer directly on the thread. Rolling contact gives the ball screw its efficiency and its sensitivity to contamination; sliding contact gives the lead screw its damping, its self-locking and its tolerance of grit.</p><table><thead><tr><th>Property</th><th>Ball screw</th><th>Lead screw</th></tr></thead><tbody><tr><td>Efficiency</td><td>About 90%</td><td>30 to 50%</td></tr><tr><td>Backdriving</td><td>Usually yes</td><td>Self-locking at low lead angles</td></tr><tr><td>Backlash</td><td>Removable with preload</td><td>Wear increases it over life</td></tr><tr><td>Contamination</td><td>Recirculation path can jam</td><td>Tolerates dirt by wearing</td></tr><tr><td>Cost</td><td>Higher</td><td>Lower</td></tr></tbody></table>
+<h2>When does efficiency decide the choice?</h2>
+<p>When the axis moves often or holds a load against gravity. A vertical axis with a ball screw needs a brake or a counterbalance, because the load will drive the screw backwards as soon as the motor is unpowered. The same axis with a self-locking lead screw stays put, at the cost of a motor roughly twice as large for the same thrust. For a joint that moves a few times an hour, the lead screw wins on simplicity; for one that cycles continuously, the efficiency difference turns into heat in the nut and a larger drive.</p>
+<h2>What limits a screw axis in a robot?</h2>
+<ul><li>Critical speed: a long screw whips, and the limit falls as the length rises.</li><li>Buckling: a screw in compression bows, which caps the thrust for a given length and diameter.</li><li>Nut life: rated in revolutions at a load, with the cube of the load ratio driving it.</li><li>Backlash: preload removes it but adds drag torque and heat.</li><li>Alignment: the nut and the support bearings must be aligned or the screw bends on every pass.</li></ul>
+<h2>How do you size one?</h2>
+<p>Start from the peak thrust and the stroke, then check the screw against buckling in compression and critical speed in rotation. Compute the nut life at the duty-cycle load rather than the peak, using the manufacturer's dynamic rating, and check that the resulting life is longer than the maintenance interval you can live with. Then check the drive: the torque a ball screw needs is the thrust times the lead divided by the efficiency, and the lead screw's lower efficiency is where its extra motor size comes from.</p>
+<h2>What goes wrong in service?</h2>
+<p>Ball screws lose preload and develop backlash, or jam when a chip reaches the return path. Lead screws wear the nut, which shows as lost motion and a growing backlash that no amount of lubrication reverses. Both fail faster with misalignment, and both are quieter and longer-lived with a bellows or a wiper that keeps chips off the thread. A vertical ball screw without a brake is a safety problem rather than a wear problem, and it is worth checking on any axis that holds a load when power is removed.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is a ball screw always more efficient?</strong> Yes, typically around 90% against 30 to 50% for a sliding lead screw. Efficiency is the reason a ball screw needs a brake to hold a vertical load.</li>
+<li>
+<strong>Which one self-locks?</strong> A lead screw with a lead angle below the friction angle self-locks, so the load cannot push the nut back. A ball screw generally backdrives under load.</li>
+<li>
+<strong>Why do ball screws fail early in dirty environments?</strong> Because the balls recirculate through a return path that contamination can block. A sealed ball nut with wipers helps; a plain lead screw simply wears.</li>
+<li>
+<strong>What limits the length of a screw axis?</strong> Critical speed and buckling. A long slender screw whips at high speed and buckles under compression, so beyond a point the axis needs a rotating nut or a belt instead.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-gearboxes-and-transmissions-explained.html">Robot gearboxes and transmissions explained</a>, <a href="linear-guide-rails-and-preload-for-robot-axes.html">Linear guide rails and preload</a>, <a href="robot-brakes-and-holding-torque-explained.html">Robot brakes and holding torque</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Ball_screw" rel="noopener">Wikipedia: Ball screw</a>, <a href="https://en.wikipedia.org/wiki/Leadscrew" rel="noopener">Wikipedia: Leadscrew</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-gearboxes-and-transmissions-explained.html">Robot gearboxes and transmissions explained</a>, <a href="linear-guide-rails-and-preload-for-robot-axes.html">Linear guide rails and preload</a>, <a href="robot-brakes-and-holding-torque-explained.html">Robot brakes and holding torque</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backdrivability in Robot Actuators</title><meta name="description" content="A backdrivable joint can be pushed by the load, which is what makes force control and safe contact possible. Why gear ratio, friction and inertia decide it.">
+<link rel="canonical" href="https://robotembodiment.com/articles/backdrivability-in-robot-actuators.html"><meta property="og:title" content="Backdrivability in Robot Actuators">
+<meta property="og:description" content="A backdrivable joint can be pushed by the load, which is what makes force control and safe contact possible. Why gear ratio, friction and inertia decide it."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/backdrivability-in-robot-actuators.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Backdrivability in Robot Actuators", "description": "A backdrivable joint can be pushed by the load, which is what makes force control and safe contact possible. Why gear ratio, friction and inertia decide it.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/backdrivability-in-robot-actuators.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Backdrivability in Robot Actuators", "item": "https://robotembodiment.com/articles/backdrivability-in-robot-actuators.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a backdrivable joint always safer?", "acceptedAnswer": {"@type": "Answer", "text": "It is easier to make safe by control, because the robot can yield when it meets an obstacle. A non-backdrivable joint relies on the transmission to resist, which protects the load but transmits impact force to whatever it hits."}}, {"@type": "Question", "name": "Why is a harmonic drive usually not backdrivable?", "acceptedAnswer": {"@type": "Answer", "text": "Its high ratio and the friction in the flexspline and wave generator mean a small output torque produces almost no motion at the input, so the load cannot drive the motor."}}, {"@type": "Question", "name": "Can software make a stiff joint backdrivable?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. A torque sensor and a compliant control loop give the appearance of compliance, but the mechanical friction and reflected inertia remain, and the loop bandwidth limits how quickly it can yield."}}, {"@type": "Question", "name": "What is a series elastic actuator for?", "acceptedAnswer": {"@type": "Answer", "text": "A spring between the motor and the load stores energy and measures force through its deflection, which makes the joint compliant by construction and protects the gearbox from shock."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Backdrivability in Robot Actuators"><meta name="twitter:description" content="A backdrivable joint can be pushed by the load, which is what makes force control and safe contact possible. Why gear ratio, friction and inertia decide it."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Drives</div>
+<h1>Backdrivability in Robot Actuators</h1>
+<p class="muted">Backdrivability is the property that lets an external force move a joint without powering the motor. It comes from low friction and a low transmission ratio, so a direct-drive joint is backdrivable and a joint behind a high-ratio harmonic drive usually is not, and that single property changes how the robot can be controlled and how safely it behaves near people.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What makes a joint backdrivable?</h2>
+<p>Three things: a low transmission ratio, low friction in the transmission and bearings, and low reflected inertia. A transmission divides the load torque by its ratio before the motor sees it, so a ratio of 100 reduces a 50 Nm load to 0.5 Nm at the motor, which friction in the gearbox and the motor's own cogging can easily exceed. A direct-drive motor has ratio one and almost nothing between the rotor and the load, so the joint moves when pushed.</p>
+<h2>How do ratio and inertia interact?</h2>
+<p>Load inertia appears at the motor as the load inertia divided by the square of the ratio. A high ratio makes the load feel light to the motor, which is good for control bandwidth, and at the same time makes the motor feel heavy to the load, which is exactly what blocks backdriving. That is the trade at the centre of actuator design: the same number that makes a joint easy to control makes it stiff and unyielding when a person pushes it.</p>
+<h2>Which actuator types sit where?</h2>
+<ul><li>Direct-drive and quasi-direct-drive: backdrivable, low friction, high torque at low speed, heavy and expensive per unit torque.</li><li>Planetary gearbox at a modest ratio: partly backdrivable, a practical middle ground for legged robots.</li><li>Harmonic drive: high ratio, low backlash, generally not backdrivable, the standard for industrial arms.</li><li>Ball screw with a high lead: backdrivable in the linear axis, but the screw's friction still dominates at low force.</li><li>Worm gear: self-locking, deliberately not backdrivable.</li></ul>
+<h2>What does backdrivability cost?</h2>
+<p>Motor size and mass. Without a high ratio the motor must produce the joint torque itself, and torque per kilogram falls. A backdrivable knee actuator is typically larger and heavier than a geared one of the same peak torque, which matters on a humanoid where mass at the end of a limb is multiplied by the arm. It also costs control effort: a backdrivable joint with low friction is more sensitive to load disturbance and needs a good torque loop rather than a simple position loop.</p>
+<h2>How do you measure it?</h2>
+<p>Backdrive torque is the torque needed at the output to move the joint slowly with the motor unpowered. Measure it in both directions, at several speeds, and at the operating temperature, because grease viscosity changes the number substantially. A joint that needs a large fraction of its rated torque to be moved by hand is not backdrivable in any useful sense, whatever the datasheet calls it.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is a backdrivable joint always safer?</strong> It is easier to make safe by control, because the robot can yield when it meets an obstacle. A non-backdrivable joint relies on the transmission to resist, which protects the load but transmits impact force to whatever it hits.</li>
+<li>
+<strong>Why is a harmonic drive usually not backdrivable?</strong> Its high ratio and the friction in the flexspline and wave generator mean a small output torque produces almost no motion at the input, so the load cannot drive the motor.</li>
+<li>
+<strong>Can software make a stiff joint backdrivable?</strong> Partly. A torque sensor and a compliant control loop give the appearance of compliance, but the mechanical friction and reflected inertia remain, and the loop bandwidth limits how quickly it can yield.</li>
+<li>
+<strong>What is a series elastic actuator for?</strong> A spring between the motor and the load stores energy and measures force through its deflection, which makes the joint compliant by construction and protects the gearbox from shock.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-harmonic-drives-and-strain-wave-gears-explained.html">Harmonic drives and strain wave gears</a>, <a href="frameless-torque-motors-vs-housed-servos.html">Frameless torque motors vs housed servos</a>, <a href="impedance-control-for-robots.html">Impedance control for robots</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Harmonic_drive" rel="noopener">Wikipedia: Harmonic drive</a>, <a href="https://en.wikipedia.org/wiki/Moment_of_inertia" rel="noopener">Wikipedia: Moment of inertia</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-harmonic-drives-and-strain-wave-gears-explained.html">Harmonic drives and strain wave gears</a>, <a href="frameless-torque-motors-vs-housed-servos.html">Frameless torque motors vs housed servos</a>, <a href="impedance-control-for-robots.html">Impedance control for robots</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actuator Torque Margin and Thermal Sizing</title><meta name="description" content="Peak torque sells a motor and RMS torque sizes it. How to compute the thermal load over a duty cycle, what insulation class allows, and how much margin is enough.">
+<link rel="canonical" href="https://robotembodiment.com/articles/actuator-torque-margin-and-thermal-sizing.html"><meta property="og:title" content="Actuator Torque Margin and Thermal Sizing">
+<meta property="og:description" content="Peak torque sells a motor and RMS torque sizes it. How to compute the thermal load over a duty cycle, what insulation class allows, and how much margin is enough."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/actuator-torque-margin-and-thermal-sizing.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Actuator Torque Margin and Thermal Sizing", "description": "Peak torque sells a motor and RMS torque sizes it. How to compute the thermal load over a duty cycle, what insulation class allows, and how much margin is enough.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/actuator-torque-margin-and-thermal-sizing.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Actuator Torque Margin and Thermal Sizing", "item": "https://robotembodiment.com/articles/actuator-torque-margin-and-thermal-sizing.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is continuous torque so much lower than peak?", "acceptedAnswer": {"@type": "Answer", "text": "Because heat is what limits a motor. Peak torque is set by magnetic saturation and is allowed briefly; continuous torque is set by how fast the winding can shed heat at the permitted temperature rise."}}, {"@type": "Question", "name": "How do I compute RMS torque?", "acceptedAnswer": {"@type": "Answer", "text": "Square each torque in the cycle, multiply by its duration, sum, divide by the total cycle time, and take the square root. Compare that with the continuous rating at the actual ambient and mounting."}}, {"@type": "Question", "name": "What is a reasonable margin?", "acceptedAnswer": {"@type": "Answer", "text": "Enough that the worst-case ambient and the worst-case payload still leave the RMS below the continuous rating, with a margin for manufacturing spread. A joint sized exactly to the nominal cycle will overheat in a hot cell."}}, {"@type": "Question", "name": "Does mounting change the rating?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A motor bolted to a large aluminium housing sheds heat much better than one in still air, and manufacturers publish derating curves for both."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Actuator Torque Margin and Thermal Sizing"><meta name="twitter:description" content="Peak torque sells a motor and RMS torque sizes it. How to compute the thermal load over a duty cycle, what insulation class allows, and how much margin is enough."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Thermal</div>
+<h1>Actuator Torque Margin and Thermal Sizing</h1>
+<p class="muted">A motor's peak torque is what the datasheet leads with and what a joint rarely needs for more than a fraction of a second. What decides whether the actuator survives is the root-mean-square torque over the duty cycle against the motor's continuous rating, and that number is usually much lower than the peak.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How does a duty cycle become a number?</h2>
+<p>Take the torque in each segment of the cycle and its duration, then compute the RMS: the square root of the sum of torque squared times time, divided by total time. That value represents the heating the winding sees, because copper loss rises with the square of current. Compare it with the motor's continuous torque at the mounting and ambient the joint actually has, not the catalogue's idealised condition.</p><table><thead><tr><th>Segment</th><th>Torque</th><th>Time</th></tr></thead><tbody><tr><td>Accelerate with payload</td><td>Peak</td><td>0.2 s</td></tr><tr><td>Constant speed</td><td>Friction plus gravity</td><td>1.5 s</td></tr><tr><td>Decelerate</td><td>Negative peak</td><td>0.2 s</td></tr><tr><td>Dwell holding</td><td>Gravity only</td><td>1.0 s</td></tr></tbody></table>
+<h2>What sets the temperature limit?</h2>
+<p>The winding insulation class. Class F is rated for a 155 degrees Celsius hotspot and Class H for 180, and the permissible rise is measured from the ambient. A motor run in a 40 degree cell therefore has less headroom than the same motor in a 20 degree lab, and a joint that is fine on the bench can derate in a foundry. Magnet grade adds a second limit: too hot and the magnets lose strength permanently.</p>
+<h2>How much margin does a joint need?</h2>
+<p>Enough for the worst case rather than the nominal one. Three margins matter: peak torque for acceleration plus gravity plus a dynamic factor, RMS torque below continuous at the hottest ambient, and speed below the rated maximum with the gearbox's input limit checked separately. A joint that only just meets the peak requirement will still accelerate, but it will saturate the drive on the first unexpected payload and lose position.</p>
+<h2>What reduces the thermal load?</h2>
+<p>Lower moving mass, a counterbalance or spring that carries the gravity load, a shorter acceleration phase, a lower top speed, and a motor mounted to a large thermal mass. Trapezoidal or S-curve profiles reduce the peak without lengthening the cycle much. A brake that holds the joint during dwell removes the holding current, which is often the largest continuous loss in a vertical axis.</p>
+<h2>How do you verify it in the field?</h2>
+<p>Measure the winding temperature or the drive's thermal model output over a full shift, not over a five-minute test. Log the RMS current per cycle and watch for a slow rise that a short test never shows. If the joint runs hot, the fix is usually the duty cycle or the mounting, not a larger motor: a bigger motor in the same housing has the same surface area to shed heat from.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Why is continuous torque so much lower than peak?</strong> Because heat is what limits a motor. Peak torque is set by magnetic saturation and is allowed briefly; continuous torque is set by how fast the winding can shed heat at the permitted temperature rise.</li>
+<li>
+<strong>How do I compute RMS torque?</strong> Square each torque in the cycle, multiply by its duration, sum, divide by the total cycle time, and take the square root. Compare that with the continuous rating at the actual ambient and mounting.</li>
+<li>
+<strong>What is a reasonable margin?</strong> Enough that the worst-case ambient and the worst-case payload still leave the RMS below the continuous rating, with a margin for manufacturing spread. A joint sized exactly to the nominal cycle will overheat in a hot cell.</li>
+<li>
+<strong>Does mounting change the rating?</strong> Yes. A motor bolted to a large aluminium housing sheds heat much better than one in still air, and manufacturers publish derating curves for both.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="motor-winding-temperature-and-thermal-limits.html">Motor winding temperature and thermal limits</a>, <a href="robot-thermal-management-explained.html">Robot thermal management explained</a>, <a href="gear-ratio-and-reflected-inertia-matching.html">Gear ratio and reflected inertia matching</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Electric_motor" rel="noopener">Wikipedia: Electric motor</a>, <a href="https://en.wikipedia.org/wiki/Duty_cycle" rel="noopener">Wikipedia: Duty cycle</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="motor-winding-temperature-and-thermal-limits.html">Motor winding temperature and thermal limits</a>, <a href="robot-thermal-management-explained.html">Robot thermal management explained</a>, <a href="gear-ratio-and-reflected-inertia-matching.html">Gear ratio and reflected inertia matching</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

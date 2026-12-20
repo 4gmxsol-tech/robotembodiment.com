@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear Ratio and Reflected Inertia Matching</title><meta name="description" content="A gearbox divides load inertia by the square of its ratio. How to choose a ratio for acceleration, and why an inertia mismatch makes a joint hard to tune.">
+<link rel="canonical" href="https://robotembodiment.com/articles/gear-ratio-and-reflected-inertia-matching.html"><meta property="og:title" content="Gear Ratio and Reflected Inertia Matching">
+<meta property="og:description" content="A gearbox divides load inertia by the square of its ratio. How to choose a ratio for acceleration, and why an inertia mismatch makes a joint hard to tune."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/gear-ratio-and-reflected-inertia-matching.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gear Ratio and Reflected Inertia Matching", "description": "A gearbox divides load inertia by the square of its ratio. How to choose a ratio for acceleration, and why an inertia mismatch makes a joint hard to tune.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/gear-ratio-and-reflected-inertia-matching.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Gear Ratio and Reflected Inertia Matching", "item": "https://robotembodiment.com/articles/gear-ratio-and-reflected-inertia-matching.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good inertia ratio?", "acceptedAnswer": {"@type": "Answer", "text": "A common practical target is reflected load inertia within roughly five to ten times the motor inertia. Higher ratios are workable with a good drive and a stiff transmission, but they get harder to tune."}}, {"@type": "Question", "name": "What ratio gives maximum acceleration?", "acceptedAnswer": {"@type": "Answer", "text": "The one where reflected load inertia equals motor inertia, which is the square root of the load-to-motor inertia ratio. That optimum is for acceleration only and ignores speed, friction and cost."}}, {"@type": "Question", "name": "Does a higher ratio always give more torque?", "acceptedAnswer": {"@type": "Answer", "text": "At the output, yes, minus the transmission's efficiency. The motor's speed limit then caps the joint's speed, which is the trade."}}, {"@type": "Question", "name": "Why does backlash matter more at high ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Because backlash at the output is divided by the ratio at the motor, but its effect on the load is unchanged. A high ratio hides backlash from the encoder and leaves it in the joint."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gear Ratio and Reflected Inertia Matching"><meta name="twitter:description" content="A gearbox divides load inertia by the square of its ratio. How to choose a ratio for acceleration, and why an inertia mismatch makes a joint hard to tune."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Drives</div>
+<h1>Gear Ratio and Reflected Inertia Matching</h1>
+<p class="muted">A gearbox reflects load inertia to the motor divided by the square of the ratio, so the ratio decides how heavy the load feels to the drive. Too low and the motor cannot accelerate the load; too high and the load feels so light that friction and backlash dominate, and the joint becomes hard to tune and slow to move.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How does reflected inertia work?</h2>
+<p>Accelerating a load through a gearbox requires torque at the motor equal to the load inertia times the load acceleration, divided by the ratio squared, plus the torque to accelerate the motor's own rotor and the gearbox's parts. Written out, the torque needed is (J_motor + J_load/N squared) times the motor acceleration. The N squared is why a modest ratio makes a large load feel small, and why the same joint with a different gearbox behaves like a different machine.</p>
+<h2>How do you choose the ratio?</h2>
+<ul><li>Start from the joint's peak speed and the motor's rated speed, which sets the maximum ratio.</li><li>Check the peak torque the joint needs against the motor's peak torque times the ratio and efficiency.</li><li>Compute the reflected inertia at the candidate ratios and look for one where the ratio to motor inertia is manageable.</li><li>Check the continuous torque against the motor's thermal rating over the duty cycle.</li><li>Then check what the gearbox itself can take: its rated output torque and its permissible input speed.</li></ul><p>The four constraints rarely leave a wide window, and that window is the design.</p>
+<h2>What does a mismatch feel like?</h2>
+<p>Too much reflected inertia and the drive cannot hold position under a disturbance: the axis overshoots, the current saturates during acceleration, and the loop gain has to be lowered until the response is sluggish. Too little and the axis is nervous: friction and cogging dominate the torque, the loop is noisy, and a small commanded move produces a jump. Both are visible in a step response, which is why commissioning a joint starts with measuring it rather than with a tuning recipe.</p>
+<h2>How does the transmission's own inertia count?</h2>
+<p>A harmonic drive's wave generator and flexspline add inertia on the motor side, and a planetary gearbox's planet carrier adds more. At high ratios the gearbox can dominate the motor inertia, which shifts the optimum ratio and limits the acceleration the joint can reach. The datasheet gives the moment of inertia referred to the input, and it belongs in the calculation rather than being assumed small.</p>
+<h2>What about a belt or a rack?</h2>
+<p>The same arithmetic applies with a different ratio. A belt drive's ratio is the pulley diameter ratio, and the belt's own mass and the pulleys' inertia add to the motor side. A rack and pinion converts rotation to linear motion, so the load's mass reflects as mass times the pinion radius squared. The principle does not change: what the motor has to accelerate is the sum of its own inertia and the load's, scaled by the transmission.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>What is a good inertia ratio?</strong> A common practical target is reflected load inertia within roughly five to ten times the motor inertia. Higher ratios are workable with a good drive and a stiff transmission, but they get harder to tune.</li>
+<li>
+<strong>What ratio gives maximum acceleration?</strong> The one where reflected load inertia equals motor inertia, which is the square root of the load-to-motor inertia ratio. That optimum is for acceleration only and ignores speed, friction and cost.</li>
+<li>
+<strong>Does a higher ratio always give more torque?</strong> At the output, yes, minus the transmission's efficiency. The motor's speed limit then caps the joint's speed, which is the trade.</li>
+<li>
+<strong>Why does backlash matter more at high ratio?</strong> Because backlash at the output is divided by the ratio at the motor, but its effect on the load is unchanged. A high ratio hides backlash from the encoder and leaves it in the joint.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-gearboxes-and-transmissions-explained.html">Robot gearboxes and transmissions explained</a>, <a href="robot-harmonic-drives-and-strain-wave-gears-explained.html">Harmonic drives and strain wave gears</a>, <a href="actuator-torque-margin-and-thermal-sizing.html">Actuator torque margin and thermal sizing</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Gear_train" rel="noopener">Wikipedia: Gear train</a>, <a href="https://en.wikipedia.org/wiki/Moment_of_inertia" rel="noopener">Wikipedia: Moment of inertia</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-gearboxes-and-transmissions-explained.html">Robot gearboxes and transmissions explained</a>, <a href="robot-harmonic-drives-and-strain-wave-gears-explained.html">Harmonic drives and strain wave gears</a>, <a href="actuator-torque-margin-and-thermal-sizing.html">Actuator torque margin and thermal sizing</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

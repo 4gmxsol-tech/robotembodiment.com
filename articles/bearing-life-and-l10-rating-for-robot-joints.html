@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bearing Life and the L10 Rating in a Robot Joint</title><meta name="description" content="L10 is the life 90% of bearings reach under a stated load. How to apply it to a robot joint whose load changes with pose, and why oscillation shortens it.">
+<link rel="canonical" href="https://robotembodiment.com/articles/bearing-life-and-l10-rating-for-robot-joints.html"><meta property="og:title" content="Bearing Life and the L10 Rating in a Robot Joint">
+<meta property="og:description" content="L10 is the life 90% of bearings reach under a stated load. How to apply it to a robot joint whose load changes with pose, and why oscillation shortens it."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/bearing-life-and-l10-rating-for-robot-joints.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bearing Life and the L10 Rating in a Robot Joint", "description": "L10 is the life 90% of bearings reach under a stated load. How to apply it to a robot joint whose load changes with pose, and why oscillation shortens it.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/bearing-life-and-l10-rating-for-robot-joints.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Bearing Life and the L10 Rating in a Robot Joint", "item": "https://robotembodiment.com/articles/bearing-life-and-l10-rating-for-robot-joints.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does L10 mean exactly?", "acceptedAnswer": {"@type": "Answer", "text": "The life at which 10% of a population of bearings has failed by fatigue, which is the same as saying 90% survive. It is a statistical rating, not a guarantee for one bearing."}}, {"@type": "Question", "name": "Why is my calculated life wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the load used was the peak instead of the duty-cycle equivalent, or because the joint oscillates instead of rotating fully, which the basic rating does not model."}}, {"@type": "Question", "name": "Does better lubrication change the number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The modified rating adds a factor for lubrication and contamination, and a well-lubricated, clean bearing can exceed the basic L10 substantially while a dry one falls short."}}, {"@type": "Question", "name": "What is static safety factor?", "acceptedAnswer": {"@type": "Answer", "text": "The ratio of the bearing's static rating to the largest static load it sees. It protects against brinelling when the joint is loaded while stationary."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bearing Life and the L10 Rating in a Robot Joint"><meta name="twitter:description" content="L10 is the life 90% of bearings reach under a stated load. How to apply it to a robot joint whose load changes with pose, and why oscillation shortens it."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Structure</div>
+<h1>Bearing Life and the L10 Rating in a Robot Joint</h1>
+<p class="muted">The L10 rating is the number of revolutions that 90% of a group of identical bearings reach before the first sign of fatigue under a stated load. In a robot joint the load changes with pose and payload, so a single L10 figure from a catalogue says little until it is recomputed for the duty cycle the joint actually sees.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How is the basic rating calculated?</h2>
+<p>The basic rating life is L10 = (C/P)^p, in millions of revolutions, where C is the dynamic load rating, P is the equivalent dynamic bearing load and p is 3 for ball bearings and 10/3 for roller bearings. The exponent is why bearing life is so sensitive to load: doubling the load cuts a ball bearing's life by a factor of eight. In a robot joint the equivalent load is a weighted average over the duty cycle, not the heaviest pose.</p>
+<h2>How do you build the duty-cycle load?</h2>
+<ul><li>List the poses and payloads the joint sees in a shift, with the time spent in each.</li><li>Compute the bearing reaction at each, including the arm's own weight and any dynamic factor for acceleration.</li><li>Combine them as a cube-weighted average for ball bearings, or with the roller exponent, weighted by time or revolutions.</li><li>Apply the life modification factor for lubrication, contamination and the actual viscosity at operating temperature.</li></ul><p>The result is a life in revolutions, which converts to hours once the joint's speed profile is known.</p>
+<h2>Why is oscillation worse than rotation?</h2>
+<p>A joint that rocks through a small angle never carries the lubricant around the raceway, so the same few contacts take all the cycles. That produces false brinelling, a row of shallow dents at the contact positions, and it appears at cycle counts far below the calculated life. Wrist joints on an arm that repeats a small assembly motion are the classic case. The response is a lubricant chosen for oscillation, a small deliberate full rotation in the cycle where the application allows it, and a life calculation that accounts for the reduced film.</p>
+<h2>What else shortens bearing life in a joint?</h2>
+<p>Misalignment between the two bearing seats, which puts an edge load on the rollers; a preload that is too high for the speed, which raises temperature and thins the film; contamination from a failed seal; and electrical erosion where a motor's shaft current passes through the bearings. Each of these is a design or assembly fault rather than a load problem, and each one makes the calculated life irrelevant.</p>
+<h2>How do you use the number in practice?</h2>
+<p>Compare it with the maintenance interval and the machine's design life, then decide whether the bearing is a consumable. A joint whose calculated life is shorter than the service interval should be designed for replacement as a module, not buried inside a sealed housing. A joint whose life is ten times the requirement is probably oversized, and the mass is being paid for at every move.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>What does L10 mean exactly?</strong> The life at which 10% of a population of bearings has failed by fatigue, which is the same as saying 90% survive. It is a statistical rating, not a guarantee for one bearing.</li>
+<li>
+<strong>Why is my calculated life wrong?</strong> Usually because the load used was the peak instead of the duty-cycle equivalent, or because the joint oscillates instead of rotating fully, which the basic rating does not model.</li>
+<li>
+<strong>Does better lubrication change the number?</strong> Yes. The modified rating adds a factor for lubrication and contamination, and a well-lubricated, clean bearing can exceed the basic L10 substantially while a dry one falls short.</li>
+<li>
+<strong>What is static safety factor?</strong> The ratio of the bearing's static rating to the largest static load it sees. It protects against brinelling when the joint is loaded while stationary.</li>
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="cross-roller-vs-thin-section-joint-bearings.html">Cross roller vs thin section joint bearings</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="bearing-preload-classes-in-robot-joints.html">Bearing preload classes in robot joints</a></p>
+<p class="muted">Sources consulted: <a href="https://en.wikipedia.org/wiki/Rolling-element_bearing" rel="noopener">Wikipedia: Rolling-element bearing</a>, <a href="https://en.wikipedia.org/wiki/Bearing_(mechanical)" rel="noopener">Wikipedia: Bearing (mechanical)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="cross-roller-vs-thin-section-joint-bearings.html">Cross roller vs thin section joint bearings</a>, <a href="robot-lubrication-and-wear-explained.html">Lubrication and wear in robot joints</a>, <a href="bearing-preload-classes-in-robot-joints.html">Bearing preload classes in robot joints</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
