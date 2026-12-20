@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FANUC M-410iC/185: A Palletizer With Four Axes</title><meta name="description" content="185 kg, 3,143 mm of reach and only four axes. Why a palletizer is built this way, and what the missing two axes cost a line that needs them.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-fanuc-m-410ic-185-palletizer-explained.html"><meta property="og:title" content="FANUC M-410iC/185: A Palletizer With Four Axes">
+<meta property="og:description" content="185 kg, 3,143 mm of reach and only four axes. Why a palletizer is built this way, and what the missing two axes cost a line that needs them."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/robot-fanuc-m-410ic-185-palletizer-explained.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FANUC M-410iC/185: A Palletizer With Four Axes", "description": "185 kg, 3,143 mm of reach and only four axes. Why a palletizer is built this way, and what the missing two axes cost a line that needs them.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-fanuc-m-410ic-185-palletizer-explained.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "FANUC M-410iC/185: A Palletizer With Four Axes", "item": "https://robotembodiment.com/articles/robot-fanuc-m-410ic-185-palletizer-explained.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can the M-410iC/185 lift?", "acceptedAnswer": {"@type": "Answer", "text": "185 kg at the wrist, at up to 3,143 mm of reach."}}, {"@type": "Question", "name": "How many axes does it have?", "acceptedAnswer": {"@type": "Answer", "text": "Four, which is the palletizing configuration rather than a general six-axis arm."}}, {"@type": "Question", "name": "Which controller does it use?", "acceptedAnswer": {"@type": "Answer", "text": "The FANUC R-30iB Plus, in the A-cabinet or B-cabinet version."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FANUC M-410iC/185: A Palletizer With Four Axes"><meta name="twitter:description" content="185 kg, 3,143 mm of reach and only four axes. Why a palletizer is built this way, and what the missing two axes cost a line that needs them."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Palletizing</div>
+<h1>FANUC M-410iC/185: A Palletizer With Four Axes</h1>
+<p class="muted">A palletizer is not a general purpose robot with a different tool. The M-410iC/185 shows why: four axes, a very long reach and a tonne and a third of steel to hold it up.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What are the specifications?</h2>
+<p>185 kg maximum payload at the wrist, 3,143 mm of reach, four controlled axes and a mechanical weight of 1,330 kg. It runs on the R-30iB Plus controller, in either the A-cabinet or the B-cabinet, and FANUC shows it with an optional riser that is sold separately.</p>
+<h2>Why only four axes?</h2>
+<p>Because a pallet is a flat plane and a box has a fixed orientation. A palletizer needs to reach a position and rotate the tool about the vertical axis; it does not need the wrist pitch and roll a welding or assembly robot needs. Dropping those two axes removes mass and cost from the wrist and stiffens what is left, which is what lets the arm carry 185 kg at three metres.</p>
+<h2>What does the long reach buy?</h2>
+<p>Coverage of a whole pallet plus the infeed conveyor from one base position. At 3,143 mm the arm can pick from a conveyor on one side and place to the far corner of a pallet on the other without a seventh axis or a moving base, which is the difference between one robot and two in a high-throughput line.</p><table><thead><tr><th>Spec</th><th>Value</th></tr></thead><tbody><tr><td>Max payload</td><td>185 kg</td></tr><tr><td>Reach</td><td>3,143 mm</td></tr><tr><td>Controlled axes</td><td>4</td></tr><tr><td>Mechanical weight</td><td>1,330 kg</td></tr><tr><td>Controller</td><td>R-30iB Plus, A or B cabinet</td></tr></tbody></table>
+<h2>What does the weight mean for a floor?</h2>
+<p>A 1,330 kg arm plus a riser and a full pallet is a concentrated load, so the slab and the anchor design are part of the project, not an afterthought. FANUC publishes the moment and inertia limits at the wrist for exactly this reason: a heavy, offset load on a four-axis wrist produces moments that a nominal payload figure does not capture.</p>
+<h2>When is a four-axis palletizer the wrong choice?</h2>
+<p>When the product needs to be turned over, tipped or oriented in more than one plane: bags that must lie flat, trays that need rotation about a horizontal axis, or mixed pallets with interlocking patterns. Those need the two extra wrist axes, and the answer is a six-axis arm with a lower payload at the same reach.</p>
+
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>How much can the M-410iC/185 lift?</strong> 185 kg at the wrist, at up to 3,143 mm of reach.</li>
+<li>
+<strong>How many axes does it have?</strong> Four, which is the palletizing configuration rather than a general six-axis arm.</li>
+<li>
+<strong>Which controller does it use?</strong> The FANUC R-30iB Plus, in the A-cabinet or B-cabinet version.</li>
+
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-fanuc-m-20id-25-explained.html">FANUC M-20iD/25</a>, <a href="robot-kuka-kr-fortec-explained.html">KUKA KR FORTEC</a>, <a href="robot-abb-irb-6700-explained.html">ABB IRB 6700</a></p>
+<p class="muted">Sources consulted: <a href="https://www.fanucamerica.com/products/robot/m-410ic-185" rel="noopener">FANUC M-410iC/185 product page</a>, <a href="https://www.fanucamerica.com/uploads/files/data-sheets/m-410ic-185-datasheet.pdf" rel="noopener">FANUC M-410iC/185 datasheet (PDF)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-fanuc-m-20id-25-explained.html">FANUC M-20iD/25</a>, <a href="robot-kuka-kr-fortec-explained.html">KUKA KR FORTEC</a>, <a href="robot-abb-irb-6700-explained.html">ABB IRB 6700</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UR10e: A Collaborative Arm With Published Safety Data</title><meta name="description" content="10 kg or 12.5 kg payload, 1,300 mm reach, PLd Category 3 and 21 safety functions. What the UR10e publishes that most cobot datasheets leave out.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-universal-robots-ur10e-explained.html"><meta property="og:title" content="UR10e: A Collaborative Arm With Published Safety Data">
+<meta property="og:description" content="10 kg or 12.5 kg payload, 1,300 mm reach, PLd Category 3 and 21 safety functions. What the UR10e publishes that most cobot datasheets leave out."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/robot-universal-robots-ur10e-explained.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "UR10e: A Collaborative Arm With Published Safety Data", "description": "10 kg or 12.5 kg payload, 1,300 mm reach, PLd Category 3 and 21 safety functions. What the UR10e publishes that most cobot datasheets leave out.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-universal-robots-ur10e-explained.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "UR10e: A Collaborative Arm With Published Safety Data", "item": "https://robotembodiment.com/articles/robot-universal-robots-ur10e-explained.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the UR10e payload 10 kg or 12.5 kg?", "acceptedAnswer": {"@type": "Answer", "text": "Universal Robots lists both, 10 kg (22 lb) and 12.5 kg (27.5 lb), depending on configuration."}}, {"@type": "Question", "name": "What safety level does the UR10e reach?", "acceptedAnswer": {"@type": "Answer", "text": "PLd Category 3 under EN ISO 13849-1, with 21 configurable safety functions."}}, {"@type": "Question", "name": "How repeatable is it?", "acceptedAnswer": {"@type": "Answer", "text": "Plus or minus 0.05 mm pose repeatability, tested per ISO 9283."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UR10e: A Collaborative Arm With Published Safety Data"><meta name="twitter:description" content="10 kg or 12.5 kg payload, 1,300 mm reach, PLd Category 3 and 21 safety functions. What the UR10e publishes that most cobot datasheets leave out."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Collaborative arms</div>
+<h1>UR10e: A Collaborative Arm With Published Safety Data</h1>
+<p class="muted">A collaborative robot is bought on its safety case as much as its payload. The UR10e is unusual in how much of that case is in the public technical specification.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>What are the core specifications?</h2>
+<p>Six rotating joints, 1,300 mm of reach, and a maximum payload listed as 10 kg (22 lb) or 12.5 kg (27.5 lb). The arm weighs 33.3 kg, has a footprint of 190 mm diameter, and is rated IP54.</p>
+<h2>What safety figures are published?</h2>
+<p>21 configurable safety functions, and PLd Category 3 in accordance with EN ISO 13849-1. That is a performance level and category for the safety functions themselves, not a claim that the robot is safe to stand next to without a risk assessment: the assessment still decides the layout, the speed limits and the safeguarding.</p>
+<h2>How accurate is it?</h2>
+<p>Pose repeatability of plus or minus 0.05 mm measured per ISO 9283, which is the standard that defines how robot accuracy and repeatability are tested. Repeatability is the figure that matters for a taught path; absolute accuracy, which UR does not publish here, is what matters for a path generated offline from CAD.</p>
+<h2>What are the movement limits?</h2>
+<p>Base and shoulder joints run at up to 120 degrees per second, all other joints up to 180 degrees per second, and the tool centre point reaches about 4 m/s. Joint ranges are plus or minus 360 degrees for every joint except the elbow, which is limited to plus or minus 160 degrees. The controller update frequency is 500 Hz.</p><table><thead><tr><th>Spec</th><th>Value</th></tr></thead><tbody><tr><td>Payload</td><td>10 kg or 12.5 kg</td></tr><tr><td>Reach</td><td>1,300 mm</td></tr><tr><td>Repeatability</td><td>±0.05 mm per ISO 9283</td></tr><tr><td>Safety</td><td>PLd Cat 3, EN ISO 13849-1</td></tr><tr><td>Arm weight</td><td>33.3 kg</td></tr><tr><td>IP rating</td><td>IP54</td></tr></tbody></table>
+<h2>What about heat and power?</h2>
+<p>Average power consumption is 615 W, or about 350 W on a typical program. The ambient range is 0 to 50 degrees Celsius, and above 35 degrees the robot may run at reduced speed and performance. That derating line is the one to check before putting a UR10e in an unventilated cell in a hot climate.</p>
+
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>Is the UR10e payload 10 kg or 12.5 kg?</strong> Universal Robots lists both, 10 kg (22 lb) and 12.5 kg (27.5 lb), depending on configuration.</li>
+<li>
+<strong>What safety level does the UR10e reach?</strong> PLd Category 3 under EN ISO 13849-1, with 21 configurable safety functions.</li>
+<li>
+<strong>How repeatable is it?</strong> Plus or minus 0.05 mm pose repeatability, tested per ISO 9283.</li>
+
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-universal-robots-ur5e-explained.html">Universal Robots UR5e</a>, <a href="robot-universal-robots-ur20-explained.html">Universal Robots UR20</a>, <a href="iso-9283-accuracy-and-repeatability-testing-explained.html">ISO 9283 accuracy and repeatability</a></p>
+<p class="muted">Sources consulted: <a href="https://www.universal-robots.com/manuals/EN/HTML/SW5_26/Content/prod-usr-man/complianceUR10e/H_g5_sections/appendix_g5/tech_spec_sheet.htm" rel="noopener">Universal Robots UR10e technical specifications</a>, <a href="https://www.universal-robots.com/media/1807466/ur10e_e-series_datasheets_web.pdf" rel="noopener">Universal Robots UR10e datasheet (PDF)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-universal-robots-ur5e-explained.html">Universal Robots UR5e</a>, <a href="robot-universal-robots-ur20-explained.html">Universal Robots UR20</a>, <a href="iso-9283-accuracy-and-repeatability-testing-explained.html">ISO 9283 accuracy and repeatability</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>

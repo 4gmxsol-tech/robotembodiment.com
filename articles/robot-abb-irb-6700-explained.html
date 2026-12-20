@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABB IRB 6700: Sixteen Variants in One Family</title><meta name="description" content="The IRB 6700 comes in sixteen variants named by payload and reach, from 145 kg to 300 kg. How to read the naming, and what changes across the range.">
+<link rel="canonical" href="https://robotembodiment.com/articles/robot-abb-irb-6700-explained.html"><meta property="og:title" content="ABB IRB 6700: Sixteen Variants in One Family">
+<meta property="og:description" content="The IRB 6700 comes in sixteen variants named by payload and reach, from 145 kg to 300 kg. How to read the naming, and what changes across the range."><meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/robot-abb-irb-6700-explained.html"><link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ABB IRB 6700: Sixteen Variants in One Family", "description": "The IRB 6700 comes in sixteen variants named by payload and reach, from 145 kg to 300 kg. How to read the naming, and what changes across the range.", "author": {"@type": "Organization", "name": "Robot Embodiment Editorial"}, "mainEntityOfPage": "https://robotembodiment.com/articles/robot-abb-irb-6700-explained.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Robot Embodiment", "url": "https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://robotembodiment.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://robotembodiment.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "ABB IRB 6700: Sixteen Variants in One Family", "item": "https://robotembodiment.com/articles/robot-abb-irb-6700-explained.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the number after the slash mean?", "acceptedAnswer": {"@type": "Answer", "text": "Reach in metres. IRB 6700-235/2.65 is 235 kg payload at 2.65 m reach."}}, {"@type": "Question", "name": "How many IRB 6700 variants are there?", "acceptedAnswer": {"@type": "Answer", "text": "Sixteen in the current OmniCore product specification: eight standard and eight LID versions."}}, {"@type": "Question", "name": "Why does the LID version carry less payload?", "acceptedAnswer": {"@type": "Answer", "text": "Because the dress pack is routed inside the arm, and the hardware that does it adds mass that comes out of the payload budget."}}]}</script>
+<meta property="og:site_name" content="Robot Embodiment"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ABB IRB 6700: Sixteen Variants in One Family"><meta name="twitter:description" content="The IRB 6700 comes in sixteen variants named by payload and reach, from 145 kg to 300 kg. How to read the naming, and what changes across the range."></head>
+<body><header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Industrial arms</div>
+<h1>ABB IRB 6700: Sixteen Variants in One Family</h1>
+<p class="muted">One product specification, sixteen machines. The ABB IRB 6700 family is the clearest example of how a large industrial arm is sold: not as one robot but as a payload and reach combination you pick from a table.</p>
+<div class="article-meta">Published December 20, 2026 &middot; Updated December 20, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<h2>How is an IRB 6700 variant named?</h2>
+<p>Two numbers, payload then reach: IRB 6700-235/2.65 is 235 kg of payload with a 2.65 m reach. The specification lists sixteen of them, from the 6700-145/3.20 LID at the low payload end to the 6700-300/2.70 at the top.</p>
+<h2>Which combinations are available?</h2>
+<p>The table runs 235/2.65, 205/2.80, 175/3.05, 150/3.20, 200/2.60, 155/2.85, 300/2.70 and 245/3.00, each paired with a LID version at the same reach and a lower payload: 220, 200, 155, 145, 175, 140, 270 and 220 respectively.</p><table><thead><tr><th>Payload</th><th>Reach</th><th>Note</th></tr></thead><tbody><tr><td>300 kg</td><td>2.70 m</td><td>Highest payload in the family</td></tr><tr><td>245 kg</td><td>3.00 m</td><td>Heavy payload at long reach</td></tr><tr><td>235 kg</td><td>2.65 m</td><td>Standard variant</td></tr><tr><td>150 kg</td><td>3.20 m</td><td>Longest reach</td></tr><tr><td>145 kg</td><td>3.20 m</td><td>LID version of the same reach</td></tr></tbody></table>
+<h2>What does LID mean here?</h2>
+<p>Lean ID: the dress pack, the bundle of cables and hoses that feeds the tool, is routed inside the arm instead of hanging beside it. It costs payload, which is why every LID variant in the table carries less than its standard twin at the same reach, and it buys a slimmer envelope that fouls less in a crowded cell.</p>
+<h2>What controller does it run?</h2>
+<p>The product specification that covers these sixteen variants is written for the OmniCore controller, document 3HAC080365-001 at revision M, checked in September 2026. OmniCore is the current ABB controller generation, and the specification is the document a cell integrator works from for installation, working range and technical data.</p>
+<h2>How do you choose between payload and reach?</h2>
+<p>Start from the tool and the part, not the robot. A heavy gripper plus a heavy part sets the minimum payload; the furthest point you must reach sets the reach; and the wrist moment, which depends on how far the centre of gravity sits from the flange, decides whether the nominal payload is usable at all. The 300 kg variant is not a better 235 kg: it is a shorter, heavier machine.</p>
+
+<h2>Frequently asked questions</h2>
+<ul>
+<li>
+<strong>What does the number after the slash mean?</strong> Reach in metres. IRB 6700-235/2.65 is 235 kg payload at 2.65 m reach.</li>
+<li>
+<strong>How many IRB 6700 variants are there?</strong> Sixteen in the current OmniCore product specification: eight standard and eight LID versions.</li>
+<li>
+<strong>Why does the LID version carry less payload?</strong> Because the dress pack is routed inside the arm, and the hardware that does it adds mass that comes out of the payload budget.</li>
+
+</ul>
+<h2>Where can you read more?</h2>
+<p>Related guides: <a href="robot-kuka-kr-quantec-explained.html">KUKA KR QUANTEC</a>, <a href="robot-fanuc-m-710ic-50-explained.html">FANUC M-710iC/50</a>, <a href="robot-staubli-tx2-60-industrial-arm-explained.html">Staubli TX2-60</a></p>
+<p class="muted">Sources consulted: <a href="https://library.e.abb.com/public/ad284b4c8dd149f1bd61682658eb15e7/3HAC080365%20PS%20IRB%206700%20on%20OmniCore-en.pdf" rel="noopener">ABB IRB 6700 product specification, OmniCore (PDF)</a></p>
+</article>
+<aside class="article-aside">
+<div class="aside-card">
+<div class="ey">Related guides</div>
+<a href="robot-kuka-kr-quantec-explained.html">KUKA KR QUANTEC</a>, <a href="robot-fanuc-m-710ic-50-explained.html">FANUC M-710iC/50</a>, <a href="robot-staubli-tx2-60-industrial-arm-explained.html">Staubli TX2-60</a>.</div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer><script src="https://robotembodiment.com/assets/site.js"></script></body></html>
