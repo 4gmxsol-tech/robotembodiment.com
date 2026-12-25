@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intel RealSense D455 for Robot Vision: Range, Specs and ROS 2</title>
+<meta name="description" content="A source-checked guide to the RealSense D455 stereo depth camera: its 95 mm baseline, depth range, resolution, mounting points, ROS 2 topics and calibration notes.">
+<link rel="canonical" href="https://robotembodiment.com/articles/intel-realsense-d455-robot-depth-camera-guide.html">
+<meta property="og:title" content="Intel RealSense D455 for Robot Vision: Range, Specs and ROS 2">
+<meta property="og:description" content="What the D455 specs mean for robot perception, how its range is stated, and how the official ROS 2 wrapper exposes depth and color streams.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robotembodiment.com/articles/intel-realsense-d455-robot-depth-camera-guide.html">
+<meta property="og:image" content="https://robotembodiment.com/assets/img/realsense-robot-vision-mars-arm.jpg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Robot Embodiment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Intel RealSense D455 for Robot Vision">
+<meta name="twitter:description" content="D455 range, depth specs, ROS 2 topics and calibration checks for robot perception.">
+<meta name="twitter:image" content="https://robotembodiment.com/assets/img/realsense-robot-vision-mars-arm.jpg">
+<style>.hero-figure{margin:1.3rem 0 1.7rem}.hero-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.hero-figure figcaption{font-size:.9rem;line-height:1.5;color:#aeb7c7;margin-top:.5rem}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{padding:.65rem;border:1px solid rgba(160,175,195,.28);text-align:left;vertical-align:top}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Intel RealSense D455 for Robot Vision: Range, Specs and ROS 2","description":"A source-checked guide to the RealSense D455 stereo depth camera, its range, resolution, mounting, ROS 2 topics and calibration notes.","image":"https://robotembodiment.com/assets/img/realsense-robot-vision-mars-arm.jpg","author":{"@type":"Organization","name":"Robot Embodiment Editorial"},"mainEntityOfPage":"https://robotembodiment.com/articles/intel-realsense-d455-robot-depth-camera-guide.html","datePublished":"2026-12-25","dateModified":"2026-12-25","publisher":{"@type":"Organization","name":"Robot Embodiment","url":"https://robotembodiment.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robotembodiment.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://robotembodiment.com/articles.html"},{"@type":"ListItem","position":3,"name":"Intel RealSense D455 for Robot Vision: Range, Specs and ROS 2","item":"https://robotembodiment.com/articles/intel-realsense-d455-robot-depth-camera-guide.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the D455 a stereo or time-of-flight camera?","acceptedAnswer":{"@type":"Answer","text":"It is a stereoscopic depth camera. It estimates depth from the offset between left and right images."}},{"@type":"Question","name":"What is the D455's ideal range?","acceptedAnswer":{"@type":"Answer","text":"Intel's product page lists an ideal range of 0.6 to 6 metres. The family datasheet says range varies with lighting and gives a separate resolution-specific Min-Z table."}},{"@type":"Question","name":"Does the D455 work with ROS 2?","acceptedAnswer":{"@type":"Answer","text":"Intel provides a ROS 2 wrapper for D400 cameras, including the D455. The enabled streams determine which topics appear."}}]}</script>
+</head>
+<body>
+<header><nav class="w"><a class="brand" href="../">RobotEmbodiment.com</a><div class="links"><a href="../research.html">Research</a><a href="../models.html">Models</a><a href="../robots.html">Robots</a><a href="../articles.html">Articles</a></div></nav></header>
+<main class="w page-hero">
+<div class="ey page-kicker">Sensors · Stereo depth</div>
+<h1>Intel RealSense D455 for Robot Vision: Range, Specs and ROS 2</h1>
+<p class="muted">The D455 is a USB stereo-depth camera for robot perception, with a longer 95 mm baseline, synchronized color and depth capability, and an integrated IMU. Here is what Intel's published range figures mean, what the ROS 2 wrapper exposes, and which calibration checks are worth doing before a robot relies on its depth stream.</p>
+<div class="article-meta">Published December 25, 2026 &middot; Updated December 25, 2026 &middot; Robot Embodiment Editorial</div>
+<div class="article-grid">
+<article>
+<p><strong>Intel RealSense D455 is a stereo depth camera intended for indoor and outdoor perception projects, including robotics. Intel lists an ideal range of 0.6 to 6 m, up to 1280 × 720 depth at 90 fps, and a 95 mm stereo baseline. The datasheet's range varies with lighting, so treat its headline range as a design guide and check the resolution-specific minimum distance for the setup you actually use.</strong></p>
+<figure class="hero-figure"><img src="../assets/img/realsense-robot-vision-mars-arm.jpg" alt="NASA InSight lander's robotic arm over Martian soil" width="1024" height="576"><figcaption>NASA's InSight lander arm over Martian soil, a robotics-context illustration, not an Intel RealSense D455 image. NASA/JPL-Caltech, public domain via <a href="https://commons.wikimedia.org/wiki/File:PIA22872_Insight%27s_Robotic_Arm_Over_Martian_Soil.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+<h2>How does the D455 measure depth?</h2>
+<p>The D455 uses active infrared stereo: two depth imagers observe the scene from separated positions, and the system estimates distance from how their views differ. The separation, called the baseline, is 95 mm on the D455. Intel says this longer baseline is intended to improve depth error to below 2% at 4 m; that is a manufacturer figure, not a guarantee for every surface, lighting condition, lens unit or robot installation.</p>
+<p>The camera also provides color, depth-to-color extrinsics and a six-degree-of-freedom IMU. Those streams can help a robot combine geometry with appearance and motion data. See our guides to <a href="robot-sensor-fusion-explained.html">sensor fusion</a> and <a href="robot-sensors-proprioception-and-exteroception.html">robot proprioception and exteroception</a>.</p>
+<h2>What are the key D455 specifications?</h2>
+<table><thead><tr><th>Item</th><th>Published specification</th><th>What to keep in mind</th></tr></thead><tbody>
+<tr><td>Depth method</td><td>Stereoscopic</td><td>Depth depends on image correspondence and the scene, not just the camera-to-object distance.</td></tr>
+<tr><td>Baseline</td><td>95 mm</td><td>Intel says the wider imager spacing improves range-oriented depth performance.</td></tr>
+<tr><td>Depth stream</td><td>Up to 1280 × 720, up to 90 fps</td><td>The application and USB/host setup must sustain the chosen stream.</td></tr>
+<tr><td>Depth field of view</td><td>87° × 58°</td><td>Intel's datasheet notes that field of view changes with distance and mechanical tolerances.</td></tr>
+<tr><td>Minimum depth at max resolution</td><td>Min-Z: 520 mm at 1280 × 720</td><td>Minimum distance depends on the selected depth resolution.</td></tr>
+<tr><td>RGB</td><td>Up to 1280 × 800; product page lists 30 fps</td><td>The RGB field of view is matched to the depth view; use the wrapper's extrinsics or alignment options where needed.</td></tr>
+<tr><td>IMU</td><td>6DoF on the D455 family configuration</td><td>Confirm the exact SKU and firmware if your application needs inertial streams.</td></tr>
+<tr><td>Connection and mounting</td><td>USB-C 3.1 Gen 1; one 1/4-20 UNC and two M4 mounting points</td><td>Use a stiff mount and manage cable strain on a moving platform.</td></tr>
+</tbody></table>
+<h2>Why do Intel's range numbers differ?</h2>
+<p>Intel's D455 product page labels 0.6–6 m as the ideal range. The D400 family datasheet gives a broader D455 range of 0.4 m to over 6 m and says it varies with lighting. In the same datasheet, the Min-Z value at the maximum 1280 × 720 depth resolution is 520 mm. These statements describe different operating guidance and a resolution-specific near limit, so do not treat the broad range line as a promise that every configuration measures accurately from 0.4 m.</p>
+<p>Use the stream resolution and lighting you plan to deploy, check depth fill and noise on your target materials, and put the camera where close objects remain beyond the chosen profile's Min-Z. Reflective or texture-poor surfaces and strong infrared conditions can create holes or unstable depth; test the actual scene rather than relying on a single range number.</p>
+<h2>How do you start the D455 in ROS 2?</h2>
+<p>Intel's ROS 2 wrapper supports D400 cameras, including the D455. A namespaced launch gives each camera on a multi-robot system a distinct node name:</p>
+<pre><code>ros2 launch realsense2_camera rs_launch.py camera_namespace:=robot1 camera_name:=D455_1</code></pre>
+<p>The wrapper's example shows a node at <code>/robot1/D455_1</code> and, when streams are enabled, topics such as <code>/robot1/D455_1/color/image_raw</code>, <code>/robot1/D455_1/depth/image_rect_raw</code> and <code>/robot1/D455_1/extrinsics/depth_to_color</code>. The complete topic list depends on camera model and launch parameters. Enable <code>pointcloud.enable</code> to publish a point cloud; enable <code>align_depth.enable</code> when you need depth mapped to the color image. For accurate camera-to-robot transforms, see <a href="robot-hand-eye-calibration-explained.html">hand-eye calibration</a> and our guide to <a href="robot-coordinate-frames-and-transforms-explained.html">coordinate frames and transforms</a>.</p>
+<h2>When should you run calibration?</h2>
+<p>Intel says D400 cameras are built to retain their calibration, so self-calibration may never be needed. Its tools include a health-check function that can measure calibration state without permanently updating the camera. If depth noise or invalid pixels increase after temperature cycling, impact or long use, run the supported check and follow the current Intel procedure for that exact camera. Do not treat calibration as a substitute for validating the depth stream in the real operating scene.</p>
+<h2>Frequently asked questions</h2>
+<ul>
+<li><strong>Is the D455 a stereo or time-of-flight camera?</strong> It is a stereo depth camera that estimates depth from left-right image disparity.</li>
+<li><strong>Can it measure closer than 52 cm?</strong> Intel's datasheet lists a 520 mm Min-Z at 1280 × 720. Other resolutions have different near limits, so check the table for the selected profile.</li>
+<li><strong>Does the D455 include an IMU?</strong> The D455 specification includes an integrated 6DoF IMU. Check the exact camera model and enabled ROS streams when you need that data.</li>
+<li><strong>Can the ROS 2 wrapper publish point clouds?</strong> Yes. Enable <code>pointcloud.enable</code>; Intel's wrapper documentation lists the point-cloud topic for supported D400 cameras.</li>
+</ul>
+<h2>Sources consulted</h2>
+<p class="muted">Intel RealSense: <a href="https://www.intelrealsense.com/depth-camera-d455/" rel="noopener">D455 product page</a>, <a href="https://www.intelrealsense.com/wp-content/uploads/2024/10/Intel-RealSense-D400-Series-Datasheet-October-2024.pdf" rel="noopener">D400 Series Datasheet, revision 019 (October 2024)</a>, <a href="https://dev.intelrealsense.com/docs/ros2-wrapper" rel="noopener">ROS 2 wrapper documentation</a> and <a href="https://dev.intelrealsense.com/docs/self-calibration-for-depth-cameras" rel="noopener">D400 self-calibration documentation</a>.</p>
+<p class="muted">Related guides: <a href="robot-sensor-fusion-explained.html">Sensor fusion</a>, <a href="robot-sensors-proprioception-and-exteroception.html">Proprioception and exteroception</a>, <a href="robot-hand-eye-calibration-explained.html">Hand-eye calibration</a>, <a href="robot-coordinate-frames-and-transforms-explained.html">Coordinate frames and transforms</a>.</p>
+</article>
+<aside class="article-aside"><div class="aside-card"><div class="ey">Related guides</div><a href="robot-sensor-fusion-explained.html">Sensor fusion</a>, <a href="robot-sensors-proprioception-and-exteroception.html">Proprioception and exteroception</a>, <a href="robot-hand-eye-calibration-explained.html">Hand-eye calibration</a>.</div></aside>
+</div>
+</main>
+<footer class="footer"><div class="w"><a href="../about.html">About</a><a href="../sources.html">Sources</a><a href="../editorial-policy.html">Editorial Policy</a><a href="../privacy.html">Privacy</a></div></footer>
+<script src="https://robotembodiment.com/assets/site.js"></script>
+</body>
+</html>
